@@ -150,7 +150,7 @@ function build({ cats, prods }, media) {
     const mp = media.filter(m => { const t = slugify(m.title + ' ' + m.url.split('/').pop()); return slug.length > 4 && t.includes(slug); }).map(m => m.url);
     items.push({
       key: productKey, cat: catId(cat), en: cut(p.name, 120), enD: 'Confirm the model code and technical specifications against the circuit and operating conditions.', enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
-      img: p.images[0] || '', sourceImage: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], sourcePdfs: [...new Set([...pdfs, ...mp])], src: p.link,
+      img: p.images[0] || '', sourceImage: p.images[0] || '', sourceImages: [...new Set(p.images || [])], pdfs: [...new Set([...pdfs, ...mp])], sourcePdfs: [...new Set([...pdfs, ...mp])], src: p.link,
       det: { intro: '', fn: [], comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
   }
@@ -191,13 +191,27 @@ async function main() {
   if (!NO_MEDIA) {
   // دانلود رسانه فقط در حالت صریح؛ حالت پیش‌فرض به فایل‌های دارای حق نشر دست نمی‌زند.
   // عکس‌ها
-  await pool(R.items, 6, async it => {
-    if (!it.img) return;
-    const ext = (new URL(it.img).pathname.match(/\.(jpe?g|png|webp|gif)$/i)?.[1] || 'jpg').toLowerCase();
-    const name = `${it.key}.${ext}`.replace(/[^A-Za-z0-9._-]/g, '-');
-    await fs.writeFile(path.join(OUT, 'assets/products', name), await get(it.img, { bin: true }));
+  const imageHashes = new Set();
+  for (const it of R.items) {
+    const candidates = it.sourceImages?.length ? it.sourceImages : (it.img ? [it.img] : []);
+    let chosen = null, chosenBuffer = null;
+    for (const url of candidates) {
+      try {
+        const buffer = await get(url, { bin: true });
+        if (buffer.length < 1000) continue;
+        const hash = (await import('node:crypto')).createHash('sha256').update(buffer).digest('hex');
+        if (imageHashes.has(hash)) continue;
+        chosen = url; chosenBuffer = buffer; imageHashes.add(hash); break;
+      } catch (e) { log('  دریافت تصویر ناموفق:', it.key, e.message); }
+    }
+    if (!chosen) throw new Error('No unique official gallery image found for product ' + it.key + ' (' + it.src + ')');
+    it.img = chosen;
+    const ext = (new URL(chosen).pathname.match(/\.(jpe?g|png|webp|gif)$/i)?.[1] || 'jpg').toLowerCase();
+    const name = (it.key + '.' + ext).replace(/[^A-Za-z0-9._-]/g, '-');
+    await fs.writeFile(path.join(OUT, 'assets/products', name), chosenBuffer);
     it.imgPath = 'assets/products/' + name;
-  });
+  }
+  if (imageHashes.size !== R.items.length) throw new Error('Unique official images mismatch: ' + imageHashes.size + '/' + R.items.length);
   // PDF ها
   await fs.mkdir(path.join(OUT, 'pdfs'), { recursive: true });
   const seen = new Map();
