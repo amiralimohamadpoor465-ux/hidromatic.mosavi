@@ -151,7 +151,7 @@ function build({ cats, prods }, media) {
       det: { intro: cut(dtext, 3000), fn: feats.slice(0, 30).map(x => cut(x, 600)), comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
   }
-  const catList = [...used.values()].map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: cut(c.desc || '', 300), src: c.slug }));
+  const catList = cats.filter(c => c.slug && c.slug !== 'uncategorized').map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: cut(c.desc || '', 300), src: c.slug }));
   return { catList, items };
 }
 
