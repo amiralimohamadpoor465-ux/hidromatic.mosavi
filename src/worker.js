@@ -11,10 +11,29 @@ async function authed(r,env){if(!env.SESSION_SECRET)return false;const c=cookie(
 async function creds(env){const a=await env.SITE_KV.get('auth',{type:'json'});return a||(env.ADMIN_USER&&env.ADMIN_PASS?{u:env.ADMIN_USER,plain:env.ADMIN_PASS}:null)}
 async function getSite(env){
  const saved=(await env.SITE_KV.get('site',{type:'json'}))||SEED;
- let catalog={};
+ let catalog={},legacy=[];
  try{const r=await env.ASSETS.fetch(new Request('https://assets/tork-catalog.json'));if(r.ok)catalog=await r.json()}catch(e){}
+ try{
+  const r=await env.ASSETS.fetch(new Request('https://assets/catalog.json'));
+  if(r.ok){
+   const source=await r.json();
+   legacy=source.filter(c=>c.id!=='hydraulic').map(c=>({
+    id:c.id,fa:c.fa,en:c.en,faDesc:c.faDesc,enDesc:c.enDesc,
+    img:'assets/products/'+(c.cover||'hydraulic.jpg'),
+    group:'تجهیزات پنوماتیک',groupEn:'Pneumatic Equipment'
+   }));
+   const seen={};
+   const products=source.filter(c=>c.id!=='hydraulic').flatMap(c=>(c.items||[]).map(it=>{
+    const base=String(it[1]||it[0]||'Pneumatic product').trim();
+    seen[base]=(seen[base]||0)+1;
+    return {key:seen[base]===1?base:c.id+'-'+base,cat:c.id,fa:it[0],en:it[1],img:'assets/products/'+it[2],faD:it[3],enD:it[4],faS:it[5],enS:it[6],status:'',price:'',salePrice:''};
+   }));
+   // The original seed also contains a separately documented rotary pneumatic actuator.
+   legacy.products=products;
+  }
+ }catch(e){}
  const by=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].map(x=>[x[k],x])).values()];
- return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:saved.settings?.phone&&saved.settings.phone!=='09153176755'?saved.settings.phone:'0153776050',whatsapp:saved.settings?.whatsapp||catalog.settings?.whatsapp||'989153176755'},cx:by(catalog.cx,saved.cx,'id'),ex:by(catalog.ex,saved.ex,'key'),det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
+ return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:saved.settings?.phone&&saved.settings.phone!=='09153176755'?saved.settings.phone:'0153776050',whatsapp:saved.settings?.whatsapp||catalog.settings?.whatsapp||'989153176755'},cx:by(catalog.cx,legacy,saved.cx),ex:by(catalog.ex,legacy.products||[],saved.ex),det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
 }
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
@@ -23,8 +42,7 @@ const pdfp=v=>{v=str(v,60);return /^pdf\/[A-Za-z0-9_-]{6,40}$/.test(v)?v:''};
 const cid=v=>{v=str(v,30);return /^[a-z0-9_-]{2,30}$/.test(v)?v:''};
 const img=v=>{
  v=str(v,200);
- if(/^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v))return v;
- try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&u.pathname.startsWith('/wp-content/uploads/')?v:''}catch(e){return ''}
+ return /^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v)?v:'';
 };
 const sourceUrl=v=>{v=str(v,500);try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&u.pathname.startsWith('/fa/product/')?v:''}catch(e){return ''}};
 const sourcePdfs=v=>Array.isArray(v)?v.slice(0,20).map(x=>{x=str(x,500);try{const u=new URL(x);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&/\.pdf$/i.test(u.pathname)?x:''}catch(e){return ''}}).filter(Boolean):[];
