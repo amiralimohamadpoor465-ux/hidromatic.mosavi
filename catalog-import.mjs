@@ -16,6 +16,7 @@ const A = process.argv.slice(2);
 const opt = (n, d) => { const i = A.indexOf('--' + n); return i < 0 ? d : (A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true); };
 const BASE = String(opt('base', '')).replace(/\/$/, '');
 const OUT = String(opt('out', 'import-out'));
+const NO_MEDIA = !!opt('no-media');
 const SITE = opt('site') && String(opt('site')).replace(/\/$/, '');
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; catalog-importer)', accept: '*/*' };
 const log = (...a) => console.error(...a);
@@ -146,7 +147,7 @@ function build({ cats, prods }, media) {
     const mp = media.filter(m => { const t = slugify(m.title + ' ' + m.url.split('/').pop()); return slug.length > 4 && t.includes(slug); }).map(m => m.url);
     items.push({
       key: ('imp-' + slug).slice(0, 120), cat: catId(cat), en: cut(p.name, 120), enD: cut(stext || dtext, 1500), enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
-      img: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], src: p.link,
+      img: p.images[0] || '', sourceImage: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], sourcePdfs: [...new Set([...pdfs, ...mp])], src: p.link,
       det: { intro: cut(dtext, 3000), fn: feats.slice(0, 30).map(x => cut(x, 600)), comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
   }
