@@ -7,6 +7,8 @@ on:
     paths:
       - .github/workflows/import-tork-catalog.yml
       - catalog-import.mjs
+      - public/dynamic.js
+      - public/app.js
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate JavaScript syntax
+        run: |
+          node --check catalog-import.mjs
+          node --check public/app.js
+          node --check public/dynamic.js
       - name: Fetch and normalize all Persian-store products
         run: |
           node catalog-import.mjs --base https://torkhydraulics.com/fa --out import-out --no-media
