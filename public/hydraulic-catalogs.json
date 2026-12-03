@@ -37,7 +37,11 @@
       "fa": "LCV شیرهای لاجیک کارتریجی سری",
       "docs": [
         {
-          "edition": ""
+          "edition": "RE 21055-B/11.21",
+          "brand": "Bosch Rexroth",
+          "title": "شیر کارتریجی دوطرفه",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-2-way-cartridge-valves.pdf",
+          "match": "family"
         },
         {
           "brand": "Parker",
@@ -465,7 +469,11 @@
       "fa": "شیرهای کارتریجی",
       "docs": [
         {
-          "edition": ""
+          "edition": "RE 21055-B/11.21",
+          "brand": "Bosch Rexroth",
+          "title": "شیر کارتریجی دوطرفه",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-2-way-cartridge-valves.pdf",
+          "match": "family"
         },
         {
           "brand": "Parker",
