@@ -33,7 +33,21 @@ async function getSite(env){
   }
  }catch(e){}
  const by=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].map(x=>[x[k],x])).values()];
- return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:saved.settings?.phone&&saved.settings.phone!=='09153176755'?saved.settings.phone:'0153776050',whatsapp:saved.settings?.whatsapp||catalog.settings?.whatsapp||'989153176755'},cx:by(catalog.cx,legacy,saved.cx),ex:by(catalog.ex,legacy.products||[],saved.ex),det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
+ const mergedCx=by(catalog.cx,legacy,saved.cx);
+ const hydraulicIds=new Set((catalog.cx||[]).map(x=>x.id));
+ const pneumaticIds=new Set(legacy.map(x=>x.id));
+ // Restore every source catalogue category, regardless of an old admin hidden flag.
+ const cx=mergedCx.map(x=>{
+  if(hydraulicIds.has(x.id))return {...x,hidden:false,group:'تجهیزات هیدرولیک',groupEn:'Hydraulic Equipment'};
+  if(pneumaticIds.has(x.id))return {...x,hidden:false,group:'تجهیزات پنوماتیک',groupEn:'Pneumatic Equipment'};
+  return x;
+ });
+ const baseProducts=[...(catalog.ex||[]),...(legacy.products||[])];
+ const ex=by(catalog.ex,legacy.products||[],saved.ex).map(x=>{
+  const base=baseProducts.find(y=>y.key===x.key);
+  return base?{...x,cat:base.cat,hidden:false}:x;
+ });
+ return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:'09153176755',whatsapp:'989153176755'},cx,ex,det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
 }
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
