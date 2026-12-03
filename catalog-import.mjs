@@ -247,7 +247,7 @@ async function main() {
     site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: NO_MEDIA ? (it.sourceImage || '') : (it.imgPath || ''), pdf: it.pdf || '', sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || 'برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.', enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
     site.det[it.key] = { ...it.det, sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], fn: t.fn?.length === it.det.fn.length ? t.fn : it.det.fn, sp: t.sp?.length === it.det.sp.length ? t.sp : it.det.sp };
   }
-  site.catalogs = media.filter(m => /\\.pdf(?:$|[?#])/i.test(m.url || '')).map(m => ({ title: scrub(m.title), url: m.url }));
+  site.catalogs = media.filter(m => /\.pdf(?:$|[?#])/i.test(m.url || '')).map(m => ({ title: scrub(m.title), url: m.url }));
   await fs.writeFile(path.join(OUT, 'site-import.json'), JSON.stringify(site, null, 1));
   await fs.writeFile(path.join(OUT, 'REPORT.txt'), `محصولات: ${R.items.length}\nدسته‌ها: ${R.catList.length}\nعکس: ${R.items.filter(i => i.imgPath).length}\nPDF محصول: ${R.items.filter(i => i.pdfFile).length}\nکاتالوگ‌های جدا: ${loose.length}\nبدون ترجمه فارسی: ${opt('translate') ? missing.length : 'همه (ترجمه اجرا نشد)'}\n`);
   const left = (JSON.stringify(site).match(BRAND) || []).length; await fs.appendFile(path.join(OUT, 'REPORT.txt'), `باقی‌مانده‌ی نام برند در JSON: ${left}\n`);
