@@ -32,14 +32,16 @@ const price=k=>{const m=meta[k];if(!m)return'';let h='';if(m.status==='sale'&&m.
 const _rc=renderCatalog;renderCatalog=function(){_rc();document.querySelectorAll('.product-card').forEach(card=>{const c=cats.find(x=>x.id===card.dataset.c),it=c&&c.items[+card.dataset.j];if(!it)return;const k=keyOf(it);
  const w=card.querySelector('.product-image-wrap');if(w&&!w.querySelector('.hm-st'))w.insertAdjacentHTML('afterbegin',badge(k));
  const t=card.querySelector('.product-title');if(t&&!card.querySelector('.hm-pr'))t.insertAdjacentHTML('afterend',price(k));
- if(ph){const q=card.querySelector('.product-quote');if(q)q.href='tel:'+ph}})};
+ if(ph){const q=card.querySelector('.product-quote');if(q)q.href='tel:'+ph}
+ const m=meta[k];if(m&&m.pdf&&!card.querySelector('.hm-pdf')){const en=lang==='en';card.querySelector('.product-more').insertAdjacentHTML('afterend',`<a class="product-quote hm-pdf" href="/${E(m.pdf)}" target="_blank" rel="noopener"><span>${en?'Download datasheet (PDF)':'دانلود دیتاشیت (PDF)'}</span><b aria-hidden="true">↓</b></a>`)}})};
 const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id===cid),it=c.items[j],k=keyOf(it),d=(S.det||{})[k],box=document.querySelector('#modalBody>div');if(!box)return;
  const lst=a=>'<ul>'+a.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>',sec=(t,x)=>x&&x.length?`<h4>${t}</h4>`+(Array.isArray(x)?lst(x):`<p>${E(x)}</p>`):'';
  let h='';if(d&&lang==='fa'){h=sec('عملکرد',d.fn)+sec('اجزای جک',d.comp)+sec('نصب و نکات فنی',d.inst)+sec('مشخصات فنی',d.sp)+sec('عوامل مؤثر بر کیفیت',d.q);
   let cur=null;const T=[];(d.tb||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
   T.forEach(t=>{h+=`<h4>${E(t.t)}</h4><div class="hm-tw"><table><tr><th>قطر</th><th>کورس‌ها (mm)</th></tr>${t.r.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
   if(d.nt)h+=`<p class="hm-note">${E(d.nt)}</p>`}
- const head=badge(k)+price(k),q=box.querySelector('.product-quote');if(head)box.querySelector('h3').insertAdjacentHTML('afterend',head);if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(ph&&q)q.href='tel:'+ph};
+ const head=badge(k)+price(k),q=box.querySelector('.product-quote');if(head)box.querySelector('h3').insertAdjacentHTML('afterend',head);const pm=meta[k];if(pm&&pm.pdf)h+=`<p><a href="/${E(pm.pdf)}" target="_blank" rel="noopener">${lang==='en'?'Download datasheet (PDF)':'دانلود دیتاشیت (PDF)'}</a></p>`;
+ if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(ph&&q)q.href='tel:'+ph};
 const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}';document.head.appendChild(st);
 render();
 })();
