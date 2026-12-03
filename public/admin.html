@@ -49,14 +49,14 @@ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{cur=L[+b.dataset
 $('#nw').onclick=()=>{const x={key:'x'+Math.random().toString(36).slice(2,10),cat,status:'',price:'',salePrice:'',img:'',hidden:false,fa:'محصول جدید',en:'',faD:'',enD:'',faS:'',enS:''};SITE.ex.push(x);dirty=true;cur={key:x.key,ex:x};prods();edit()}}
 function edit(){if(!cur)return;const x=cur,o=x.ex||(SITE.ov[x.key]=SITE.ov[x.key]||{status:'',price:'',salePrice:'',img:'',hidden:false,fa:'',en:'',faD:'',enD:'',faS:'',enS:''}),d=SITE.det[x.key]=SITE.det[x.key]||{intro:'',fn:[],comp:[],inst:'',sp:[],q:'',nt:'',tb:''};const b=x.base||[];
 const box=$('#ed');box.innerHTML=`<div class="card"><b>ویرایش: ${E(x.ex?o.fa:b[0])}</b>
-<label>وضعیت محصول</label><select id="stt"><option value="">بدون برچسب</option><option value="instock">موجود در انبار</option><option value="sale">حراج</option></select>
+${x.ex?'<label>دسته‌بندی محصول</label><select id="pcat">'+categoryOptions(o.cat)+'</select>':''}<label>وضعیت محصول</label><select id="stt"><option value="">بدون برچسب</option><option value="instock">موجود در انبار</option><option value="sale">حراج</option></select>
 <div class="two">${F(o,'price','قیمت (اختیاری)','','مثلاً ۱٬۲۰۰٬۰۰۰ تومان')}${F(o,'salePrice','قیمت حراج (فقط در حالت حراج)')}</div>
 <label><input type="checkbox" id="hd" style="width:auto" ${o.hidden?'checked':''}> مخفی شود (از سایت حذف شود)</label>
 ${F(o,'fa','عنوان فارسی','',b[0])}${x.ex?F(o,'en','عنوان انگلیسی'):''}${F(o,'faD','معرفی فارسی','t',b[3])}${F(o,'enD','معرفی انگلیسی','t',b[4])}${F(o,'faS','مشخصات فارسی (کوتاه)','t',b[5])}${F(o,'enS','مشخصات انگلیسی (کوتاه)','t',b[6])}${imgBox(o)}${pdfBox(o)}
 <hr><b>دیتاشیت کامل (فارسی)</b>${F(d,'fn','عملکرد (هر خط یک مورد)','t')}${F(d,'comp','اجزا (هر خط یک مورد)','t')}${F(d,'inst','نصب و نکات فنی','t')}${F(d,'sp','مشخصات فنی (هر خط یک مورد)','t')}${F(d,'q','کیفیت / نکته خرید','t')}${F(d,'nt','یادداشت','t')}
 <label>جدول کورس — خط عنوان با # شروع شود؛ هر خط: قطر: کورس‌ها با ویرگول</label><textarea data-k="tb" style="min-height:160px">${E(d.tb)}</textarea>
 ${x.ex?'<div class="row"><button class="btn r" id="dl">حذف این محصول</button></div>':'<div class="row"><button class="btn r" id="hdbtn">حذف این محصول از سایت</button><small>می‌توانید بعداً با برداشتن تیک «مخفی شود» برگردانید</small></div>'}</div>`;
-$('#stt').value=o.status||'';$('#stt').onchange=e=>{o.status=e.target.value;dirty=true};$('#hd').onchange=e=>{o.hidden=e.target.checked;dirty=true};
+$('#stt').value=o.status||'';$('#stt').onchange=e=>{o.status=e.target.value;dirty=true};if(x.ex){$('#pcat').value=o.cat;$('#pcat').onchange=e=>{o.cat=e.target.value;dirty=true}}$('#hd').onchange=e=>{o.hidden=e.target.checked;dirty=true};
 box.querySelectorAll('[data-k]').forEach(el=>{const t=el.dataset.k,src=['price','salePrice','fa','en','faD','enD','faS','enS'].includes(t)?o:d;el.oninput=()=>{src[t]=Array.isArray(src[t])?el.value.split('\n').map(s=>s.trim()).filter(Boolean):el.value;dirty=true}});
 imgWire(box,o,()=>edit());pdfWire(box,o,()=>edit());
 if(!x.ex)$('#hdbtn').onclick=()=>{if(confirm('این محصول از سایت حذف شود؟')){o.hidden=true;dirty=true;cur=null;prods();toast('حذف شد؛ ذخیره و انتشار را بزنید')}};
