@@ -1,0 +1,797 @@
+{
+  "v": 1,
+  "brand": "هیدروماتیک موسوی",
+  "verifiedAt": "2026-12-03",
+  "sourceLibrary": "https://soydanhidrolik.com/catalogues/",
+  "sourceNote": "لینک‌ها با فهرست کتابخانه منبع تطبیق داده شده‌اند و مقصد PDFها بازبینی شده است. این اسناد متعلق به سازندگان/ناشران اصلی‌اند و از کتابخانه مرجع لینک شده‌اند. همه موارد مرجع خانواده‌اند، نه تأیید تطبیق با مدل خاص؛ برای تخصیص قطعی به محصول، برند و شماره فنی لازم است.",
+  "categories": [
+    {
+      "id": "imp-hlsv",
+      "fa": "HLSV شیرهای برقی کنترل جهت سری",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیرهای کنترل جهت 4/2 و 4/3",
+          "edition": "کاتالوگ خانواده",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-4-2-and-4-3-directional-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "HYDAC",
+          "title": "مرور محصولات شیرهای کنترل جهت",
+          "edition": "EN 5.200.1.0",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-hydac-directional-valves-product-overview-en-5-200-1-0.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای برقی هیدرولیک",
+          "edition": "Section 4 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-solenoid-valves-catalogue-section-4.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-lcv",
+      "fa": "LCV شیرهای لاجیک کارتریجی سری",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیر کارتریجی دوطرفه LFA",
+          "edition": "RE 21055-B/11.21",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-2-way-cartridge-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "راهنمای انتخاب شیرهای کارتریجی",
+          "edition": "MSG15-4000",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg15-4000-cartridge-valve-selection-guide.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-lcv-2",
+      "fa": "LCV شیرهای یک‌طرفه سری",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای یک‌طرفه",
+          "edition": "Section 5 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-check-valves-catalogue-section-5.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "HYDAC",
+          "title": "شیرهای خفه‌کن و یک‌طرفه DV / DRV",
+          "edition": "TR 5.119.0",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-dv-drv-kelebek-valf-tr.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "شیرهای کنترل جریان، یک‌طرفه و بال‌ولو Colorflow",
+          "edition": "MSG14-3300",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg14-3300-colorflow-ball-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-lr",
+      "fa": "LR شیرهای اطمینان پیلوت‌دار سری",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیر اطمینان پیلوت‌دار",
+          "edition": "RE series",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-pressure-relief-valve-pilot-operated-1.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای کنترل فشار",
+          "edition": "Section 2 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-pressure-control-valves-catalogue-section-2.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-16",
+      "fa": "LT/LTC شیرهای کنترل دبی سری",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای کنترل جریان",
+          "edition": "Section 3 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-flow-control-valves-catalogue-section-3.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "شیرهای کنترل جریان، یک‌طرفه و بال‌ولو Colorflow",
+          "edition": "MSG14-3300",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg14-3300-colorflow-ball-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-sf",
+      "fa": "SF شیرهای شاتل سری",
+      "docs": [
+        {
+          "brand": "Parker",
+          "title": "راهنمای انتخاب شیرهای کارتریجی",
+          "edition": "MSG15-4000",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg15-4000-cartridge-valve-selection-guide.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیر کارتریجی دوطرفه LFA",
+          "edition": "RE 21055-B/11.21",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-2-way-cartridge-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-yf",
+      "fa": "YF فشارشکن کارتریجی سری",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیر اطمینان مستقیم",
+          "edition": "RE series",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-pressure-relief-valve-direct-operated.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "راهنمای انتخاب شیرهای کارتریجی",
+          "edition": "MSG15-4000",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg15-4000-cartridge-valve-selection-guide.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10",
+      "fa": "بدنه شیر کارتریجی / بلوک‌های منیفولد",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای نصب ساندویچی",
+          "edition": "Section 6 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-sandwich-mounting-valves-catalogue-section-6.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "راهنمای انتخاب شیرهای کارتریجی",
+          "edition": "MSG15-4000",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg15-4000-cartridge-valve-selection-guide.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-22",
+      "fa": "بلوک هیدرولیک",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای نصب ساندویچی",
+          "edition": "Section 6 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-sandwich-mounting-valves-catalogue-section-6.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "یونیت هیدرولیک CytroPac",
+          "edition": "Product catalogue",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-cytropac-hydraulic-power-unit.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-12",
+      "fa": "بوبین / کویل",
+      "docs": [
+        {
+          "brand": "Sun Hydraulics",
+          "title": "شیرهای سلونوئیدی و کویل‌های سری FLeX",
+          "edition": "Product overview",
+          "url": "https://soydanhidrolik.com/catalogues/sun-hydraulics/sun-hydraulics-flex-series-solenoid-valves-and-coils-overview.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Sun Hydraulics",
+          "title": "دیتاشیت کویل‌های سری 740",
+          "edition": "740 Series",
+          "url": "https://soydanhidrolik.com/catalogues/sun-hydraulics/sun-hydraulics-740-series-coils-data-sheet.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-14",
+      "fa": "پرشر سوئیچ",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "پرشر سوئیچ الکترونیکی",
+          "edition": "Switching & analogue output",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-electronic-pressure-switch.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "ترانسدیوسر فشار برای کاربردهای هیدرولیک",
+          "edition": "Product data sheet",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-pressure-transducer.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-23",
+      "fa": "پمپ دنده‌ای هیدرولیک",
+      "docs": [
+        {
+          "brand": "Parker",
+          "title": "پمپ‌ها و موتورهای دنده‌ای PGP/PGM",
+          "edition": "HY30-3300",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-hy30-3300-pgp-pgm-gear-pumps-motors.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "HYDAC",
+          "title": "مرور محصولات پمپ HYDAC",
+          "edition": "E 2.902.5",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-hydac-pumps-product-overview-e-2-902-5.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "پمپ پیستونی متغیر PVP",
+          "edition": "HY28-2662",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-hy28-2662-pvp-variable-piston-pumps.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3",
+      "fa": "پولکی پشت جک هیدرولیک",
+      "docs": [
+        {
+          "brand": "Hydrocyl",
+          "title": "کاتالوگ سیلندرهای هیدرولیک",
+          "edition": "Edition 2026",
+          "url": "https://soydanhidrolik.com/catalogues/hydrocyl-catalogue-2026.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "دستورالعمل سیلندرهای هیدرولیک",
+          "edition": "Operating instructions",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-hydraulic-cylinders-operating-instructions.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7",
+      "fa": "پیستون",
+      "docs": [
+        {
+          "brand": "Hydrocyl",
+          "title": "کاتالوگ سیلندرهای هیدرولیک",
+          "edition": "Edition 2026",
+          "url": "https://soydanhidrolik.com/catalogues/hydrocyl-catalogue-2026.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2",
+      "fa": "درپوش عقب جک هیدرولیک با پورت",
+      "docs": [
+        {
+          "brand": "Hydrocyl",
+          "title": "کاتالوگ سیلندرهای هیدرولیک",
+          "edition": "Edition 2026",
+          "url": "https://soydanhidrolik.com/catalogues/hydrocyl-catalogue-2026.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "دستورالعمل سیلندرهای هیدرولیک",
+          "edition": "Operating instructions",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-hydraulic-cylinders-operating-instructions.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-24",
+      "fa": "دسته بندی نشده",
+      "docs": [
+        {
+          "brand": "کتابخانه منابع",
+          "title": "کتابخانه عمومی کاتالوگ‌ها؛ ابتدا نوع محصول و سازنده را مشخص کنید",
+          "edition": "فهرست منابع",
+          "url": "https://soydanhidrolik.com/catalogues/",
+          "match": "needs-model",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp",
+      "fa": "راپچر ولو",
+      "docs": [
+        {
+          "brand": "Wessel-Hydraulik",
+          "title": "فناوری کنترل بار، شیر پارگی لوله و نگهدارنده بار",
+          "edition": "Load Control Technology",
+          "url": "https://soydanhidrolik.com/catalogues/wessel-load-control-technology.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Sun Hydraulics",
+          "title": "مرجع سریع کارتریج‌های نگهدارنده بار",
+          "edition": "Load Holding Cartridges",
+          "url": "https://soydanhidrolik.com/catalogues/sun-hydraulics/sun-hydraulics-load-holding-cartridges-quick-reference.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-hydraulic-lift-and-elevato",
+      "fa": "شیر بالابر هیدرولیک و شیر آسانسور هیدرولیک (آسانسور باری)",
+      "docs": [
+        {
+          "brand": "Wessel-Hydraulik",
+          "title": "فناوری کنترل بار، شیر پارگی لوله و نگهدارنده بار",
+          "edition": "Load Control Technology",
+          "url": "https://soydanhidrolik.com/catalogues/wessel-load-control-technology.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Wessel-Hydraulik",
+          "title": "کاتالوگ شیر کنترل جهت D62",
+          "edition": "150–400 l/min",
+          "url": "https://soydanhidrolik.com/catalogues/wessel-hydraulik/wessel-hydraulik-d62-directional-control-valve-series-150-400-l-min-product-catalogue.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-18",
+      "fa": "شیر پروپرشنال",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیرهای کنترل جهت پروپرشنال",
+          "edition": "Product catalogue",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-proportional-directional-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "شیر پروپرشنال کنترل جهت D1FB",
+          "edition": "UK edition",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-d1fb-proportional-dc-valve-uk.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Sun Hydraulics",
+          "title": "کتابخانه راهکارهای الکتروهیدرولیک",
+          "edition": "Solutions library",
+          "url": "https://soydanhidrolik.com/catalogues/sun-hydraulics/sun-hydraulics-electro-hydraulic-solutions-library.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8",
+      "fa": "شیر زیرگیج",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای نصب ساندویچی",
+          "edition": "Section 6 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-sandwich-mounting-valves-catalogue-section-6.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیرهای کنترل جهت 4/2 و 4/3",
+          "edition": "کاتالوگ خانواده",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-4-2-and-4-3-directional-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-17",
+      "fa": "شیر کنترل جریان",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای کنترل جریان",
+          "edition": "Section 3 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-flow-control-valves-catalogue-section-3.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "شیرهای کنترل جریان، یک‌طرفه و بال‌ولو Colorflow",
+          "edition": "MSG14-3300",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg14-3300-colorflow-ball-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-21",
+      "fa": "شیر کنترل جهت",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیرهای کنترل جهت 4/2 و 4/3",
+          "edition": "کاتالوگ خانواده",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-4-2-and-4-3-directional-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "HYDAC",
+          "title": "مرور محصولات شیرهای کنترل جهت",
+          "edition": "EN 5.200.1.0",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-hydac-directional-valves-product-overview-en-5-200-1-0.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-19",
+      "fa": "شیر کنترل فشار",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای کنترل فشار",
+          "edition": "Section 2 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-pressure-control-valves-catalogue-section-2.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیر اطمینان مستقیم",
+          "edition": "RE series",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-pressure-relief-valve-direct-operated.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-20",
+      "fa": "شیر مدولار",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای نصب ساندویچی",
+          "edition": "Section 6 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-sandwich-mounting-valves-catalogue-section-6.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیرهای کنترل جهت 4/2 و 4/3",
+          "edition": "کاتالوگ خانواده",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-4-2-and-4-3-directional-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-25",
+      "fa": "شیرهای کارتریجی",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "شیر کارتریجی دوطرفه LFA",
+          "edition": "RE 21055-B/11.21",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-2-way-cartridge-valves.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "راهنمای انتخاب شیرهای کارتریجی",
+          "edition": "MSG15-4000",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg15-4000-cartridge-valve-selection-guide.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-13",
+      "fa": "فیلتر هیدرولیک",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "مجموعه محصولات فیلتر",
+          "edition": "Product range",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-filters-product-range.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Filtrec",
+          "title": "فیلترهای Spin-on سری FA1",
+          "edition": "FA1",
+          "url": "https://soydanhidrolik.com/catalogues/filtrec/filtrec-fa1-spin-on-filters-en.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Filtrec",
+          "title": "فیلترهای برگشت سری FR6",
+          "edition": "FR6",
+          "url": "https://soydanhidrolik.com/catalogues/filtrec/filtrec-fr6-return-filters-en.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Filtrec",
+          "title": "فیلترهای فشارقوی FH420 تا 420 بار",
+          "edition": "FH420",
+          "url": "https://soydanhidrolik.com/catalogues/filtrec/filtrec-fh420-pressure-filters-en.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "HYDAC",
+          "title": "فیلتر اتوماتیک AutoFilt",
+          "edition": "EN 7.814.5",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-hydac-autofilt-automatic-filters-product-overview-en-7-814-5.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4",
+      "fa": "قرقری سر جک",
+      "docs": [
+        {
+          "brand": "Hydrocyl",
+          "title": "کاتالوگ سیلندرهای هیدرولیک",
+          "edition": "Edition 2026",
+          "url": "https://soydanhidrolik.com/catalogues/hydrocyl-catalogue-2026.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "سیلندرهای Mill-type و Tie-rod",
+          "edition": "Product catalogue",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-mill-type-and-tie-rod-cylinders.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6",
+      "fa": "گلویی جک هیدرولیک",
+      "docs": [
+        {
+          "brand": "Hydrocyl",
+          "title": "کاتالوگ سیلندرهای هیدرولیک",
+          "edition": "Edition 2026",
+          "url": "https://soydanhidrolik.com/catalogues/hydrocyl-catalogue-2026.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "دستورالعمل سیلندرهای هیدرولیک",
+          "edition": "Operating instructions",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-hydraulic-cylinders-operating-instructions.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5",
+      "fa": "گلویی جک هیدرولیک بالابری",
+      "docs": [
+        {
+          "brand": "Hydrocyl",
+          "title": "کاتالوگ سیلندرهای هیدرولیک",
+          "edition": "Edition 2026",
+          "url": "https://soydanhidrolik.com/catalogues/hydrocyl-catalogue-2026.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "دستورالعمل سیلندرهای هیدرولیک",
+          "edition": "Operating instructions",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-hydraulic-cylinders-operating-instructions.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9",
+      "fa": "گیج فشار",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "ترانسدیوسر فشار برای کاربردهای هیدرولیک",
+          "edition": "Product data sheet",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-pressure-transducer.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "پرشر سوئیچ الکترونیکی",
+          "edition": "Switching & analogue output",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-electronic-pressure-switch.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11",
+      "fa": "مبدل‌ های حرارتی روغن",
+      "docs": [
+        {
+          "brand": "HYDAC",
+          "title": "فیلتر اتوماتیک AutoFilt",
+          "edition": "EN 7.814.5",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-hydac-autofilt-automatic-filters-product-overview-en-7-814-5.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "یونیت هیدرولیک CytroPac",
+          "edition": "Product catalogue",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-cytropac-hydraulic-power-unit.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-fa",
+      "fa": "مخزن هیدرولیک",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "فلوتر سوئیچ ABZMS-41",
+          "edition": "ABZMS-41",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-abzms-41-float-switch.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "HYDAC",
+          "title": "نشانگرهای سطح سیال FSA / FSK / TS",
+          "edition": "TR 5.050.0",
+          "url": "https://soydanhidrolik.com/catalogues/hydac/hydac-fsa-fsk-ts-akiskan-gostergesi-tr.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Bosch Rexroth",
+          "title": "یونیت هیدرولیک CytroPac",
+          "edition": "Product catalogue",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-cytropac-hydraulic-power-unit.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-2-3-4-5-6-7-8-9-10-11-1-15",
+      "fa": "یونیت هیدرولیک کامپکت",
+      "docs": [
+        {
+          "brand": "Bosch Rexroth",
+          "title": "یونیت هیدرولیک CytroPac",
+          "edition": "Product catalogue",
+          "url": "https://soydanhidrolik.com/catalogues/bosch-rexroth/bosch-rexroth-cytropac-hydraulic-power-unit.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "imp-manifold-block",
+      "fa": "Manifold Block",
+      "docs": [
+        {
+          "brand": "CBF Hydraulic",
+          "title": "کاتالوگ شیرهای نصب ساندویچی",
+          "edition": "Section 6 · 2024/08",
+          "url": "https://soydanhidrolik.com/catalogues/cbf-hydraulic/cbf-hydraulic-sandwich-mounting-valves-catalogue-section-6.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "brand": "Parker",
+          "title": "راهنمای انتخاب شیرهای کارتریجی",
+          "edition": "MSG15-4000",
+          "url": "https://soydanhidrolik.com/catalogues/parker/parker-msg15-4000-cartridge-valve-selection-guide.pdf",
+          "match": "family",
+          "verifiedAt": "2026-12-03"
+        }
+      ]
+    }
+  ]
+}

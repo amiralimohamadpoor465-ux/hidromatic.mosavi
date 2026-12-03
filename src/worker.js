@@ -222,6 +222,40 @@ export default {
     if(!(await authed(r,env)))return J({e:'نیاز به ورود'},401);
     if(r.method!=='GET'&&r.headers.get('x-hm')!=='1')return J({e:'درخواست نامعتبر'},403);
 
+    if(p==='/api/admin/pneumatic-reports'){
+     const key='pneumatic:daily-reports';
+     if(r.method==='GET'){
+      const items=(await env.SITE_KV.get(key,{type:'json'}))||[];
+      return J({items:Array.isArray(items)?items:[]});
+     }
+     if(r.method==='POST'){
+      const b=await r.json().catch(()=>({}));
+      const date=str(b.date,10),kind=str(b.kind,20),product=str(b.product,160),category=str(b.category,80),unit=str(b.unit,20),note=str(b.note,300);
+      const allowedKinds=new Set(['production','sales','dispatch','returns']);
+      const allowedUnits=new Set(['عدد','متر','کیلوگرم','لیتر','سفارش','مجموعه']);
+      const d=new Date(date+'T00:00:00Z');
+      if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==date)return J({e:'تاریخ معتبر نیست'},400);
+      if(!allowedKinds.has(kind)||!product||!allowedUnits.has(unit))return J({e:'نوع عملیات، محصول یا واحد معتبر نیست'},400);
+      const qty=Number(b.quantity);
+      if(!Number.isFinite(qty)||qty<=0||qty>1000000000)return J({e:'مقدار باید عددی بزرگ‌تر از صفر باشد'},400);
+      const items=(await env.SITE_KV.get(key,{type:'json'}))||[];
+      const item={id:b64(crypto.getRandomValues(new Uint8Array(12))),date,kind,product,category,unit,quantity:qty,note,createdAt:new Date().toISOString()};
+      items.push(item);
+      if(items.length>5000)items.splice(0,items.length-5000);
+      await env.SITE_KV.put(key,JSON.stringify(items));
+      return J({ok:1,item});
+     }
+     if(r.method==='DELETE'){
+      const id=str(u.searchParams.get('id'),40);
+      if(!id)return J({e:'شناسه گزارش لازم است'},400);
+      const items=(await env.SITE_KV.get(key,{type:'json'}))||[];
+      const next=items.filter(x=>x.id!==id);
+      if(next.length===items.length)return J({e:'گزارش پیدا نشد'},404);
+      await env.SITE_KV.put(key,JSON.stringify(next));
+      return J({ok:1});
+     }
+    }
+
     if(p==='/api/admin/me')return J({ok:1});
 
     if(p==='/api/admin/site'&&r.method==='PUT'){
