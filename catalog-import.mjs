@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  استخراج محصولات / دسته‌ها / عکس‌ها / دیتاشیت‌ها از یک سایت ووکامرس (مثل torkhydraulics.com)
+  استخراج محصولات / دسته‌ها / عکس‌ها / دیتاشیت‌ها از یک سایت ووکامرس
   و ساخت فایل JSON سازگار با پنل مدیریت هیدروماتیک موسوی (cx = دسته‌ها، ex = محصولات، det = دیتاشیت).
   نیازها: Node 18 به بالا. هیچ پکیجی نصب نمی‌خواهد.
 
@@ -19,7 +19,8 @@ const OUT = String(opt('out', 'import-out'));
 const SITE = opt('site') && String(opt('site')).replace(/\/$/, '');
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; catalog-importer)', accept: '*/*' };
 const log = (...a) => console.error(...a);
-const BRAND = new RegExp(String(opt('brand', 'tork')).split(',').map(b => b.trim()).filter(Boolean).map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s-]*')).join('|') + '(?:[\\s-]*hydraulics?)?(?:\\.com)?', 'gi');
+const BRAND_NAMES = String(opt('brand', 'tork,elite')).split(',').map(b => b.trim()).filter(Boolean);
+const BRAND = new RegExp(BRAND_NAMES.length ? BRAND_NAMES.map(b => b.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\const BRAND = new RegExp(String(opt('brand', 'tork')).split(',').map(b => b.trim()).filter(Boolean).map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s-]*')).join('|') + '(?:[\\s-]*hydraulics?)?(?:\\.com)?', 'gi');').replace(/\\s+/g, '[\\\\s-]*')).join('|') + '(?:[\\\\s-]*hydraulics?)?(?:\\\\.com)?' : '(?!)', 'gi');
 const scrub = s => String(s || '').replace(BRAND, '').replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[\s\-–|:]+|[\s\-–|:]+$/g, '').trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
