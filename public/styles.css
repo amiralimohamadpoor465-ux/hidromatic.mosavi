@@ -119,3 +119,11 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 .hm-wa-icon{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #fff;border-radius:50%;font-size:17px;line-height:1}
 #waContact{display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:560px){.hm-floating-whatsapp{right:12px;bottom:12px;padding:11px 14px;font-size:12px;box-shadow:0 5px 18px rgba(10,80,45,.24)}}
+
+/* Clear hierarchy for equipment families and their product subgroups */
+.hm-catalog-subgroup{margin-top:28px}
+.hm-catalog-subgroup-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:12px 16px;border-inline-start:4px solid #d49b43;background:rgba(60,124,168,.06);border-radius:8px}
+.hm-catalog-subgroup-head h3{margin:0;font-size:clamp(16px,2vw,21px);font-weight:850}
+.hm-catalog-subgroup-head span{font-size:12px;opacity:.75;white-space:nowrap}
+.hm-category-subgroup{margin:14px 0}
+.hm-category-subgroup h4{margin:0 0 8px;font-size:14px;font-weight:800}
