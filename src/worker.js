@@ -30,7 +30,7 @@ const sourceUrl=v=>{v=str(v,500);try{const u=new URL(v);return u.protocol==='htt
 const sourcePdfs=v=>Array.isArray(v)?v.slice(0,20).map(x=>{x=str(x,500);try{const u=new URL(x);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&/\.pdf$/i.test(u.pathname)?x:''}catch(e){return ''}}).filter(Boolean):[];
 
 function clean(s){
- const o={v:1,settings:{phone:str(s?.settings?.phone,30)},banners:[],ov:{},det:{},ex:[],cx:[],co:{},catalogs:Array.isArray(s?.catalogs)?s.catalogs.slice(0,20).map(x=>({title:str(x.title,120),url:sourcePdfs([x.url])[0]||''})).filter(x=>x.url):[]};
+ const o={v:1,settings:{phone:str(s?.settings?.phone,30),whatsapp:str(s?.settings?.whatsapp,30)},banners:[],ov:{},det:{},ex:[],cx:[],co:{},catalogs:Array.isArray(s?.catalogs)?s.catalogs.slice(0,20).map(x=>({title:str(x.title,120),url:sourcePdfs([x.url])[0]||''})).filter(x=>x.url):[]};
 
  for(let i=0;i<4;i++){
   const b=s?.banners?.[i]||{};
@@ -123,6 +123,22 @@ export default {
   const u=new URL(r.url),p=u.pathname;
 
   try{
+   if(p.startsWith('/img/catalog/')&&r.method==='GET'){
+    const key=decodeURIComponent(p.slice('/img/catalog/'.length));
+    if(!/^imp-[a-z0-9-]{1,110}$/.test(key))return new Response('bad',{status:400});
+    const cr=await env.ASSETS.fetch(new Request('https://assets/tork-catalog.json'));
+    if(!cr.ok)return new Response('not found',{status:404});
+    const c=await cr.json(),item=(c.ex||[]).find(x=>x.key===key),src=item&&item.img;
+    if(!src)return new Response('not found',{status:404});
+    let u;try{u=new URL(src)}catch(e){return new Response('bad image',{status:400})}
+    if(u.protocol!=='https:'||u.hostname!=='torkhydraulics.com'||!u.pathname.startsWith('/wp-content/uploads/'))return new Response('bad image',{status:400});
+    const upstream=await fetch(u.toString(),{headers:{'accept':'image/avif,image/webp,image/*'}});
+    if(!upstream.ok)return new Response('image unavailable',{status:upstream.status});
+    const type=upstream.headers.get('content-type')||'image/jpeg';
+    if(!type.startsWith('image/'))return new Response('bad image type',{status:415});
+    return new Response(upstream.body,{headers:{'content-type':type,'cache-control':'public, max-age=86400, s-maxage=604800','x-content-type-options':'nosniff','access-control-allow-origin':'*'}});
+   }
+
    if(p.startsWith('/img/')&&r.method==='GET'){
     const id=p.slice(5);
     if(!/^[A-Za-z0-9_-]{6,40}$/.test(id))return new Response('bad',{status:400});
