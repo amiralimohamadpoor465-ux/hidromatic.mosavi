@@ -91,10 +91,14 @@ try {
       const byId = Object.fromEntries(PC.categories.map(c => [c.id, c]));
       document.querySelectorAll('.product-card').forEach(card => {
         const cat = byId[card.dataset.c];
-        const first = cat && (cat.docs || []).find(d => d.scope === 'family');
+        const first = cat && (cat.docs || []).find(d => d.scope === 'family' && d.brand !== 'Elite');
+        const elite = cat && (cat.docs || []).find(d => d.brand === 'Elite');
         const anchor = card.querySelector('.product-more');
+        if (elite && anchor && !card.querySelector('.hm-elite-page-link')) {
+          anchor.insertAdjacentHTML('afterend', '<a class="product-quote hm-elite-page-link" href="' + E(elite.url) + '" target="_blank" rel="noopener noreferrer"><span>کاتالوگ الیت · صفحه مرتبط این گروه</span><b>PDF ↗</b></a>');
+        }
         if (first && anchor && !card.querySelector('.hm-family-doc-link')) {
-          anchor.insertAdjacentHTML('afterend', '<a class="product-quote hm-family-doc-link" href="' + E(first.url) + '" target="_blank" rel="noopener noreferrer"><span>کاتالوگ مرجع این گروه (خانواده محصول)</span><b>↗</b></a>');
+          anchor.insertAdjacentHTML('afterend', '<a class="product-quote hm-family-doc-link" href="' + E(first.url) + '" target="_blank" rel="noopener noreferrer"><span>مرجع فنی تکمیلی این خانواده</span><b>↗</b></a>');
         }
       });
       const baseOpen = openItem;
