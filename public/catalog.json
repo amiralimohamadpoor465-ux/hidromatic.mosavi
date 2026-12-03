@@ -642,7 +642,7 @@
       [
         "اکچویتور پنوماتیک انگل ولو Type 2000",
         "Type 2000 Pneumatic Actuator",
-        "valves.jpg",
+        "https://www.burkert.com/var/buerkert/storage/images/0/6/0/9/13089060-8-eng-INT/4d423f275af1-2000_151_A_angle_seat_thread_cast_valve.png",
         "اکچویتور پنوماتیک بخش محرک شیر است و با فشار هوای فرمان، ساقه و مجموعه آب‌بند را حرکت می‌دهد. نمونه مرجع رسمی Bürkert Type 2000 است؛ انتخاب قطعه باید با قطر اکچویتور، عملکرد نرمال‌بسته/باز و مدل بدنه تطبیق داده شود.",
         "The pneumatic actuator drives the valve stem and sealing assembly using pilot air. Bürkert Type 2000 is used here as an official reference; match actuator size, control function and valve body before ordering.",
         "مرجع: Bürkert Type 2000؛ PA یا PPS در پیکربندی‌های مشخص؛ ابعاد و نیروی محرک تابع سایز و مدل است.",
@@ -661,7 +661,7 @@
       [
         "اکچویتور پنوماتیک انگل ولو Type 2100",
         "Type 2100 Pneumatic Actuator",
-        "valves.jpg",
+        "https://www.burkert.com/var/buerkert/storage/images/6/0/9/5/505906-32-eng-INT/056c873c1513-2100_027_A_thread_montage.png",
         "اکچویتور ELEMENT برای شیر زاویه‌ای Type 2100 به‌عنوان یک مجموعه مستقل قابل شناسایی است. این قطعه را باید بر اساس قطر محرک، فشار هوای فرمان، نوع عملکرد و اتصال به بدنه انتخاب کرد.",
         "The ELEMENT actuator used with Type 2100 angle-seat valves can be specified as a separate assembly. Select by actuator size, pilot-air pressure, control function and body interface.",
         "مرجع: Bürkert Type 2100؛ فشار و دمای مجاز تابع ترکیب کامل شیر و شماره فنی است.",
@@ -680,7 +680,7 @@
       [
         "کیت آب‌بندی و پکینگ اکچویتور",
         "Actuator Seal & Packing Kit",
-        "valves.jpg",
+        "https://www.burkert.com/var/buerkert/storage/images/6/8/1/8/8168186-30-eng-INT/9f049a524fa1-KOMP_SET_KK02_mehr_001_A.png",
         "کیت آب‌بندی برای سرویس پکینگ ساقه، اورینگ‌ها و آب‌بندهای مرتبط استفاده می‌شود. در خانواده Bürkert Type 2000/2100 مجموعه‌های SET5 به‌عنوان کیت آب‌بندی/پکینگ معرفی شده‌اند؛ شماره سفارش دقیق به سایز و نسخه شیر وابسته است.",
         "The seal kit services the stem packing, O-rings and related seals. Bürkert Type 2000/2100 documentation identifies SET5 sealing/packing sets; the exact order number depends on valve size and revision.",
         "مرجع قطعه: SET5؛ پیش از سفارش با سایز اکچویتور و شماره سریال/آرتیکل تطبیق شود.",
@@ -699,7 +699,7 @@
       [
         "مجموعه دیسک، سیت و پین انگل ولو",
         "Angle Valve Seat, Disc & Pin Set",
-        "valves.jpg",
+        "https://www.burkert.com/var/buerkert/storage/images/6/8/1/8/8168186-30-eng-INT/9f049a524fa1-KOMP_SET_KK02_mehr_001_A.png",
         "این مجموعه در پایین بدنه قرار می‌گیرد و شامل قطعات آب‌بندی نشیمن، دیسک/صفحه متحرک و پین اتصال ساقه است. در مستندات Bürkert برای Type 2000 و 2100 مجموعه SET6 یا Valve Set معرفی شده است.",
         "This lower valve assembly contains the seat sealing parts, moving swivel plate/disc and stem pin. Bürkert Type 2000/2100 documentation identifies the corresponding SET6 or valve set.",
         "مرجع قطعه: SET6؛ نوع آب‌بند و ابعاد باید با بدنه و سیال سازگار باشد.",
@@ -718,7 +718,7 @@
       [
         "هد کنترلی و شیر پایلوت اکچویتور",
         "Control Head & Pilot Valve",
-        "valves.jpg",
+        "https://www.burkert.com/var/buerkert/storage/images/8/8/2/6/2916288-22-eng-INT/ff27b1122a23-8691_015_A_ControlHead_ELEMENT.png",
         "هد کنترلی روی اکچویتور نصب می‌شود و می‌تواند شیر پایلوت، نشانگر LED و حسگر موقعیت را در یک مجموعه داشته باشد. Bürkert Type 8691 برای خانواده 21XX و Type 8697 برای محرک‌های CLASSIC از مراجع رسمی این گروه هستند.",
         "A control head mounts on the actuator and can combine a pilot valve, LED indication and position sensing. Bürkert Type 8691 for 21XX and Type 8697 for CLASSIC actuators are official references.",
         "مرجع: Type 8691 و Type 8697؛ سازگاری با قطر و سری اکچویتور الزامی است.",
@@ -741,7 +741,7 @@
       [
         "نشانگر موقعیت و فیدبک الکتریکی",
         "Electrical Position Indicator & Feedback",
-        "valves.jpg",
+        "https://www.burkert.com/var/buerkert/storage/images/4/1/6/9/2819614-30-eng-INT/3b90e272df18-1060_002_A_optical_electrical_Feedback_20xx_Accessories.png",
         "نشانگر موقعیت، وضعیت باز یا بسته بودن شیر را به‌صورت بصری یا با سیگنال الکتریکی اعلام می‌کند. در مجموعه‌های Bürkert از سری‌های 8691 و 8697 استفاده می‌شود؛ انتخاب باید با نوع اکچویتور و سیستم کنترل سازگار باشد.",
         "A position indicator reports whether the valve is open or closed visually or through an electrical signal. Bürkert 8691 and 8697 families are references; match them to the actuator and control system.",
         "مرجع: Type 8691/8697؛ خروجی، نوع حسگر و درجه حفاظت بر اساس نسخه انتخابی بررسی شود.",
