@@ -1,9 +1,9 @@
 name: Build 162 exclusive Tork product photos
 
 on:
-  pull_request:
+  push:
     branches:
-      - main
+      - feat/162-exclusive-hydraulic-product-photos
 
 permissions:
   contents: write
