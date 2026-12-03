@@ -3,12 +3,20 @@
   "brand": "هیدروماتیک موسوی",
   "verifiedAt": "2026-12-03",
   "sourceLibrary": "https://www.shako.com.tw/download/download.htm",
-  "sourceNote": "منابع از صفحات رسمی SHAKO، کاتالوگ رسمی کامل AirTAC و کاتالوگ آنلاین SMC انتخاب شده‌اند. PDFهای SHAKO مستقیماً به فایل سازنده پیوند دارند؛ سایر لینک‌ها به صفحه رسمی کاتالوگ یا کاتالوگ آنلاین می‌روند. این اسناد مرجع خانواده محصول‌اند، نه تأیید تطبیق با مدل‌های عمومی SC/DNC/MA/SDA/TN یا شماره سفارش مشخص.",
+  "sourceNote": "منابع از صفحات رسمی SHAKO، کاتالوگ رسمی کامل AirTAC و کاتالوگ آنلاین SMC انتخاب شده‌اند. PDFهای SHAKO مستقیماً به فایل سازنده پیوند دارند؛ سایر لینک‌ها به صفحه رسمی کاتالوگ یا کاتالوگ آنلاین می‌روند. این اسناد مرجع خانواده محصول‌اند، نه تأیید تطبیق با مدل‌های عمومی SC/DNC/MA/SDA/TN یا شماره سفارش مشخص. کاتالوگ اصلی Elite Pneumatic نسخه 2022 نیز برای هر گروه با پیوند مستقیم به صفحه مرتبط افزوده شده است.",
   "categories": [
     {
       "id": "air",
       "fa": "واحدهای مراقبت هوا و FRL",
       "docs": [
+        {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — واحدهای مراقبت هوا و FRL",
+          "edition": "نسخه ۲۰۲۲ · صفحه 4",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=4",
+          "type": "pdf",
+          "scope": "family"
+        },
         {
           "brand": "SHAKO",
           "title": "کاتالوگ رسمی ترکیب‌های فیلتر، رگلاتور و روغن‌زن (FRL)",
@@ -39,6 +47,14 @@
       "id": "valves",
       "fa": "شیرهای پنوماتیک و شیرهای برقی",
       "docs": [
+        {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — شیرهای پنوماتیک و شیرهای برقی",
+          "edition": "نسخه ۲۰۲۲ · صفحه 18",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=18",
+          "type": "pdf",
+          "scope": "family"
+        },
         {
           "brand": "SHAKO",
           "title": "کاتالوگ شیرهای سلونوئیدی و کنترل پنوماتیک",
@@ -77,6 +93,14 @@
       "id": "cylinders",
       "fa": "جک‌ها و سیلندرهای پنوماتیک",
       "docs": [
+        {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — جک‌ها و سیلندرهای پنوماتیک",
+          "edition": "نسخه ۲۰۲۲ · صفحه 32",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=32",
+          "type": "pdf",
+          "scope": "family"
+        },
         {
           "brand": "SHAKO",
           "title": "کاتالوگ سیلندرهای استاندارد و قلمی",
@@ -132,6 +156,14 @@
       "fa": "اتصالات پنوماتیک",
       "docs": [
         {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — اتصالات پنوماتیک",
+          "edition": "نسخه ۲۰۲۲ · صفحه 44",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=44",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
           "brand": "SHAKO",
           "title": "کاتالوگ اتصالات و صداخفه‌کن‌ها",
           "edition": "صفحه رسمی دانلود",
@@ -161,6 +193,14 @@
       "id": "tubes",
       "fa": "شیلنگ‌ها و لوله‌های پنوماتیک",
       "docs": [
+        {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — شیلنگ‌ها و لوله‌های پنوماتیک",
+          "edition": "نسخه ۲۰۲۲ · صفحه 54",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=54",
+          "type": "pdf",
+          "scope": "family"
+        },
         {
           "brand": "SHAKO",
           "title": "کاتالوگ لوله‌های PU و NY و ضربه‌گیرها",
@@ -192,6 +232,14 @@
       "fa": "کوپلینگ‌ها و اتصالات سریع پنوماتیک",
       "docs": [
         {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — کوپلینگ‌ها و اتصالات سریع پنوماتیک",
+          "edition": "نسخه ۲۰۲۲ · صفحه 58",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=58",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
           "brand": "SMC",
           "title": "کاتالوگ آنلاین اتصالات و تجهیزات لوله‌کشی",
           "edition": "WEB Catalog",
@@ -221,6 +269,14 @@
       "id": "accessories",
       "fa": "لوازم جانبی پنوماتیک، سنسور و کیت تعمیر",
       "docs": [
+        {
+          "brand": "Elite",
+          "title": "کاتالوگ اصلی الیت پنوماتیک — لوازم جانبی پنوماتیک، سنسور و کیت تعمیر",
+          "edition": "نسخه ۲۰۲۲ · صفحه 62",
+          "url": "https://elitepneumatic.ir/wp-content/uploads/2023/05/Elite-Pneumatic-Catalog-2022.pdf#page=62",
+          "type": "pdf",
+          "scope": "family"
+        },
         {
           "brand": "SHAKO",
           "title": "کاتالوگ رسمی لوازم جانبی، کویل، کانکتور و کیت‌ها",
