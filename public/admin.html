@@ -60,7 +60,7 @@ $('#stt').value=o.status||'';$('#stt').onchange=e=>{o.status=e.target.value;dirt
 box.querySelectorAll('[data-k]').forEach(el=>{const t=el.dataset.k,src=['price','salePrice','fa','en','faD','enD','faS','enS'].includes(t)?o:d;el.oninput=()=>{src[t]=Array.isArray(src[t])?el.value.split('\n').map(s=>s.trim()).filter(Boolean):el.value;dirty=true}});
 imgWire(box,o,()=>edit());pdfWire(box,o,()=>edit());
 if(!x.ex)$('#hdbtn').onclick=()=>{if(confirm('این محصول از سایت حذف شود؟')){o.hidden=true;dirty=true;cur=null;prods();toast('حذف شد؛ ذخیره و انتشار را بزنید')}};
-if(x.ex)$('#dl').onclick=()=>{if(confirm('این محصول حذف شود؟')){SITE.ex=SITE.ex.filter(z=>z!==x.ex);delete SITE.det[x.key];dirty=true;cur=null;prods()}};box.scrollIntoView({behavior:'smooth'})}
+if(x.ex)$('#dl').onclick=()=>{if(confirm('این محصول از سایت مخفی شود؟')){x.ex.hidden=true;dirty=true;cur=null;prods()}};box.scrollIntoView({behavior:'smooth'})}
 /* ---- categories ---- */
 function catTab(){const L=allCats(),act=L.filter(c=>!isHid(c)),del=L.filter(isHid),nm=c=>E((c.base&&(SITE.co[c.id]||{}).fa)||c.fa);$('#pn').innerHTML=`<div class="card"><b>دسته‌بندی‌های سایت</b>${act.map(c=>`<div class="li"><span>${nm(c)} <small>— ${E(c.group||'بدون گروه مادر')}</small></span><span><button class="btn p" data-ce="${c.id}">ویرایش</button> <button class="btn" data-cp="${c.id}">زیرگروه‌ها</button> <button class="btn r" data-cd="${c.id}">حذف دسته</button></span></div>`).join('')}<div class="row"><button class="btn g" id="nc">+ دسته جدید</button></div></div>${del.length?`<div class="card"><b>دسته‌های حذف‌شده</b><br><small>این‌ها روی سایت نیستند. با «بازگردانی» دوباره نمایش داده می‌شوند.</small>${del.map(c=>`<div class="li"><span>${nm(c)}</span><span><button class="btn g" data-cr="${c.id}">بازگردانی</button></span></div>`).join('')}</div>`:''}<div id="ed"></div>`;
 const get=id=>L.find(c=>c.id===id);
@@ -70,7 +70,7 @@ document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>catDel(get(b.dat
 document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{const c=get(b.dataset.cr);if(c.base){SITE.co[c.id]=SITE.co[c.id]||{};SITE.co[c.id].hidden=false}else c.cx.hidden=false;dirty=true;catTab();toast('بازگردانی شد؛ ذخیره و انتشار را بزنید')});
 $('#nc').onclick=()=>{const x={id:'c'+Math.random().toString(36).slice(2,8),fa:'دسته جدید',en:'',faDesc:'',enDesc:'',group:'تجهیزات جدید',groupEn:'New Equipment',img:'',hidden:false};SITE.cx.push(x);dirty=true;catTab();catEdit({id:x.id,fa:x.fa,items:[],cx:x})}}
 function catDel(c){const n=(c.base&&(SITE.co[c.id]||{}).fa)||c.fa;if(!confirm('دسته «'+n+'» از سایت حذف شود؟'))return;
-if(c.base){SITE.co[c.id]=SITE.co[c.id]||{};SITE.co[c.id].hidden=true}else{SITE.ex.filter(z=>z.cat===c.id).forEach(z=>delete SITE.det[z.key]);SITE.ex=SITE.ex.filter(z=>z.cat!==c.id);SITE.cx=SITE.cx.filter(z=>z!==c.cx)}
+if(c.base){SITE.co[c.id]=SITE.co[c.id]||{};SITE.co[c.id].hidden=true}else{c.cx.hidden=true}
 if(cat===c.id)cat=CAT.find(z=>!(SITE.co[z.id]||{}).hidden&&z.id!==c.id)?.id||CAT[0].id;dirty=true;catTab();toast('دسته حذف شد؛ ذخیره و انتشار را بزنید')}
 function catEdit(c){const o=c.base?(SITE.co[c.id]=SITE.co[c.id]||{fa:'',en:'',faDesc:'',enDesc:'',img:'',hidden:false}):c.cx,box=$('#ed');
 box.innerHTML=`<div class="card"><b>ویرایش دسته: ${E(c.base?c.fa:o.fa)}</b>${c.base?'<br><small>خالی بگذارید تا نام و متن پیش‌فرض سایت بماند.</small>':''}
