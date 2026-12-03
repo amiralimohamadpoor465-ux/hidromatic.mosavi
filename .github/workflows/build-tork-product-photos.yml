@@ -1,12 +1,9 @@
 name: Build 162 exclusive Tork product photos
 
 on:
-  push:
+  pull_request:
     branches:
-      - feat/162-exclusive-hydraulic-product-photos
-    paths:
-      - .github/workflows/build-tork-product-photos.yml
-      - catalog-import.mjs
+      - main
 
 permissions:
   contents: write
