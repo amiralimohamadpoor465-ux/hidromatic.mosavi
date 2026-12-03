@@ -1,0 +1,17 @@
+name: Unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o hidromatic-worker.zip
+          rm hidromatic-worker.zip
+          git config user.name "bot"
+          git config user.email "bot@example.com"
+          git add -A
+          git commit -m "extract project"
+          git push
