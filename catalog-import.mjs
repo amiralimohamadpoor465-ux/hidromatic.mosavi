@@ -184,6 +184,7 @@ async function main() {
   const media = await mediaPdfs(); log('PDF در کتابخانه‌ی رسانه:', media.length);
   const R = build(data, media);
 
+  let loose = [];
   if (!NO_MEDIA) {
   // دانلود رسانه فقط در حالت صریح؛ حالت پیش‌فرض به فایل‌های دارای حق نشر دست نمی‌زند.
   // عکس‌ها
@@ -203,11 +204,11 @@ async function main() {
       it.pdfFile = seen.get(u);
     }
   });
-  const used = new Set(R.items.flatMap(i => i.pdfs)); const loose = [...new Map(media.filter(m => !used.has(m.url)).map(m => [m.url, m])).values()];
+  const used = new Set(R.items.flatMap(i => i.pdfs)); loose = [...new Map(media.filter(m => !used.has(m.url)).map(m => [m.url, m])).values()];
   await fs.mkdir(path.join(OUT, 'catalogs'), { recursive: true });
   const catLines = [];
   await pool(loose, 4, async m => { const f = (slugify(scrub(m.title)) || slugify(m.url.split('/').pop())).slice(0, 80) + '.pdf'; await fs.writeFile(path.join(OUT, 'catalogs', f), await get(m.url, { bin: true })); catLines.push(`${f}\t${scrub(m.title)}`); });
-  await fs.writeFile(path.join(OUT, 'catalogs/INDEX.tsv'), catLines.join('\\n'));
+  await fs.writeFile(path.join(OUT, 'catalogs/INDEX.tsv'), catLines.join('\n'));
   } else {
     log('حالت بدون دانلود رسانه فعال است؛ تصاویر و PDFها فقط به‌صورت پیوند منبع نگه داشته می‌شوند.');
   }
