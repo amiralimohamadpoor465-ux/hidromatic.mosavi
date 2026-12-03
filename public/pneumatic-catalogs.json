@@ -1,0 +1,259 @@
+{
+  "v": 1,
+  "brand": "هیدروماتیک موسوی",
+  "verifiedAt": "2026-12-03",
+  "sourceLibrary": "https://www.shako.com.tw/download/download.htm",
+  "sourceNote": "منابع از صفحات رسمی SHAKO، کاتالوگ رسمی کامل AirTAC و کاتالوگ آنلاین SMC انتخاب شده‌اند. PDFهای SHAKO مستقیماً به فایل سازنده پیوند دارند؛ سایر لینک‌ها به صفحه رسمی کاتالوگ یا کاتالوگ آنلاین می‌روند. این اسناد مرجع خانواده محصول‌اند، نه تأیید تطبیق با مدل‌های عمومی SC/DNC/MA/SDA/TN یا شماره سفارش مشخص.",
+  "categories": [
+    {
+      "id": "air",
+      "fa": "واحدهای مراقبت هوا و FRL",
+      "docs": [
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ رسمی ترکیب‌های فیلتر، رگلاتور و روغن‌زن (FRL)",
+          "edition": "صفحه دانلود سازنده",
+          "url": "https://www.shako.com.tw/download/download29.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین تجهیزات آماده‌سازی هوا و واحدهای FRL",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "AirTAC",
+          "title": "کاتالوگ جامع تجهیزات پنوماتیک؛ شامل FRL",
+          "edition": "Official product catalogue · 2025",
+          "url": "https://eu-en.airtac.com/upload/2025051209452319810.PDF",
+          "type": "pdf",
+          "scope": "family"
+        }
+      ]
+    },
+    {
+      "id": "valves",
+      "fa": "شیرهای پنوماتیک و شیرهای برقی",
+      "docs": [
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ شیرهای سلونوئیدی و کنترل پنوماتیک",
+          "edition": "PDF سازنده · 2025",
+          "url": "https://www.shako.com.tw/proimages/2_2020_en/Unit/2_Solenoid_Valve/Solenoid_Valve_en.pdf",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ شیرهای دوطرفه سلونوئیدی",
+          "edition": "PDF سازنده · 2025",
+          "url": "https://www.shako.com.tw/proimages/2_2020_en/Unit/4_2way_Solenoid_Valve/2way_Solenoid_Valve_en.pdf",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "فهرست رسمی شیرهای کنترل دستی، مکانیکی و سایر شیرها",
+          "edition": "صفحه دانلود سازنده",
+          "url": "https://www.shako.com.tw/download/download25.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین شیرهای کنترل جهت پنوماتیک",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        }
+      ]
+    },
+    {
+      "id": "cylinders",
+      "fa": "جک‌ها و سیلندرهای پنوماتیک",
+      "docs": [
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ سیلندرهای استاندارد و قلمی",
+          "edition": "PDF سازنده · 2025-01-03",
+          "url": "https://www.shako.com.tw/proimages/2_2020_en/Unit/3_Cylinder/Standard__Pen_Cylinders-0103.pdf",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ جک‌های راهنما، اسلاید و مینی‌گریپر",
+          "edition": "PDF سازنده · 2024-11-01",
+          "url": "https://www.shako.com.tw/proimages/2_2020_en/Unit/3_Cylinder/Slide_Guide_MiniGripperCylinder-1007.pdf",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ جک‌های دوشفت، جیگ و نصب آزاد",
+          "edition": "PDF سازنده · 2024-10-07",
+          "url": "https://www.shako.com.tw/proimages/2_2020_en/Unit/3_Cylinder/Jig_DoubleRod_FreeMountedCylinder-1007.pdf",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ جک‌های روتاری، رادلس و بوستر",
+          "edition": "PDF سازنده · 2025-06-11",
+          "url": "https://www.shako.com.tw/proimages/2_2020_en/Unit/3_Cylinder/Rotary__Rodless__Boosting_Cylinder_en.pdf",
+          "type": "pdf",
+          "scope": "family"
+        },
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین سیلندرها و عملگرهای پنوماتیک",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "AirTAC",
+          "title": "کاتالوگ جامع سیلندرها و عملگرهای پنوماتیک",
+          "edition": "Official product catalogue · 2025",
+          "url": "https://eu-en.airtac.com/upload/2025051209452319810.PDF",
+          "type": "pdf",
+          "scope": "family"
+        }
+      ]
+    },
+    {
+      "id": "fittings",
+      "fa": "اتصالات پنوماتیک",
+      "docs": [
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ اتصالات و صداخفه‌کن‌ها",
+          "edition": "صفحه رسمی دانلود",
+          "url": "https://www.shako.com.tw/download/download32.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین اتصالات و تجهیزات لوله‌کشی",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "AirTAC",
+          "title": "کاتالوگ جامع اتصالات پنوماتیک",
+          "edition": "Official product catalogue · 2025",
+          "url": "https://eu-en.airtac.com/upload/2025051209452319810.PDF",
+          "type": "pdf",
+          "scope": "family"
+        }
+      ]
+    },
+    {
+      "id": "tubes",
+      "fa": "شیلنگ‌ها و لوله‌های پنوماتیک",
+      "docs": [
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ لوله‌های PU و NY و ضربه‌گیرها",
+          "edition": "صفحه رسمی دانلود",
+          "url": "https://www.shako.com.tw/download/download32.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین لوله‌ها و تجهیزات پنوماتیک",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "AirTAC",
+          "title": "کاتالوگ جامع لوله و متعلقات پنوماتیک",
+          "edition": "Official product catalogue · 2025",
+          "url": "https://eu-en.airtac.com/upload/2025051209452319810.PDF",
+          "type": "pdf",
+          "scope": "family"
+        }
+      ]
+    },
+    {
+      "id": "couplings",
+      "fa": "کوپلینگ‌ها و اتصالات سریع پنوماتیک",
+      "docs": [
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین اتصالات و تجهیزات لوله‌کشی",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "کتابخانه رسمی اتصالات، فیتینگ‌ها و متعلقات",
+          "edition": "صفحه دانلود سازنده",
+          "url": "https://www.shako.com.tw/download/download32.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "AirTAC",
+          "title": "کاتالوگ جامع قطعات و اتصالات پنوماتیک",
+          "edition": "Official product catalogue · 2025",
+          "url": "https://eu-en.airtac.com/upload/2025051209452319810.PDF",
+          "type": "pdf",
+          "scope": "family"
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "fa": "لوازم جانبی پنوماتیک، سنسور و کیت تعمیر",
+      "docs": [
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ رسمی لوازم جانبی، کویل، کانکتور و کیت‌ها",
+          "edition": "صفحه دانلود سازنده",
+          "url": "https://www.shako.com.tw/download/download32.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SHAKO",
+          "title": "کاتالوگ قطعات و گزینه‌های کیت تعمیر شیرها",
+          "edition": "صفحه دانلود سازنده · 2026-02-12",
+          "url": "https://www.shako.com.tw/download/download25.htm",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "SMC",
+          "title": "کاتالوگ آنلاین سنسورها و تجهیزات جانبی پنوماتیک",
+          "edition": "WEB Catalog",
+          "url": "https://www.smcworld.com/webcatalog/en-jp/categoryID/1035",
+          "type": "catalog",
+          "scope": "family"
+        },
+        {
+          "brand": "AirTAC",
+          "title": "کاتالوگ جامع لوازم جانبی پنوماتیک",
+          "edition": "Official product catalogue · 2025",
+          "url": "https://eu-en.airtac.com/upload/2025051209452319810.PDF",
+          "type": "pdf",
+          "scope": "family"
+        }
+      ]
+    }
+  ]
+}
