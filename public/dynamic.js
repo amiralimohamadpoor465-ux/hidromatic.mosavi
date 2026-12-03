@@ -50,5 +50,19 @@ const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id
  if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(ph&&q)q.href='tel:'+ph};
 const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}';document.head.appendChild(st);
 render();
-const docs=S.catalogs||[];if(docs.length){const host=document.querySelector('#catalogSections');if(host){const sec=document.createElement('section');sec.className='catalog-category hm-source-catalogs';sec.innerHTML=`<div class="catalog-category-head"><div><h3>${lang==='en'?'Reference catalogues':'کاتالوگ‌ها و مدارک مرجع'}</h3><p>${lang==='en'?'Original documents hosted by the source website':'فایل‌ها از وب‌سایت مرجع باز می‌شوند و در این پروژه کپی نشده‌اند'}</p></div></div><div class="catalog-page-grid">${docs.filter(d=>/^https?:\/\//i.test(d.url||'')).map(d=>`<article class="catalog-page"><span class="product-title">${E(d.title||'PDF catalogue')}</span><a class="product-more" href="${E(d.url)}" target="_blank" rel="noopener">${lang==='en'?'Open PDF':'مشاهده فایل PDF'}</a></article>`).join('')}</div>`;host.appendChild(sec)}}
-})();
+const docs = S.catalogs || [];
+if (docs.length) {
+  const host = document.querySelector('#catalogSections');
+  if (host) {
+    const links = docs.filter(d => /^https?:\/\//i.test(d.url || '')).map(d =>
+      '<article class="catalog-page"><span class="product-title">' + E(d.title || 'PDF catalogue') + '</span><a class="product-more" href="' + E(d.url) + '" target="_blank" rel="noopener">' + (lang === 'en' ? 'Open PDF' : 'مشاهده فایل PDF') + '</a></article>'
+    ).join('');
+    if (links) {
+      const sec = document.createElement('section');
+      sec.className = 'catalog-category hm-source-catalogs';
+      sec.innerHTML = '<div class="catalog-category-head"><div><h3>' + (lang === 'en' ? 'Reference catalogues' : 'کاتالوگ‌ها و مدارک مرجع') + '</h3><p>' + (lang === 'en' ? 'Original documents hosted by the source website' : 'فایل‌ها از وب‌سایت مرجع باز می‌شوند و در این پروژه کپی نشده‌اند') + '</p></div></div><div class="catalog-page-grid">' + links + '</div>';
+      host.appendChild(sec);
+    }
+  }
+}
+})();;
