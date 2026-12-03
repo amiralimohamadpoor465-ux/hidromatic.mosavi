@@ -32,7 +32,7 @@ const slides=[...document.querySelectorAll('.slide')];
 cats.length=0;
 const CO=S.co||{};
 for(let i=cats.length-1;i>=0;i--){const c=cats[i],o=CO[c.id];if(!o)continue;if(o.hidden){cats.splice(i,1);continue}if(o.fa)c.fa=E(o.fa);if(o.en)c.en=E(o.en);if(o.faDesc)c.faDesc=E(o.faDesc);if(o.enDesc)c.enDesc=E(o.enDesc);if(o.img)c.cover=IMG(o.img)}
-(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:E(x.fa||x.id),en:toEnglish(x.en||x.fa||x.id,'Hydraulic equipment'),faDesc:E(x.faDesc),enDesc:E(x.enDesc||x.faDesc),group:E(x.group||''),groupEn:toEnglish(x.groupEn||x.group,'Hydraulic Equipment'),cover:x.img?(x.img.startsWith('http')?x.img:IMG(x.img)):'cylinders.jpg',items:[]})});
+(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:E(x.fa||x.id),en:toEnglish(x.en||x.fa||x.id,'Hydraulic equipment'),faDesc:E(x.faDesc),enDesc:E(x.enDesc||x.faDesc),group:E(x.group||''),groupEn:toEnglish(x.groupEn||x.group,'Hydraulic Equipment'),cover:x.img?(x.img.startsWith('http')?x.img:IMG(x.img)) :'hydraulic.jpg',items:[]})});
 /* items */
 const find=k=>{for(const c of cats){const it=c.items.find(x=>x[1]===k);if(it)return[c,it]}return[]};
 Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
@@ -40,7 +40,7 @@ Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
  if(o.fa)it[0]=E(o.fa);if(o.en)it[1]=toEnglish(o.en,'Hydraulic product');if(o.img)it[2]=IMG(o.img);if(o.faD)it[3]=E(o.faD);if(o.enD)it[4]=toEnglish(o.enD,'Please contact us for model-specific product information.');if(o.faS)it[5]=E(o.faS);if(o.enS)it[6]=toEnglish(o.enS,'Please confirm model-specific technical specifications with our team.');
  meta[k]=o});
 (S.ex||[]).forEach(x=>{const c=cats.find(c=>c.id===x.cat);if(!c)return;if(x.hidden)return;
- const key=x.key;c.items.push([E(x.fa||key),toEnglish(x.en||x.fa||key,'Hydraulic product '+(modelOf(x)||'')),x.img?(x.img.startsWith('http')?'../../img/catalog/'+encodeURIComponent(key):(x.img.startsWith('assets/products/')?x.img.slice(16):IMG(x.img))):'cylinders.jpg',E(x.faD),toEnglish(x.enD||x.faD,'Hydraulic component for industrial and mobile hydraulic systems. Confirm model, dimensions, pressure rating and connection type before ordering.'),E(x.faS),toEnglish(x.enS||x.faS,'Please confirm model-specific technical specifications with our team.')]);
+ const key=x.key;c.items.push([E(x.fa||key),toEnglish(x.en||x.fa||key,'Hydraulic product '+(modelOf(x)||'')),x.img?(x.img.startsWith('http')?'../../img/catalog/'+encodeURIComponent(key):(x.img.startsWith('assets/products/')?x.img.slice(16):IMG(x.img))) :'hydraulic.jpg',E(x.faD),toEnglish(x.enD||x.faD,'Hydraulic component for industrial and mobile hydraulic systems. Confirm model, dimensions, pressure rating and connection type before ordering.'),E(x.faS),toEnglish(x.enS||x.faS,'Please confirm model-specific technical specifications with our team.')]);
  c.items[c.items.length-1].key=key;meta[key]=x});
 const keyOf=it=>it.key||it[1];
 const badge=k=>{const m=meta[k];if(!m||!m.status)return'';const en=lang==='en';return`<span class="hm-st hm-${m.status}">${ST[m.status][en?1:0]}</span>`};
