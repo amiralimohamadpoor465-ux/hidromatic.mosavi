@@ -111,3 +111,11 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 .catalog-family-head:after{content:"";height:2px;width:72px;background:linear-gradient(90deg,#d49b43,#3c7ca8);position:absolute;bottom:-2px;inset-inline-start:0;border-radius:2px}
 @media(hover:none){.catalog-page.product-card:hover{transform:none}.product-card:hover .product-image-wrap img{transform:none}}
 @media(prefers-reduced-motion:reduce){.catalog-page.product-card,.product-image-wrap img,.hm-elite-page-link{transition:none!important;transform:none!important}}
+
+
+/* Always-visible WhatsApp contact action */
+.hm-floating-whatsapp{position:fixed;z-index:9999;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border-radius:999px;background:#16834b;color:#fff!important;font-weight:800;font-size:13px;box-shadow:0 8px 26px rgba(10,80,45,.25);border:2px solid rgba(255,255,255,.9);transition:transform .2s,box-shadow .2s}
+.hm-floating-whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,80,45,.32)}
+.hm-wa-icon{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #fff;border-radius:50%;font-size:17px;line-height:1}
+#waContact{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:560px){.hm-floating-whatsapp{right:12px;bottom:12px;padding:11px 14px;font-size:12px;box-shadow:0 5px 18px rgba(10,80,45,.24)}}
