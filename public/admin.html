@@ -19,14 +19,14 @@ let SITE,CAT,tab='p',cat='',cur=null,dirty=false;
 const toast=t=>{const d=document.createElement('div');d.className='msg';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)};
 const api=async(u,o={})=>{const r=await fetch(u,{...o,headers:{'x-hm':'1',...(o.headers||{})},credentials:'same-origin'});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.e||'خطا'),{s:r.status});return j};
 async function boot(){try{await api('/api/admin/me');await load();panel()}catch(e){login()}}
-async function load(){[SITE,CAT]=await Promise.all([fetch('/api/site',{cache:'no-store'}).then(r=>r.json()),fetch('/catalog.json').then(r=>r.json())]);SITE.ov=SITE.ov||{};SITE.det=SITE.det||{};SITE.ex=SITE.ex||[];SITE.banners=SITE.banners||[];SITE.settings=SITE.settings||{};while(SITE.banners.length<4)SITE.banners.push({});cat=cat||CAT[0].id}
+async function load(){[SITE,CAT]=await Promise.all([fetch('/api/site',{cache:'no-store'}).then(r=>r.json()),fetch('/catalog.json').then(r=>r.json())]);SITE.ov=SITE.ov||{};SITE.det=SITE.det||{};SITE.ex=SITE.ex||[];SITE.cx=SITE.cx||[];SITE.co=SITE.co||{};SITE.banners=SITE.banners||[];SITE.settings=SITE.settings||{};while(SITE.banners.length<4)SITE.banners.push({});cat=cat||CAT[0].id}
 function login(){$('#app').innerHTML=`<main><div class="card lg"><h3>ورود به پنل مدیریت</h3><label>نام کاربری</label><input id="u" autocomplete="username"><label>رمز عبور</label><input id="p" type="password" autocomplete="current-password"><div class="row"><button class="btn p" id="go">ورود</button></div></div></main>`;
 const go=async()=>{try{await api('/api/login',{method:'POST',body:JSON.stringify({u:$('#u').value,p:$('#p').value})});await load();panel()}catch(e){toast(e.message)}};$('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()}}
 async function save(){try{await api('/api/admin/site',{method:'PUT',body:JSON.stringify(SITE)});dirty=false;toast('ذخیره و منتشر شد');panel()}catch(e){toast(e.message)}}
-function panel(){const T=[['p','محصولات'],['b','بنرها'],['s','تنظیمات'],['a','حساب مدیر'],['k','پشتیبان']];
+function panel(){const T=[['p','محصولات'],['c','دسته‌ها'],['b','بنرها'],['s','تنظیمات'],['a','حساب مدیر'],['k','پشتیبان']];
 $('#app').innerHTML=`<header><b>پنل مدیریت هیدروماتیک موسوی</b><span><a href="/" style="color:#fff">مشاهده سایت</a> &nbsp; <button class="btn" id="lo">خروج</button></span></header><main><div class="tabs">${T.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="pn"></div><div class="sv"><span>${dirty?'تغییرات ذخیره‌نشده دارید':'همه تغییرات ذخیره شده'}</span><button class="btn g" id="sv">ذخیره و انتشار</button></div></main>`;
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;cur=null;panel()});$('#sv').onclick=save;$('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});login()};
-({p:prods,b:banners,s:settings,a:account,k:backup})[tab]()}
+({p:prods,c:catTab,b:banners,s:settings,a:account,k:backup})[tab]()}
 /* ---- upload ---- */
 async function upload(file){const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(file)});const sc=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
 const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'image/jpeg'},body:bl});return j.path}
@@ -37,8 +37,10 @@ function imgWire(box,o,redraw){box.querySelector('.fi').onchange=async e=>{const
 const F=(o,k,l,t,ph)=>`<label>${l}</label>${t?`<textarea data-k="${k}" placeholder="${E(ph||'')}">${E(Array.isArray(o[k])?o[k].join('\n'):o[k])}</textarea>`:`<input data-k="${k}" value="${E(o[k])}" placeholder="${E(ph||'')}">`}`;
 function wire(box,o){box.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{const k=el.dataset.k;o[k]=Array.isArray(o[k])?el.value.split('\n').map(x=>x.trim()).filter(Boolean):el.value;dirty=true})}
 /* ---- products ---- */
-function items(){const c=CAT.find(x=>x.id===cat);const base=c.items.map(it=>({key:it[1],base:it,ex:false}));const ex=SITE.ex.filter(x=>x.cat===cat).map(x=>({key:x.key,ex:x}));return base.concat(ex)}
-function prods(){const L=items();$('#pn').innerHTML=`<div class="card"><label>دسته‌بندی</label><select id="cs">${CAT.map(c=>`<option value="${c.id}" ${c.id===cat?'selected':''}>${E(c.fa)}</option>`).join('')}</select>
+function allCats(){return CAT.map(c=>({...c,base:true})).concat(SITE.cx.map(c=>({id:c.id,fa:c.fa||c.id,items:[],cx:c})))}
+const isHid=c=>c.base?!!(SITE.co[c.id]||{}).hidden:!!c.cx.hidden;
+function items(){const c=allCats().find(x=>x.id===cat)||allCats()[0];const base=c.items.map(it=>({key:it[1],base:it,ex:false}));const ex=SITE.ex.filter(x=>x.cat===cat).map(x=>({key:x.key,ex:x}));return base.concat(ex)}
+function prods(){const L=items();$('#pn').innerHTML=`<div class="card"><label>دسته‌بندی</label><select id="cs">${allCats().map(c=>`<option value="${c.id}" ${c.id===cat?'selected':''}>${E((c.base&&(SITE.co[c.id]||{}).fa)||c.fa)}${isHid(c)?' (مخفی)':''}</option>`).join('')}</select>
 ${L.map((x,i)=>{const o=x.ex||SITE.ov[x.key]||{};return `<div class="li"><span>${E(x.ex?x.ex.fa:x.base[0])} <span class="chip ${o.status||''}">${ST[o.status||'']}</span>${o.hidden?' <small>(مخفی)</small>':''}</span><span><button class="btn p" data-e="${i}">ویرایش</button></span></div>`}).join('')}
 <div class="row"><button class="btn g" id="nw">+ محصول جدید در این دسته</button></div></div><div id="ed"></div>`;
 $('#cs').onchange=e=>{cat=e.target.value;cur=null;prods()};
@@ -58,6 +60,21 @@ box.querySelectorAll('[data-k]').forEach(el=>{const t=el.dataset.k,src=['price',
 imgWire(box,o,()=>edit());pdfWire(box,o,()=>edit());
 if(!x.ex)$('#hdbtn').onclick=()=>{if(confirm('این محصول از سایت حذف شود؟')){o.hidden=true;dirty=true;cur=null;prods();toast('حذف شد؛ ذخیره و انتشار را بزنید')}};
 if(x.ex)$('#dl').onclick=()=>{if(confirm('این محصول حذف شود؟')){SITE.ex=SITE.ex.filter(z=>z!==x.ex);delete SITE.det[x.key];dirty=true;cur=null;prods()}};box.scrollIntoView({behavior:'smooth'})}
+/* ---- categories ---- */
+function catTab(){const L=allCats();$('#pn').innerHTML=`<div class="card"><b>دسته‌بندی‌های سایت</b>${L.map((c,i)=>`<div class="li"><span>${E((c.base&&(SITE.co[c.id]||{}).fa)||c.fa)}${isHid(c)?' <small>(حذف‌شده از سایت)</small>':''}</span><span><button class="btn p" data-ce="${i}">ویرایش</button> <button class="btn" data-cp="${i}">زیرگروه‌ها</button></span></div>`).join('')}<div class="row"><button class="btn g" id="nc">+ دسته جدید</button></div></div><div id="ed"></div>`;
+document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{cat=L[+b.dataset.cp].id;tab='p';cur=null;panel()});
+document.querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>catEdit(L[+b.dataset.ce]));
+$('#nc').onclick=()=>{const x={id:'c'+Math.random().toString(36).slice(2,8),fa:'دسته جدید',en:'',faDesc:'',enDesc:'',img:'',hidden:false};SITE.cx.push(x);dirty=true;catTab();catEdit({id:x.id,fa:x.fa,items:[],cx:x})}}
+function catEdit(c){const o=c.base?(SITE.co[c.id]=SITE.co[c.id]||{fa:'',en:'',faDesc:'',enDesc:'',img:'',hidden:false}):c.cx,box=$('#ed');
+box.innerHTML=`<div class="card"><b>ویرایش دسته: ${E(c.base?c.fa:o.fa)}</b>${c.base?'<br><small>خالی بگذارید تا نام و متن پیش‌فرض سایت بماند.</small>':''}
+${F(o,'fa','نام فارسی','',c.base?c.fa:'')}${F(o,'en','نام انگلیسی','',c.base?c.en:'')}${F(o,'faDesc','توضیح فارسی','t',c.base?c.faDesc:'')}${F(o,'enDesc','توضیح انگلیسی','t',c.base?c.enDesc:'')}${imgBox(o)}
+<label><input type="checkbox" id="chd" style="width:auto" ${o.hidden?'checked':''}> این دسته از سایت حذف شود (مخفی)</label>
+<div class="row"><button class="btn p" id="cps">مدیریت زیرگروه‌های این دسته</button>${c.base?'':'<button class="btn r" id="cdel">حذف کامل این دسته و محصولاتش</button>'}</div></div>`;
+wire(box,o);imgWire(box,o,()=>catEdit(c));
+$('#chd').onchange=e=>{o.hidden=e.target.checked;dirty=true};
+$('#cps').onclick=()=>{cat=c.id;tab='p';cur=null;panel()};
+if(!c.base)$('#cdel').onclick=()=>{if(confirm('این دسته و همهٔ محصولات داخلش برای همیشه حذف شود؟')){SITE.ex.filter(z=>z.cat===c.id).forEach(z=>delete SITE.det[z.key]);SITE.ex=SITE.ex.filter(z=>z.cat!==c.id);SITE.cx=SITE.cx.filter(z=>z!==c.cx);if(cat===c.id)cat=CAT[0].id;dirty=true;catTab();toast('حذف شد؛ ذخیره و انتشار را بزنید')}};
+box.scrollIntoView({behavior:'smooth'})}
 /* ---- banners ---- */
 function banners(){$('#pn').innerHTML=SITE.banners.slice(0,4).map((b,i)=>`<div class="card" data-i="${i}"><b>بنر ${i+1}</b><small> (خالی = متن و تصویر پیش‌فرض سایت)</small>${F(b,'faT','عنوان فارسی')}${F(b,'enT','عنوان انگلیسی')}${F(b,'faD','متن فارسی')}${F(b,'enD','متن انگلیسی')}<div class="two">${F(b,'faB','متن دکمه فارسی')}${F(b,'enB','متن دکمه انگلیسی')}</div>${F(b,'link','لینک دکمه (#catalog یا https://...)')}${imgBox(b)}</div>`).join('');
 document.querySelectorAll('[data-i]').forEach(bx=>{const b=SITE.banners[+bx.dataset.i];wire(bx,b);imgWire(bx,b,banners)})}
@@ -66,6 +83,6 @@ function account(){$('#pn').innerHTML=`<div class="card"><b>تغییر نام ک
 $('#ch').onclick=async()=>{try{await api('/api/admin/password',{method:'POST',body:JSON.stringify({u:$('#nu').value.trim(),p:$('#np').value})});toast('تغییر کرد؛ دوباره وارد شوید');login()}catch(e){toast(e.message)}}}
 function backup(){$('#pn').innerHTML=`<div class="card"><b>پشتیبان‌گیری</b><div class="row"><button class="btn p" id="ex">دانلود پشتیبان (JSON)</button></div><label>بازگردانی از فایل پشتیبان</label><input type="file" id="im" accept=".json"><small>تصاویر روی KV می‌مانند و داخل فایل پشتیبان فقط آدرسشان ذخیره می‌شود.</small></div>`;
 $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(SITE,null,1)],{type:'application/json'}));a.download='hidromatic-backup.json';a.click()};
-$('#im').onchange=async e=>{try{SITE=JSON.parse(await e.target.files[0].text());dirty=true;toast('بارگذاری شد؛ ذخیره و انتشار را بزنید');panel()}catch(x){toast('فایل نامعتبر')}}}
+$('#im').onchange=async e=>{try{SITE=JSON.parse(await e.target.files[0].text());SITE.ov=SITE.ov||{};SITE.det=SITE.det||{};SITE.ex=SITE.ex||[];SITE.cx=SITE.cx||[];SITE.co=SITE.co||{};SITE.banners=SITE.banners||[];SITE.settings=SITE.settings||{};while(SITE.banners.length<4)SITE.banners.push({});dirty=true;toast('بارگذاری شد؛ ذخیره و انتشار را بزنید');panel()}catch(x){toast('فایل نامعتبر')}}}
 boot();
 </script></body></html>

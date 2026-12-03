@@ -16,6 +16,10 @@ const slides=[...document.querySelectorAll('.slide')];
  if(b.faT){h.dataset.fa=E(b.faT);h.dataset.en=E(b.enT||b.faT)}
  if(b.faD){p.dataset.fa=E(b.faD);p.dataset.en=E(b.enD||b.faD)}
  if(a){if(b.faB){a.dataset.fa=E(b.faB);a.dataset.en=E(b.enB||b.faB)}if(b.link)a.setAttribute('href',b.link)}});
+/* categories: hide/rename base ones, add new ones */
+const CO=S.co||{};
+for(let i=cats.length-1;i>=0;i--){const c=cats[i],o=CO[c.id];if(!o)continue;if(o.hidden){cats.splice(i,1);continue}if(o.fa)c.fa=E(o.fa);if(o.en)c.en=E(o.en);if(o.faDesc)c.faDesc=E(o.faDesc);if(o.enDesc)c.enDesc=E(o.enDesc);if(o.img)c.cover=IMG(o.img)}
+(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:E(x.fa||x.id),en:E(x.en||x.fa||x.id),faDesc:E(x.faDesc),enDesc:E(x.enDesc||x.faDesc),cover:x.img?IMG(x.img):'cylinders.jpg',items:[]})});
 /* items */
 const find=k=>{for(const c of cats){const it=c.items.find(x=>x[1]===k);if(it)return[c,it]}return[]};
 Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
