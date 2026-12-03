@@ -32,8 +32,8 @@ async function getSite(env){
    legacy.products=products;
   }
  }catch(e){}
- const by=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].map(x=>[x[k],x])).values()];
- const mergedCx=by(catalog.cx,legacy,saved.cx);
+ const by=(...args)=>{const k=args.pop();return [...new Map(args.flatMap(a=>Array.isArray(a)?a:[]).filter(x=>x&&x[k]!=null).map(x=>[x[k],x])).values()]};
+ const mergedCx=by(catalog.cx,legacy,saved.cx,'id');
  const hydraulicIds=new Set((catalog.cx||[]).map(x=>x.id));
  const pneumaticIds=new Set(legacy.map(x=>x.id));
  // Restore every source catalogue category, regardless of an old admin hidden flag.
@@ -43,7 +43,7 @@ async function getSite(env){
   return x;
  });
  const baseProducts=[...(catalog.ex||[]),...(legacy.products||[])];
- const ex=by(catalog.ex,legacy.products||[],saved.ex).map(x=>{
+ const ex=by(catalog.ex,legacy.products||[],saved.ex,'key').map(x=>{
   const base=baseProducts.find(y=>y.key===x.key);
   return base?{...x,cat:base.cat,hidden:false}:x;
  });
