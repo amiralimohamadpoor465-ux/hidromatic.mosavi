@@ -184,6 +184,8 @@ async function main() {
   const media = await mediaPdfs(); log('PDF در کتابخانه‌ی رسانه:', media.length);
   const R = build(data, media);
 
+  if (!NO_MEDIA) {
+  // دانلود رسانه فقط در حالت صریح؛ حالت پیش‌فرض به فایل‌های دارای حق نشر دست نمی‌زند.
   // عکس‌ها
   await pool(R.items, 6, async it => {
     if (!it.img) return;
@@ -205,7 +207,10 @@ async function main() {
   await fs.mkdir(path.join(OUT, 'catalogs'), { recursive: true });
   const catLines = [];
   await pool(loose, 4, async m => { const f = (slugify(scrub(m.title)) || slugify(m.url.split('/').pop())).slice(0, 80) + '.pdf'; await fs.writeFile(path.join(OUT, 'catalogs', f), await get(m.url, { bin: true })); catLines.push(`${f}\t${scrub(m.title)}`); });
-  await fs.writeFile(path.join(OUT, 'catalogs/INDEX.tsv'), catLines.join('\n'));
+  await fs.writeFile(path.join(OUT, 'catalogs/INDEX.tsv'), catLines.join('\\n'));
+  } else {
+    log('حالت بدون دانلود رسانه فعال است؛ تصاویر و PDFها فقط به‌صورت پیوند منبع نگه داشته می‌شوند.');
+  }
 
   // ترجمه
   let T = {};
@@ -228,8 +233,8 @@ async function main() {
   const missing = [];
   for (const it of R.items) {
     const t = T['p:' + it.key] || {}; if (!t.name) missing.push(it.key);
-    site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: it.imgPath || '', pdf: it.pdf || '', hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || it.enD, enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
-    site.det[it.key] = { ...it.det, fn: t.fn?.length === it.det.fn.length ? t.fn : it.det.fn, sp: t.sp?.length === it.det.sp.length ? t.sp : it.det.sp };
+    site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: NO_MEDIA ? (it.sourceImage || '') : (it.imgPath || ''), pdf: it.pdf || '', sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || it.enD, enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
+    site.det[it.key] = { ...it.det, sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], fn: t.fn?.length === it.det.fn.length ? t.fn : it.det.fn, sp: t.sp?.length === it.det.sp.length ? t.sp : it.det.sp };
   }
   await fs.writeFile(path.join(OUT, 'site-import.json'), JSON.stringify(site, null, 1));
   await fs.writeFile(path.join(OUT, 'REPORT.txt'), `محصولات: ${R.items.length}\nدسته‌ها: ${R.catList.length}\nعکس: ${R.items.filter(i => i.imgPath).length}\nPDF محصول: ${R.items.filter(i => i.pdfFile).length}\nکاتالوگ‌های جدا: ${loose.length}\nبدون ترجمه فارسی: ${opt('translate') ? missing.length : 'همه (ترجمه اجرا نشد)'}\n`);
