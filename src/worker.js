@@ -53,12 +53,12 @@ async function getSite(env){
   if(pneumaticIds.has(x.id))return {...x,hidden:false,group:'تجهیزات پنوماتیک',groupEn:'Pneumatic Equipment'};
   return x;
  });
- const baseProducts=[...(catalog.ex||[]),...(legacy.products||[])];
- const ex=by(catalog.ex,legacy.products||[],saved.ex,'key').map(x=>{
+ const baseProducts=[...(catalog.ex||[]),...(legacy.products||[]),...(SEED.ex||[])];
+ const ex=by(catalog.ex,legacy.products||[],SEED.ex||[],saved.ex,'key').map(x=>{
   const base=baseProducts.find(y=>y.key===x.key);
   return base?{...x,cat:base.cat,hidden:false}:x;
  });
- return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:'09153176755',whatsapp:'989153176755'},cx,ex,det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
+ return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:'09153176755',whatsapp:'989153176755'},cx,ex,det:{...(catalog.det||{}),...(SEED.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
 }
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
