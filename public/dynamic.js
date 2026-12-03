@@ -14,8 +14,11 @@ const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
 const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
 const meta={}; /* key -> {status,price,salePrice} */
 /* settings */
-const ph=(S.settings&&S.settings.phone)||'0153776050';\nconst wa=(S.settings&&S.settings.whatsapp)||'';\nconst waHref=wa?'https://wa.me/'+wa.replace(/[^0-9]/g,''):'';
-document.querySelectorAll('a.product-call').forEach(a=>{a.href='tel:'+ph});\nif(waHref)document.querySelectorAll('a.product-whatsapp').forEach(a=>{a.href=waHref+'?text='+encodeURIComponent(lang==='en'?'Hello, I would like to enquire about price and availability.':'سلام، برای استعلام قیمت و موجودی این محصول پیام می‌دهم.');});
+const ph=(S.settings&&S.settings.phone)||'0153776050';
+const wa=(S.settings&&S.settings.whatsapp)||'';
+const waHref=wa?'https://wa.me/'+wa.replace(/[^0-9]/g,''):'';
+document.querySelectorAll('a.product-call').forEach(a=>{a.href='tel:'+ph});
+if(waHref)document.querySelectorAll('a.product-whatsapp').forEach(a=>{a.href=waHref+'?text='+encodeURIComponent(lang==='en'?'Hello, I would like to enquire about price and availability.':'سلام، برای استعلام قیمت و موجودی این محصول پیام می‌دهم.');});
 /* banners (edit the 4 existing slides in place so the slider keeps working) */
 const slides=[...document.querySelectorAll('.slide')];
 (S.banners||[]).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
@@ -25,7 +28,8 @@ const slides=[...document.querySelectorAll('.slide')];
  if(b.faD){p.dataset.fa=E(b.faD);p.dataset.en=E(b.enD||b.faD)}
  if(a){if(b.faB){a.dataset.fa=E(b.faB);a.dataset.en=E(b.enB||b.faB)}if(b.link)a.setAttribute('href',b.link)}});
 /* categories: hide/rename base ones, add new ones */
-cats.length=0;\nconst CO=S.co||{};
+cats.length=0;
+const CO=S.co||{};
 for(let i=cats.length-1;i>=0;i--){const c=cats[i],o=CO[c.id];if(!o)continue;if(o.hidden){cats.splice(i,1);continue}if(o.fa)c.fa=E(o.fa);if(o.en)c.en=E(o.en);if(o.faDesc)c.faDesc=E(o.faDesc);if(o.enDesc)c.enDesc=E(o.enDesc);if(o.img)c.cover=IMG(o.img)}
 (S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:E(x.fa||x.id),en:toEnglish(x.en||x.fa||x.id,'Hydraulic equipment'),faDesc:E(x.faDesc),enDesc:E(x.enDesc||x.faDesc),group:E(x.group||''),groupEn:toEnglish(x.groupEn||x.group,'Hydraulic Equipment'),cover:x.img?(x.img.startsWith('http')?x.img:IMG(x.img)):'cylinders.jpg',items:[]})});
 /* items */
@@ -48,10 +52,11 @@ const _rc=renderCatalog;renderCatalog=function(){_rc();document.querySelectorAll
  const m=meta[k];if(m&&m.pdf&&!card.querySelector('.hm-pdf')){const en=lang==='en';card.querySelector('.product-more').insertAdjacentHTML('afterend',`<a class="product-quote hm-pdf" href="/${E(m.pdf)}" target="_blank" rel="noopener"><span>${en?'Download datasheet (PDF)':'دانلود دیتاشیت (PDF)'}</span><b aria-hidden="true">↓</b></a>`)}})};
 const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id===cid),it=c.items[j],k=keyOf(it),d=(S.det||{})[k],box=document.querySelector('#modalBody>div');if(!box)return;const x=(S.ex||[]).find(z=>z.key===k);const image=box.querySelector('img');if(image&&x&&x.img&&/^https:\/\//i.test(x.img))image.src='/img/catalog/'+encodeURIComponent(k);
  const lst=a=>'<ul>'+a.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>',sec=(t,x)=>x&&x.length?`<h4>${t}</h4>`+(Array.isArray(x)?lst(x):`<p>${E(x)}</p>`):'';
- let h='';if(d&&lang==='fa'){h=sec('عملکرد',d.fn)+sec('اجزای جک',d.comp)+sec('نصب و نکات فنی',d.inst)+sec('مشخصات فنی',d.sp)+sec('عوامل مؤثر بر کیفیت',d.q);
-  let cur=null;const T=[];(d.tb||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
-  T.forEach(t=>{h+=`<h4>${E(t.t)}</h4><div class="hm-tw"><table><tr><th>قطر</th><th>کورس‌ها (mm)</th></tr>${t.r.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
-  if(d.nt)h+=`<p class="hm-note">${E(d.nt)}</p>`}
+ let h='';if(d){const tr=a=>lang==='en'?(a||[]).map(v=>toEnglish(v,'See model-specific technical documentation.')):(a||[]);const dt=v=>lang==='en'?toEnglish(v,'See model-specific technical documentation.'):v;
+  h=sec(lang==='en'?'Function': 'عملکرد',tr(d.fn))+sec(lang==='en'?'Cylinder components':'اجزای جک',tr(d.comp))+sec(lang==='en'?'Installation and technical notes':'نصب و نکات فنی',dt(d.inst))+sec(lang==='en'?'Technical specifications':'مشخصات فنی',tr(d.sp))+sec(lang==='en'?'Quality factors':'عوامل مؤثر بر کیفیت',dt(d.q));
+  let cur=null;const T=[];(d.tb||'').split('\\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:lang==='en'?'Stroke table':'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
+  T.forEach(t=>{h+=`<h4>${lang==='en'?toEnglish(t.t,'Technical table'):E(t.t)}</h4><div class="hm-tw"><table><tr><th>${lang==='en'?'Diameter':'قطر'}</th><th>${lang==='en'?'Strokes (mm)':'کورس‌ها (mm)'}</th></tr>${t.r.map(r=>`<tr><td>${E(lang==='en'?toEnglish(r[0],'Model'):r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
+  if(d.nt)h+=`<p class="hm-note">${E(dt(d.nt))}</p>`}
  
  const head=badge(k)+price(k),q=box.querySelector('.product-quote');if(head)box.querySelector('h3').insertAdjacentHTML('afterend',head);const pm=meta[k];if(pm&&pm.pdf)h+=`<p><a href="/${E(pm.pdf)}" target="_blank" rel="noopener">${lang==='en'?'Download datasheet (PDF)':'دانلود دیتاشیت (PDF)'}</a></p>`;
  if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(q){q.remove();const actions=document.createElement('div');actions.className='hm-contact-options';actions.innerHTML='<a class="product-quote product-whatsapp" href="'+(waHref?waHref+'?text='+encodeURIComponent((lang==='en'?'Hello, I would like to enquire about ':'سلام، برای استعلام قیمت و موجودی ')+it[lang==='en'?1:0]):'#')+'" target="_blank" rel="noopener"><span>'+(lang==='en'?'Enquire on WhatsApp':'استعلام از طریق واتساپ')+'</span><b>↗</b></a><a class="product-quote product-call" href="tel:'+ph+'"><span>'+(lang==='en'?'Call 0153776050':'تماس با ۰۱۵۳۷۷۶۰۵۰')+'</span><b>☎</b></a>';q?.parentNode?.insertBefore(actions,q);box.appendChild(actions)}};
