@@ -149,9 +149,9 @@ function build({ cats, prods }, media) {
     const productKey = ('imp-' + slug + (keyCount > 1 ? '-' + keyCount : '')).slice(0, 120);
     const mp = media.filter(m => { const t = slugify(m.title + ' ' + m.url.split('/').pop()); return slug.length > 4 && t.includes(slug); }).map(m => m.url);
     items.push({
-      key: productKey, cat: catId(cat), en: cut(p.name, 120), enD: cut(stext || dtext, 1500), enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
+      key: productKey, cat: catId(cat), en: cut(p.name, 120), enD: 'Confirm the model code and technical specifications against the circuit and operating conditions.', enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
       img: p.images[0] || '', sourceImage: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], sourcePdfs: [...new Set([...pdfs, ...mp])], src: p.link,
-      det: { intro: cut(dtext, 3000), fn: feats.slice(0, 30).map(x => cut(x, 600)), comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
+      det: { intro: '', fn: [], comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
   }
   const catList = cats.filter(c => c.slug && c.slug !== 'uncategorized').map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: cut(c.desc || '', 300), src: c.slug }));
@@ -237,9 +237,10 @@ async function main() {
   const missing = [];
   for (const it of R.items) {
     const t = T['p:' + it.key] || {}; if (!t.name) missing.push(it.key);
-    site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: NO_MEDIA ? (it.sourceImage || '') : (it.imgPath || ''), pdf: it.pdf || '', sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || it.enD, enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
+    site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: NO_MEDIA ? (it.sourceImage || '') : (it.imgPath || ''), pdf: it.pdf || '', sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || 'برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.', enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
     site.det[it.key] = { ...it.det, sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], fn: t.fn?.length === it.det.fn.length ? t.fn : it.det.fn, sp: t.sp?.length === it.det.sp.length ? t.sp : it.det.sp };
   }
+  site.catalogs = media.map(m => ({ title: scrub(m.title), url: m.url }));
   await fs.writeFile(path.join(OUT, 'site-import.json'), JSON.stringify(site, null, 1));
   await fs.writeFile(path.join(OUT, 'REPORT.txt'), `محصولات: ${R.items.length}\nدسته‌ها: ${R.catList.length}\nعکس: ${R.items.filter(i => i.imgPath).length}\nPDF محصول: ${R.items.filter(i => i.pdfFile).length}\nکاتالوگ‌های جدا: ${loose.length}\nبدون ترجمه فارسی: ${opt('translate') ? missing.length : 'همه (ترجمه اجرا نشد)'}\n`);
   const left = (JSON.stringify(site).match(BRAND) || []).length; await fs.appendFile(path.join(OUT, 'REPORT.txt'), `باقی‌مانده‌ی نام برند در JSON: ${left}\n`);
