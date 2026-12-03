@@ -124,7 +124,20 @@
         "A sliding gate valve isolates flow. Select the model according to media, pressure, temperature and connection type.",
         "مشخصات فشار، دما، سایز و جنس بدنه وابسته به مدل سازنده است؛ پیش از سفارش استعلام شود.",
         "Pressure, temperature, size and body material depend on the manufacturer model; confirm before ordering.",
-        []
+        [
+          {
+            "label": "STANELLE SMFS-EP – کاتالوگ رسمی شیر کشویی پنوماتیک PDF",
+            "url": "https://www.stanelle-gmbh.de/download/prospekte/Schieber_4Seiter_EN.pdf"
+          },
+          {
+            "label": "Coperion FFU – بروشور رسمی شیر کشویی پنوماتیک PDF",
+            "url": "https://coperion.com/media/pvxcogxe/coperion_pb_ffu_2025_en_250218.pdf"
+          },
+          {
+            "label": "JACOB – صفحه رسمی شیر کشویی پنوماتیک با سیلندر و شیر برقی",
+            "url": "https://www.jacob-group.com/en/products/control-valves/slide-gates-pneumatically-operated/"
+          }
+        ]
       ],
       [
         "شیر یک‌طرفه پنوماتیک",
