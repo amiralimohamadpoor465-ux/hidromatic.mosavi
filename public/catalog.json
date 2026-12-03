@@ -123,7 +123,8 @@
         "شیر کشویی برای قطع و وصل مسیر جریان به‌کار می‌رود. انتخاب مدل باید بر اساس نوع سیال، فشار، دما و نوع اتصال انجام شود.",
         "A sliding gate valve isolates flow. Select the model according to media, pressure, temperature and connection type.",
         "مشخصات فشار، دما، سایز و جنس بدنه وابسته به مدل سازنده است؛ پیش از سفارش استعلام شود.",
-        "Pressure, temperature, size and body material depend on the manufacturer model; confirm before ordering."
+        "Pressure, temperature, size and body material depend on the manufacturer model; confirm before ordering.",
+        []
       ],
       [
         "شیر یک‌طرفه پنوماتیک",
@@ -132,7 +133,13 @@
         "شیر یک‌طرفه عبور هوا یا سیال را در یک جهت مجاز و از برگشت جریان جلوگیری می‌کند.",
         "A check valve permits flow in one direction and prevents reverse flow.",
         "جهت نصب، فشار مجاز و سایز اتصال باید با مدل انتخابی تطبیق داده شود.",
-        "Verify flow direction, rated pressure and port size for the selected model."
+        "Verify flow direction, rated pressure and port size for the selected model.",
+        [
+          {
+            "label": "SMC AK Series – دیتاشیت رسمی PDF",
+            "url": "https://ca01.smcworld.com/catalog/en/flowcontrol/AK-E/7-9-3-p1176-1186-AK_en/data/7-9-3-p1176-1186-AK_en.pdf"
+          }
+        ]
       ],
       [
         "شیر وکیوم پنوماتیک",
@@ -141,7 +148,17 @@
         "شیر وکیوم برای کنترل یا قطع و وصل مدار خلأ در تجهیزات صنعتی استفاده می‌شود.",
         "A vacuum valve controls or isolates vacuum circuits in industrial equipment.",
         "نوع عملکرد، محدوده خلأ، آب‌بندی و سایز اتصال طبق کاتالوگ سازنده تعیین می‌شود.",
-        "Actuation, vacuum range, sealing and port size are model-specific."
+        "Actuation, vacuum range, sealing and port size are model-specific.",
+        [
+          {
+            "label": "SMC SJ3A6 – صفحه رسمی و دیتاشیت شیر رهاسازی خلأ",
+            "url": "https://www.smcworld.com/webcatalog/s3s/en-jp/detail/?partNumber=sj3a6n-5mz-p"
+          },
+          {
+            "label": "SMC Vacuum Release Valve – دیتاشیت PDF",
+            "url": "https://static.smc.eu/pdf/SJ1000-2000-3000-D_EU.pdf"
+          }
+        ]
       ],
       [
         "شیر ۲/۲ راهه بخار استیل",
@@ -150,7 +167,13 @@
         "شیر دو راهه دو وضعیته برای قطع و وصل بخار؛ در مدل‌های پنوماتیکی با اکچویتور و در مدل‌های برقی با بوبین عرضه می‌شود.",
         "A 2/2-way on/off valve isolates steam; versions may use a pneumatic actuator or solenoid coil.",
         "جنس استیل، سایز، فشار و دمای بخار و نوع آب‌بندی باید از دیتاشیت همان مدل بررسی شود.",
-        "Confirm stainless grade, size, steam pressure and temperature, and seal material from the exact datasheet."
+        "Confirm stainless grade, size, steam pressure and temperature, and seal material from the exact datasheet.",
+        [
+          {
+            "label": "Bürkert Type 6027 – صفحه رسمی و دیتاشیت",
+            "url": "https://www.burkert.com/en/products/solenoid-valves/steam-solenoid-valves/178245"
+          }
+        ]
       ],
       [
         "انگل ولو اکچویتوردار",
@@ -159,7 +182,17 @@
         "انگل ولو با اکچویتور پنوماتیک برای کنترل قطع و وصل سیالاتی مانند بخار، آب و هوا استفاده می‌شود.",
         "An actuated angle-seat valve provides on/off control for media such as steam, water and air.",
         "مدل‌های ۲/۲، نرمال‌بسته یا نرمال‌باز، تک‌اثره یا دواثره؛ جنس بدنه و محدوده کاری وابسته به مدل است.",
-        "2/2-way, normally closed/open, single or double acting; body material and operating limits are model-specific."
+        "2/2-way, normally closed/open, single or double acting; body material and operating limits are model-specific.",
+        [
+          {
+            "label": "Bürkert Type 2000 – صفحه رسمی و دیتاشیت PDF",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/253761"
+          },
+          {
+            "label": "Bürkert Type 2100 – صفحه رسمی و دیتاشیت PDF",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/188102"
+          }
+        ]
       ],
       [
         "شیر پروانه‌ای پنوماتیک",
@@ -168,7 +201,13 @@
         "شیر پروانه‌ای با اکچویتور پنوماتیک برای قطع و وصل یا کنترل جریان در خطوط لوله استفاده می‌شود.",
         "A pneumatically actuated butterfly valve isolates or modulates flow in pipelines.",
         "سایز، کلاس فشار، جنس دیسک و لاینر و استاندارد نصب باید از کاتالوگ مدل انتخابی بررسی شود.",
-        "Check size, pressure class, disc and liner materials, and mounting standard in the selected model catalogue."
+        "Check size, pressure class, disc and liner materials, and mounting standard in the selected model catalogue.",
+        [
+          {
+            "label": "Bürkert Type 8805 – صفحه رسمی و دیتاشیت PDF",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/control-valves/butterfly-valves/20096054"
+          }
+        ]
       ],
       [
         "شیر سیگنال پنوماتیک",
@@ -177,7 +216,17 @@
         "شیر سیگنال برای ارسال یا تغییر سیگنال هوای فرمان در مدارهای کنترل پنوماتیک به‌کار می‌رود.",
         "A pneumatic signal valve switches or routes pilot-air signals in pneumatic control circuits.",
         "نوع تحریک، تعداد راه و وضعیت نرمال باید مطابق نقشه مدار و مدل سازنده انتخاب شود.",
-        "Choose actuation, number of ports and normal state to match the circuit diagram and manufacturer model."
+        "Choose actuation, number of ports and normal state to match the circuit diagram and manufacturer model.",
+        [
+          {
+            "label": "SMC SY3000/5000/7000/9000 – کاتالوگ رسمی PDF",
+            "url": "https://www.smcworld.com/catalog/en/directional/SY-5-E/6-1-1-p0397-0644-sy3000_en/data/6-1-1-p0397-0644-sy3000_en.pdf"
+          },
+          {
+            "label": "SMC VT307 – دیتاشیت رسمی PDF",
+            "url": "https://content2.smcetech.com/pdf/VT_A_EU.pdf"
+          }
+        ]
       ]
     ]
   },
