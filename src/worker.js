@@ -17,33 +17,44 @@ async function getSite(env){
   const r=await env.ASSETS.fetch(new Request('https://assets/catalog.json'));
   if(r.ok){
    const source=await r.json();
-   legacy=source.filter(c=>c.id!=='hydraulic').map(c=>({
+   const pneumaticSource=source.filter(c=>c.id!=='hydraulic');
+   legacy=pneumaticSource.map(c=>({
     id:c.id,fa:c.fa,en:c.en,faDesc:c.faDesc,enDesc:c.enDesc,
     img:'assets/products/'+(c.cover||'hydraulic.jpg'),
     group:'تجهیزات پنوماتیک',groupEn:'Pneumatic Equipment'
    }));
+   const hydraulicSource=source.find(c=>c.id==='hydraulic');
+   const hydraulicAccessories={id:'hydraulic-accessories',fa:'اتصالات و لوازم هیدرولیک',en:'Hydraulic Fittings & Accessories',faDesc:'کوپلینگ‌ها و متعلقات مدار هیدرولیک',enDesc:'Hydraulic couplings and circuit accessories',img:'assets/products/hydraulic.jpg',group:'تجهیزات هیدرولیک',groupEn:'Hydraulic Equipment',section:'اتصالات و لوازم هیدرولیک'};
+   const hydraulicValves={id:'hydraulic-valves',fa:'شیرها و کنترل جریان',en:'Hydraulic Valves & Flow Control',faDesc:'شیرهای یک‌طرفه و کنترل دبی هیدرولیک',enDesc:'Hydraulic check and flow-control valves',img:'assets/products/hydraulic.jpg',group:'تجهیزات هیدرولیک',groupEn:'Hydraulic Equipment',section:'شیرها و کنترل جریان'};
+   const hydraulicRows=(hydraulicSource?.items||[]);
+   if(hydraulicRows.length){legacy.push(hydraulicAccessories,hydraulicValves);}
    const seen={};
-   const products=source.filter(c=>c.id!=='hydraulic').flatMap(c=>(c.items||[]).map(it=>{
+   const products=pneumaticSource.flatMap(c=>(c.items||[]).map(it=>{
     const base=String(it[1]||it[0]||'Pneumatic product').trim();
     seen[base]=(seen[base]||0)+1;
     return {key:seen[base]===1?base:c.id+'-'+base,cat:c.id,fa:it[0],en:it[1],img:'assets/products/'+it[2],faD:it[3],enD:it[4],faS:it[5],enS:it[6],status:'',price:'',salePrice:''};
    }));
+   hydraulicRows.forEach((it,i)=>{
+    const isValve=/سوپاپ|فلوکنترل|شیر فلو/i.test(String(it[0]||''));
+    const cat=isValve?'hydraulic-valves':'hydraulic-accessories';
+    products.push({key:'legacy-hydraulic-'+i,cat,fa:it[0],en:it[1],img:'assets/products/'+it[2],faD:it[3],enD:it[4],faS:it[5],enS:it[6],status:'',price:'',salePrice:''});
+   });
    // The original seed also contains a separately documented rotary pneumatic actuator.
    legacy.products=products;
   }
  }catch(e){}
- const by=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].map(x=>[x[k],x])).values()];
- const mergedCx=by(catalog.cx,legacy,saved.cx);
- const hydraulicIds=new Set((catalog.cx||[]).map(x=>x.id));
- const pneumaticIds=new Set(legacy.map(x=>x.id));
+ const by=(...args)=>{const k=args.pop();return [...new Map(args.flatMap(a=>a||[]).map(x=>[x[k],x])).values()]};
+ const mergedCx=by(catalog.cx,legacy,saved.cx,'id');
+ const hydraulicIds=new Set([...(catalog.cx||[]).map(x=>x.id),...legacy.filter(x=>x.group==='تجهیزات هیدرولیک').map(x=>x.id)]);
+ const pneumaticIds=new Set(legacy.filter(x=>x.group==='تجهیزات پنوماتیک').map(x=>x.id));
  // Restore every source catalogue category, regardless of an old admin hidden flag.
  const cx=mergedCx.map(x=>{
-  if(hydraulicIds.has(x.id))return {...x,hidden:false,group:'تجهیزات هیدرولیک',groupEn:'Hydraulic Equipment'};
+  if(hydraulicIds.has(x.id))return {...x,hidden:false,section:x.section||x.group||'اتصالات و لوازم هیدرولیک',group:'تجهیزات هیدرولیک',groupEn:'Hydraulic Equipment'};
   if(pneumaticIds.has(x.id))return {...x,hidden:false,group:'تجهیزات پنوماتیک',groupEn:'Pneumatic Equipment'};
   return x;
  });
  const baseProducts=[...(catalog.ex||[]),...(legacy.products||[])];
- const ex=by(catalog.ex,legacy.products||[],saved.ex).map(x=>{
+ const ex=by(catalog.ex,legacy.products||[],saved.ex,'key').map(x=>{
   const base=baseProducts.find(y=>y.key===x.key);
   return base?{...x,cat:base.cat,hidden:false}:x;
  });
