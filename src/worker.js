@@ -42,8 +42,7 @@ const pdfp=v=>{v=str(v,60);return /^pdf\/[A-Za-z0-9_-]{6,40}$/.test(v)?v:''};
 const cid=v=>{v=str(v,30);return /^[a-z0-9_-]{2,30}$/.test(v)?v:''};
 const img=v=>{
  v=str(v,200);
- if(/^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v))return v;
- try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&u.pathname.startsWith('/wp-content/uploads/')?v:''}catch(e){return ''}
+ return /^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v)?v:'';
 };
 const sourceUrl=v=>{v=str(v,500);try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&u.pathname.startsWith('/fa/product/')?v:''}catch(e){return ''}};
 const sourcePdfs=v=>Array.isArray(v)?v.slice(0,20).map(x=>{x=str(x,500);try{const u=new URL(x);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&/\.pdf$/i.test(u.pathname)?x:''}catch(e){return ''}}).filter(Boolean):[];
