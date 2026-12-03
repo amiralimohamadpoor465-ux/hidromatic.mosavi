@@ -1,0 +1,60 @@
+name: Build 162 exclusive Tork product photos
+
+on:
+  push:
+    branches:
+      - feat/162-exclusive-hydraulic-product-photos
+    paths:
+      - .github/workflows/build-tork-product-photos.yml
+      - catalog-import.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tork-exclusive-product-photos
+  cancel-in-progress: true
+
+jobs:
+  fetch-verify-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/162-exclusive-hydraulic-product-photos
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download all official product images
+        run: |
+          node catalog-import.mjs --base https://torkhydraulics.com/fa --out import-out
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+          const site = JSON.parse(fs.readFileSync('import-out/site-import.json','utf8'));
+          const products = site.ex || [];
+          if (products.length !== 162) throw new Error(`Expected 162 products, got ${products.length}`);
+          const paths = products.map(p => p.img).filter(Boolean);
+          if (paths.length !== 162) throw new Error(`Expected 162 product images, got ${paths.length}`);
+          const hashes = new Set();
+          for (const p of paths) {
+            const f = path.join('import-out', p);
+            if (!fs.existsSync(f)) throw new Error('Missing downloaded image: '+f);
+            const b = fs.readFileSync(f);
+            if (b.length < 1000) throw new Error('Image file is unexpectedly small: '+f);
+            hashes.add(crypto.createHash('sha256').update(b).digest('hex'));
+          }
+          if (hashes.size !== 162) throw new Error(`Expected 162 distinct image files; found only ${hashes.size} unique contents. Refusing generic/duplicate photos.`);
+          console.log('Verified 162 products, 162 downloaded images, 162 unique image contents.');
+          NODE
+          mkdir -p public/assets/products
+          cp -a import-out/assets/products/. public/assets/products/
+          cp import-out/site-import.json public/tork-catalog.json
+      - name: Commit verified catalogue and images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/tork-catalog.json public/assets/products
+          git commit -m "افزودن ۱۶۲ تصویر اختصاصی محصولات هیدرولیک از منبع رسمی"
+          git push
