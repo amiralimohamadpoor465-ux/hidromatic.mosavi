@@ -20,9 +20,9 @@ const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
 const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
 const meta={}; /* key -> {status,price,salePrice} */
 /* settings */
-const ph=String((S.settings&&S.settings.phone)||'09153176755').replace(/[^0-9+]/g,'')||'09153176755';
-/* WhatsApp is a first-class contact method: use the verified business number as a safe fallback. */
-const wa=String((S.settings&&S.settings.whatsapp)||'989153176755').replace(/[^0-9]/g,'')||'989153176755';
+/* One verified business contact for every pneumatic and hydraulic product. */
+const ph='09153176755';
+const wa='989153176755';
 const waHref='https://wa.me/'+wa;
 const waMessage=text=>waHref+'?text='+encodeURIComponent(text);
 document.querySelectorAll('a.product-call').forEach(a=>{a.href='tel:'+ph});
