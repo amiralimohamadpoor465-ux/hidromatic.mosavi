@@ -10,12 +10,12 @@ label{display:block;font-size:13px;color:#68788c;margin-top:8px}input,select,tex
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.two{grid-template-columns:1fr}}
 .sv{position:sticky;bottom:8px;background:#fff;border:1px solid #ff8a00;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .msg{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;border-radius:10px;padding:8px 18px;z-index:20}
-.lg{max-width:340px;margin:60px auto}img.th{max-height:90px;display:block;margin:4px 0;border-radius:8px}small{color:#68788c}
+.lg{max-width:340px;margin:60px auto}img.th{max-height:90px;display:block;margin:4px 0;border-radius:8px}small{color:#68788c}.rp-bars{display:grid;gap:7px;margin-top:12px}.rp-bar-row{display:grid;grid-template-columns:58px 1fr 60px;gap:8px;align-items:center}.rp-bar{height:12px;background:#edf2f7;border-radius:9px;overflow:hidden}.rp-bar i{display:block;height:100%;background:#1b4e83;border-radius:9px}.rp-bar-row b{text-align:left;font-size:12px}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={'':'بدون برچسب',instock:'موجود در انبار',sale:'حراج'};
-let SITE,CAT,tab='p',cat='',cur=null,dirty=false;
+let SITE,CAT,tab='p',cat='',cur=null,dirty=false,REPORTS=[],REPORT_PRODUCTS=[];
 const toast=t=>{const d=document.createElement('div');d.className='msg';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)};
 const api=async(u,o={})=>{const r=await fetch(u,{...o,headers:{'x-hm':'1',...(o.headers||{})},credentials:'same-origin'});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.e||'خطا'),{s:r.status});return j};
 async function boot(){try{await api('/api/admin/me');await load();panel()}catch(e){login()}}
@@ -23,10 +23,10 @@ async function load(){[SITE,CAT]=await Promise.all([fetch('/api/site',{cache:'no
 function login(){$('#app').innerHTML=`<main><div class="card lg"><h3>ورود به پنل مدیریت</h3><label>نام کاربری</label><input id="u" autocomplete="username"><label>رمز عبور</label><input id="p" type="password" autocomplete="current-password"><div class="row"><button class="btn p" id="go">ورود</button></div></div></main>`;
 const go=async()=>{try{await api('/api/login',{method:'POST',body:JSON.stringify({u:$('#u').value,p:$('#p').value})});await load();panel()}catch(e){toast(e.message)}};$('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()}}
 async function save(){try{await api('/api/admin/site',{method:'PUT',body:JSON.stringify(SITE)});dirty=false;toast('ذخیره و منتشر شد');panel()}catch(e){toast(e.message)}}
-function panel(){const T=[['p','محصولات'],['c','دسته‌ها'],['b','بنرها'],['s','تنظیمات'],['a','حساب مدیر'],['k','پشتیبان']];
+function panel(){const T=[['p','محصولات'],['c','دسته‌ها'],['b','بنرها'],['r','گزارش روزانه پنوماتیک'],['s','تنظیمات'],['a','حساب مدیر'],['k','پشتیبان']];
 $('#app').innerHTML=`<header><b>پنل مدیریت هیدروماتیک موسوی</b><span><a href="/" style="color:#fff">مشاهده سایت</a> &nbsp; <button class="btn" id="lo">خروج</button></span></header><main><div class="tabs">${T.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="pn"></div><div class="sv"><span>${dirty?'تغییرات ذخیره‌نشده دارید':'همه تغییرات ذخیره شده'}</span><button class="btn g" id="sv">ذخیره و انتشار</button></div></main>`;
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;cur=null;panel()});$('#sv').onclick=save;$('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});login()};
-({p:prods,c:catTab,b:banners,s:settings,a:account,k:backup})[tab]()}
+({p:prods,c:catTab,b:banners,r:reports,s:settings,a:account,k:backup})[tab]()}
 /* ---- upload ---- */
 async function upload(file){const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(file)});const sc=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
 const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'image/jpeg'},body:bl});return j.path}
@@ -89,5 +89,37 @@ $('#ch').onclick=async()=>{try{await api('/api/admin/password',{method:'POST',bo
 function backup(){$('#pn').innerHTML=`<div class="card"><b>پشتیبان‌گیری</b><div class="row"><button class="btn p" id="ex">دانلود پشتیبان (JSON)</button></div><label>بازگردانی از فایل پشتیبان</label><input type="file" id="im" accept=".json"><small>تصاویر روی KV می‌مانند و داخل فایل پشتیبان فقط آدرسشان ذخیره می‌شود.</small></div>`;
 $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(SITE,null,1)],{type:'application/json'}));a.download='hidromatic-backup.json';a.click()};
 $('#im').onchange=async e=>{try{SITE=JSON.parse(await e.target.files[0].text());SITE.ov=SITE.ov||{};SITE.det=SITE.det||{};SITE.ex=SITE.ex||[];SITE.cx=SITE.cx||[];SITE.co=SITE.co||{};SITE.banners=SITE.banners||[];SITE.settings=SITE.settings||{};while(SITE.banners.length<4)SITE.banners.push({});dirty=true;toast('بارگذاری شد؛ ذخیره و انتشار را بزنید');panel()}catch(x){toast('فایل نامعتبر')}}}
+
+/* ---- authenticated pneumatic daily reports ---- */
+const KIND_FA={production:'تولید',sales:'فروش',dispatch:'ارسال',returns:'مرجوعی'};
+const localISO=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const sumKind=(rows,k)=>rows.filter(x=>x.kind===k).reduce((n,x)=>n+Number(x.quantity||0),0);
+async function reports(){try{const j=await api('/api/admin/pneumatic-reports');REPORTS=j.items||[]}catch(e){REPORTS=[];toast(e.message)}
+ REPORT_PRODUCTS=[];(CAT||[]).filter(c=>c.id!=='hydraulic').forEach(c=>(c.items||[]).forEach(it=>REPORT_PRODUCTS.push({category:c.fa||c.id,product:it[0]||it[1]||'محصول پنوماتیک'})));
+ if(!REPORT_PRODUCTS.length)REPORT_PRODUCTS.push({category:'سایر',product:'محصول پنوماتیک'});
+ renderReports(localISO());
+}
+function renderReports(date){
+ const daily=REPORTS.filter(x=>x.date===date),production=sumKind(daily,'production'),sales=sumKind(daily,'sales'),dispatch=sumKind(daily,'dispatch'),returns=sumKind(daily,'returns');
+ const opts=REPORT_PRODUCTS.map((x,i)=>'<option value="'+i+'">'+E(x.category)+' — '+E(x.product)+'</option>').join('');
+ const days=[];const anchorDate=new Date(date+'T00:00:00Z');for(let i=13;i>=0;i--){const d=new Date(anchorDate);d.setUTCDate(d.getUTCDate()-i);const key=d.toISOString().slice(0,10);days.push({date:key,total:sumKind(REPORTS.filter(x=>x.date===key),'production')})}
+ const max=Math.max(1,...days.map(x=>x.total));
+ const bars=days.map(x=>'<div class="rp-bar-row"><small>'+x.date.slice(5)+'</small><div class="rp-bar"><i style="width:'+Math.max(0,x.total/max*100)+'%"></i></div><b>'+x.total.toLocaleString('fa-IR')+'</b></div>').join('');
+ const rows=daily.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>'<div class="li"><span><b>'+E(x.product)+'</b><br><small>'+E(x.category)+' · '+E(KIND_FA[x.kind]||x.kind)+' · '+Number(x.quantity).toLocaleString('fa-IR')+' '+E(x.unit)+(x.note?' · '+E(x.note):'')+'</small></span><button class="btn r" data-rdel="'+E(x.id)+'">حذف</button></div>').join('');
+ $('#pn').innerHTML=`<div class="card"><b>ثبت عملکرد روزانه بخش پنوماتیک</b><p><small>این گزارش فقط برای مدیر واردشده قابل مشاهده است و به فایل یا محصولات کاتالوگ پنوماتیک دست نمی‌زند.</small></p>
+ <div class="two"><div><label>تاریخ گزارش</label><input type="date" id="rpDate" value="${E(date)}"></div><div><label>نوع عملیات</label><select id="rpKind"><option value="production">تولید</option><option value="sales">فروش</option><option value="dispatch">ارسال</option><option value="returns">مرجوعی</option></select></div></div>
+ <label>محصول پنوماتیک</label><select id="rpProduct">${opts}</select>
+ <div class="two"><div><label>مقدار</label><input type="number" id="rpQty" min="0.001" step="any" placeholder="مثلاً ۲۵"></div><div><label>واحد</label><select id="rpUnit"><option>عدد</option><option>متر</option><option>کیلوگرم</option><option>لیتر</option><option>سفارش</option><option>مجموعه</option></select></div></div>
+ <label>توضیحات (اختیاری)</label><input id="rpNote" maxlength="300" placeholder="شیفت، سفارش یا توضیح کوتاه">
+ <div class="row"><button class="btn p" id="rpAdd">ثبت گزارش روز</button><button class="btn" id="rpCsv">خروجی CSV سی روز اخیر</button></div></div>
+ <div class="two"><div class="card"><small>تولید روز</small><h2>${production.toLocaleString('fa-IR')}</h2></div><div class="card"><small>فروش روز</small><h2>${sales.toLocaleString('fa-IR')}</h2></div><div class="card"><small>ارسال روز</small><h2>${dispatch.toLocaleString('fa-IR')}</h2></div><div class="card"><small>مرجوعی روز</small><h2>${returns.toLocaleString('fa-IR')}</h2></div></div>
+ <div class="card"><b>روند تولید ۱۴ روز منتهی به ${E(date)}</b><div class="rp-bars">${bars}</div></div>
+ <div class="card"><b>ثبت‌های تاریخ انتخاب‌شده (${daily.length})</b>${rows||'<p><small>برای این تاریخ گزارشی ثبت نشده است.</small></p>'}</div>`;
+ $('#rpDate').onchange=e=>renderReports(e.target.value||localISO());
+ $('#rpAdd').onclick=async()=>{const p=REPORT_PRODUCTS[+$('#rpProduct').value]||REPORT_PRODUCTS[0],quantity=Number($('#rpQty').value);if(!Number.isFinite(quantity)||quantity<=0){toast('مقدار را درست وارد کنید');return}
+ try{await api('/api/admin/pneumatic-reports',{method:'POST',body:JSON.stringify({date:$('#rpDate').value,kind:$('#rpKind').value,product:p.product,category:p.category,quantity,unit:$('#rpUnit').value,note:$('#rpNote').value})});toast('گزارش ثبت شد');await reports();}catch(e){toast(e.message)}};
+ document.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{if(!confirm('این ثبت روزانه حذف شود؟'))return;try{await api('/api/admin/pneumatic-reports?id='+encodeURIComponent(b.dataset.rdel),{method:'DELETE'});toast('گزارش حذف شد');await reports()}catch(e){toast(e.message)}});
+ $('#rpCsv').onclick=()=>{const from=new Date(date+'T00:00:00Z');from.setUTCDate(from.getUTCDate()-29);const start=from.toISOString().slice(0,10),data=REPORTS.filter(x=>x.date>=start&&x.date<=date);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='date,kind,category,product,quantity,unit,note\n'+data.map(x=>[x.date,KIND_FA[x.kind]||x.kind,x.category,x.product,x.quantity,x.unit,x.note].map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='hidromatic-pneumatic-daily-'+date+'.csv';a.click();URL.revokeObjectURL(a.href)};
+}
 boot();
 </script></body></html>
