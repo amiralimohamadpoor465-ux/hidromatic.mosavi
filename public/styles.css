@@ -97,3 +97,17 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 .hm-pneu-modal-docs a{color:#1765a8;text-decoration:underline;text-underline-offset:3px}
 @keyframes hm-card-in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.product-card,.product-image-wrap img{animation:none!important;transition:none!important}}
+
+
+/* Refined 3D product browsing: tactile depth without artificial glow. */
+.catalog-page.product-card{transform-style:preserve-3d;perspective:1100px;transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s,border-color .3s;will-change:transform}
+.catalog-page.product-card:hover{transform:translateY(-7px) rotateX(1.2deg) rotateY(-1.2deg);box-shadow:0 18px 38px rgba(18,42,70,.14);border-color:#c5d6e6}
+.product-image-wrap{perspective:900px;overflow:hidden}
+.product-image-wrap img{transform:translateZ(0) scale(1.015);transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .4s;backface-visibility:hidden}
+.product-card:hover .product-image-wrap img{transform:translateZ(22px) scale(1.075);filter:saturate(1.06) contrast(1.025)}
+.hm-elite-page-link{margin:6px 0 0;padding:9px 11px;background:linear-gradient(135deg,#eef5fb,#f8fbfe);color:#173b60;border:1px solid #d2e1ee;border-radius:9px;font-size:12px;text-decoration:none;display:flex;justify-content:space-between;align-items:center}
+.hm-elite-page-link:hover{background:#e5f0f8;border-color:#a9c5dc;transform:translateY(-1px)}
+.catalog-family-head{position:relative}
+.catalog-family-head:after{content:"";height:2px;width:72px;background:linear-gradient(90deg,#d49b43,#3c7ca8);position:absolute;bottom:-2px;inset-inline-start:0;border-radius:2px}
+@media(hover:none){.catalog-page.product-card:hover{transform:none}.product-card:hover .product-image-wrap img{transform:none}}
+@media(prefers-reduced-motion:reduce){.catalog-page.product-card,.product-image-wrap img,.hm-elite-page-link{transition:none!important;transform:none!important}}
