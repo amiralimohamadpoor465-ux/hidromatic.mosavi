@@ -68,19 +68,31 @@ const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id
  if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(q){q.remove();const actions=document.createElement('div');actions.className='hm-contact-options';actions.innerHTML='<a class="product-quote product-whatsapp" href="'+(waHref?waHref+'?text='+encodeURIComponent((lang==='en'?'Hello, I would like to enquire about ':'سلام، برای استعلام قیمت و موجودی ')+it[lang==='en'?1:0]):'#')+'" target="_blank" rel="noopener"><span>'+(lang==='en'?'Enquire on WhatsApp':'استعلام از طریق واتساپ')+'</span><b>↗</b></a><a class="product-quote product-call" href="tel:'+ph+'"><span>'+(lang==='en'?'Call 0153776050':'تماس با ۰۱۵۳۷۷۶۰۵۰')+'</span><b>☎</b></a><a class="product-quote hm-invoice" href="'+(waHref?waHref+'?text='+encodeURIComponent((lang==='en'?'Please issue an official invoice for our company for ':'لطفاً برای شرکت ما فاکتور رسمی بابت محصول ')+it[lang==='en'?1:0]):'#contact')+'" target="'+(waHref?'_blank':'_self')+'" rel="noopener"><span>'+(lang==='en'?'Official company invoice available':'فاکتور رسمی برای شرکت‌ها ارائه می‌شود')+'</span><b>✓</b></a>';q?.parentNode?.insertBefore(actions,q);if(!waHref){const w=actions.querySelector('.product-whatsapp');w.setAttribute('aria-disabled','true');w.title='شماره واتساپ را در پنل مدیریت ثبت کنید'}box.appendChild(actions)}};
 const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-main-catalog-title{font-size:clamp(22px,3vw,30px);font-weight:900;color:#102a50;margin:12px 0 20px}.hm-contact-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.hm-contact-options .product-quote{margin:0}#waContact[aria-disabled=true],.product-whatsapp[aria-disabled=true]{opacity:.48;pointer-events:none;cursor:not-allowed}.product-whatsapp{background:#e8f7ef!important;color:#12643f!important;border-color:#bfe8d0!important}.product-call{background:#eef4fb!important;color:#173b60!important;border-color:#d3e1ef!important}@media(max-width:520px){.hm-contact-options{grid-template-columns:1fr}}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}.family-card .subcategory-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.family-card .subcategory-links button{border:1px solid #dce5ee;background:#f7fafc;color:#173b60;border-radius:18px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}.catalog-family{margin:28px 0}.catalog-family-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #dbe5ef;padding:8px 2px;margin-bottom:12px}.catalog-family-head h2{font-size:clamp(18px,2vw,24px);margin:0;color:#102a50}.catalog-family-head span{font-size:12px;color:#718096;white-space:nowrap}.catalog-family .catalog-category{margin-top:14px}';document.head.appendChild(st);
 render();
-const docs = []; /* hide source-hosted documents and external Tork links */
-if (docs.length) {
-  const host = document.querySelector('#catalogSections');
-  if (host) {
-    const links = docs.filter(d => /^https?:\/\//i.test(d.url || '')).map(d =>
-      '<article class="catalog-page"><span class="product-title">' + E(d.title || 'PDF catalogue') + '</span><a class="product-more" href="' + E(d.url) + '" target="_blank" rel="noopener">' + (lang === 'en' ? 'Open PDF' : 'مشاهده فایل PDF') + '</a></article>'
-    ).join('');
-    if (links) {
+/* Category-specific hydraulic reference library. Pneumatic catalogue data is not touched. */
+try {
+  const cr = await fetch('/hydraulic-catalogs.json');
+  if (cr.ok) {
+    const HC = await cr.json();
+    const host = document.querySelector('#catalogSections');
+    if (host && Array.isArray(HC.categories)) {
+      const en = lang === 'en';
+      const cards = HC.categories.map(cat => {
+        const docs = (cat.docs || []).map(d => {
+          const note = d.match === 'needs-model'
+            ? (en ? 'General source library — exact model match required' : 'کتابخانه عمومی؛ تطبیق مدل لازم است')
+            : (en ? 'Family reference — verify exact model' : 'مرجع خانواده؛ مدل دقیق باید تطبیق داده شود');
+          return '<article class="catalog-page hm-hyd-doc"><span class="product-title">' + E(d.title) + '</span><p class="hm-hyd-meta">' + E(d.brand) + (d.edition ? ' · ' + E(d.edition) : '') + '</p><small class="hm-hyd-fit">' + note + '</small><a class="product-more" href="' + E(d.url) + '" target="_blank" rel="noopener noreferrer">' + (en ? 'Open source PDF / catalogue' : 'بازکردن کاتالوگ از منبع') + '</a></article>';
+        }).join('');
+        const empty = en
+          ? '<p class="hm-hyd-empty">No model-specific document has been verified for this group yet. Use the source library and confirm the manufacturer and part number before assigning a datasheet.</p>'
+          : '<p class="hm-hyd-empty">برای این گروه هنوز سند مستقلِ قابل انتساب به مدل مشخص تأیید نشده است. پیش از الصاق دیتاشیت، سازنده و شماره فنی محصول باید مشخص شود.</p>';
+        return '<details class="hm-hyd-group"><summary><strong>' + E(cat.fa) + '</strong><span>' + (cat.docs || []).length + (en ? ' references' : ' مرجع') + '</span></summary><div class="hm-hyd-grid">' + (docs || empty) + '</div></details>';
+      }).join('');
       const sec = document.createElement('section');
-      sec.className = 'catalog-category hm-source-catalogs';
-      sec.innerHTML = '<div class="catalog-category-head"><div><h3>' + (lang === 'en' ? 'Reference catalogues' : 'کاتالوگ‌ها و مدارک مرجع') + '</h3><p>' + (lang === 'en' ? 'Original documents hosted by the source website' : 'فایل‌ها از وب‌سایت مرجع باز می‌شوند و در این پروژه کپی نشده‌اند') + '</p></div></div><div class="catalog-page-grid">' + links + '</div>';
+      sec.className = 'catalog-category hm-hydraulic-library';
+      sec.innerHTML = '<div class="catalog-category-head"><div><h3>' + (en ? 'Hydraulic catalogues — Hidromatic Mosavi' : 'کتابخانه کاتالوگ‌های هیدرولیک هیدروماتیک موسوی') + '</h3><p>' + (en ? '34 separate hydraulic groups · source documents retain their manufacturers and publishers' : '۳۴ بخش مستقل هیدرولیک · نام سازنده و ناشر اصلی هر سند حفظ شده است') + '</p></div></div><p class="hm-hyd-source-note">' + E(HC.sourceNote || '') + ' · ' + (en ? 'Checked: ' : 'بازبینی پیوندها: ') + E(HC.verifiedAt || '') + ' · <a href="' + E(HC.sourceLibrary) + '" target="_blank" rel="noopener noreferrer">' + (en ? 'Full source library' : 'کتابخانه کامل منابع') + '</a></p>' + cards;
       host.appendChild(sec);
     }
   }
-}
+} catch (e) { console.warn('Hydraulic catalogue references could not be loaded', e); }
 })();;
