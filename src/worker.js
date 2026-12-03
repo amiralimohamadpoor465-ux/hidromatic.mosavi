@@ -11,13 +11,18 @@ async function getSite(env){return (await env.SITE_KV.get('site',{type:'json'}))
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
 const ST=new Set(['','instock','sale']);
+const pdfp=v=>{v=str(v,60);return /^pdf\/[A-Za-z0-9_-]{6,40}$/.test(v)?v:''};
+const cid=v=>{v=str(v,30);return /^[a-z0-9_-]{2,30}$/.test(v)?v:''};
 const img=v=>{v=str(v,200);return /^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v)?v:''};
-function clean(s){const o={v:1,settings:{phone:str(s?.settings?.phone,30)},banners:[],ov:{},det:{},ex:[]};
+function clean(s){const o={v:1,settings:{phone:str(s?.settings?.phone,30)},banners:[],ov:{},det:{},ex:[],cx:[],co:{}};
  for(let i=0;i<4;i++){const b=s?.banners?.[i]||{};o.banners.push({img:img(b.img),faT:str(b.faT,120),enT:str(b.enT,120),faD:str(b.faD,240),enD:str(b.enD,240),faB:str(b.faB,40),enB:str(b.enB,40),link:/^(#[\w-]*|https?:\/\/[^\s"'<>]+)$/.test(b.link||'')?b.link:''})}
- const item=x=>({status:ST.has(x?.status)?x.status:'',price:str(x?.price,40),salePrice:str(x?.salePrice,40),img:img(x?.img),hidden:!!x?.hidden,fa:str(x?.fa,120),en:str(x?.en,120),faD:str(x?.faD,1500),enD:str(x?.enD,1500),faS:str(x?.faS,1500),enS:str(x?.enS,1500)});
+ const item=x=>({status:ST.has(x?.status)?x.status:'',price:str(x?.price,40),salePrice:str(x?.salePrice,40),img:img(x?.img),pdf:pdfp(x?.pdf),hidden:!!x?.hidden,fa:str(x?.fa,120),en:str(x?.en,120),faD:str(x?.faD,1500),enD:str(x?.enD,1500),faS:str(x?.faS,1500),enS:str(x?.enS,1500)});
  for(const [k,v] of Object.entries(s?.ov||{}).slice(0,300))o.ov[str(k,120)]=item(v);
  for(const [k,v] of Object.entries(s?.det||{}).slice(0,300))o.det[str(k,120)]={intro:str(v.intro,3000),fn:arr(v.fn,600,30),comp:arr(v.comp,300,30),inst:str(v.inst,2000),sp:arr(v.sp,300,40),q:str(v.q,2000),nt:str(v.nt,1000),tb:str(v.tb,8000)};
  for(const v of (s?.ex||[]).slice(0,200))o.ex.push({key:str(v.key,120)||('x'+Math.random().toString(36).slice(2,10)),cat:str(v.cat,30),...item(v)});
+ const ct=x=>({fa:str(x?.fa,80),en:str(x?.en,80),faDesc:str(x?.faDesc,300),enDesc:str(x?.enDesc,300),img:img(x?.img),hidden:!!x?.hidden});
+ for(const v of (s?.cx||[]).slice(0,40)){const id=cid(v?.id);if(id)o.cx.push({id,...ct(v)})}
+ for(const [k,v] of Object.entries(s?.co||{}).slice(0,40)){const id=cid(k);if(id)o.co[id]=ct(v)}
  return o}
 async function ip(r){return r.headers.get('cf-connecting-ip')||'x'}
 export default {async fetch(r,env){const u=new URL(r.url),p=u.pathname;
@@ -25,6 +30,9 @@ export default {async fetch(r,env){const u=new URL(r.url),p=u.pathname;
  if(p.startsWith('/img/')&&r.method==='GET'){const id=p.slice(5);if(!/^[A-Za-z0-9_-]{6,40}$/.test(id))return new Response('bad',{status:400});
   const {value,metadata}=await env.SITE_KV.getWithMetadata('img:'+id,{type:'arrayBuffer'});if(!value)return new Response('not found',{status:404});
   return new Response(value,{headers:{'content-type':metadata?.t||'image/jpeg','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}})}
+ if(p.startsWith('/pdf/')&&r.method==='GET'){const id=p.slice(5);if(!/^[A-Za-z0-9_-]{6,40}$/.test(id))return new Response('bad',{status:400});
+  const v=await env.SITE_KV.get('pdf:'+id,{type:'arrayBuffer'});if(!v)return new Response('not found',{status:404});
+  return new Response(v,{headers:{'content-type':'application/pdf','content-disposition':'inline; filename="datasheet.pdf"','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}})}
  if(p==='/api/site'&&r.method==='GET'){const s=await getSite(env);return J(s,200,{'cache-control':'public, max-age=20'})}
  if(p==='/api/login'&&r.method==='POST'){if(!env.SESSION_SECRET)return J({e:'SESSION_SECRET تنظیم نشده'},500);
   const k='fail:'+await ip(r),n=+(await env.SITE_KV.get(k)||0);if(n>=6)return J({e:'تلاش بیش از حد؛ ۱۵ دقیقه بعد دوباره امتحان کنید'},429);
@@ -42,6 +50,10 @@ export default {async fetch(r,env){const u=new URL(r.url),p=u.pathname;
   if(p==='/api/admin/upload'&&r.method==='POST'){const ty=r.headers.get('content-type')||'';if(!/^image\/(jpeg|png|webp|gif)$/.test(ty))return J({e:'فقط تصویر JPG/PNG/WebP'},415);
    const buf=await r.arrayBuffer();if(buf.byteLength>5e6||!buf.byteLength)return J({e:'حداکثر ۵ مگابایت'},413);
    const id=b64(crypto.getRandomValues(new Uint8Array(12)));await env.SITE_KV.put('img:'+id,buf,{metadata:{t:ty}});return J({path:'img/'+id})}
+  if(p==='/api/admin/pdf'&&r.method==='POST'){if(!/^application\/pdf/.test(r.headers.get('content-type')||''))return J({e:'فقط فایل PDF'},415);
+   const buf=await r.arrayBuffer();if(!buf.byteLength||buf.byteLength>2.4e7)return J({e:'حداکثر ۲۴ مگابایت'},413);
+   if(new TextDecoder().decode(new Uint8Array(buf,0,4))!=='%PDF')return J({e:'فایل PDF معتبر نیست'},415);
+   const id=b64(crypto.getRandomValues(new Uint8Array(12)));await env.SITE_KV.put('pdf:'+id,buf);return J({path:'pdf/'+id})}
   if(p==='/api/admin/password'&&r.method==='POST'){const b=await r.json();if(!b.p||b.p.length<8||!b.u)return J({e:'رمز حداقل ۸ کاراکتر'},400);
    const salt=b64(crypto.getRandomValues(new Uint8Array(12)));await env.SITE_KV.put('auth',JSON.stringify({u:str(b.u,40),salt,h:await pbk(b.p,salt)}));return J({ok:1},200,{'set-cookie':'hm_s=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'})}
  }
