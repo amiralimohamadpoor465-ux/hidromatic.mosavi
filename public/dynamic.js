@@ -1,0 +1,45 @@
+/* Loads admin-managed data (status, prices, images, banners, jack details) on top of app.js */
+(async function(){
+let S;try{const r=await fetch('/api/site');if(!r.ok)return;S=await r.json()}catch(e){return}
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
+const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
+const meta={}; /* key -> {status,price,salePrice} */
+/* settings */
+const ph=(S.settings&&S.settings.phone)||'';
+if(ph){document.querySelectorAll('a[href^="tel:"]').forEach(a=>{if(a.textContent.trim()===PHONE)a.textContent=ph;a.href='tel:'+ph})}
+/* banners (edit the 4 existing slides in place so the slider keeps working) */
+const slides=[...document.querySelectorAll('.slide')];
+(S.banners||[]).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
+ if(b.img)s.querySelector('img').src='/'+b.img;
+ const h=s.querySelector('h2'),p=s.querySelector('p'),a=s.querySelector('a.btn');
+ if(b.faT){h.dataset.fa=E(b.faT);h.dataset.en=E(b.enT||b.faT)}
+ if(b.faD){p.dataset.fa=E(b.faD);p.dataset.en=E(b.enD||b.faD)}
+ if(a){if(b.faB){a.dataset.fa=E(b.faB);a.dataset.en=E(b.enB||b.faB)}if(b.link)a.setAttribute('href',b.link)}});
+/* items */
+const find=k=>{for(const c of cats){const it=c.items.find(x=>x[1]===k);if(it)return[c,it]}return[]};
+Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
+ if(o.hidden){c.items.splice(c.items.indexOf(it),1);return}
+ if(o.fa)it[0]=E(o.fa);if(o.en)it[1]=it[1];if(o.img)it[2]=IMG(o.img);if(o.faD)it[3]=E(o.faD);if(o.enD)it[4]=E(o.enD);if(o.faS)it[5]=E(o.faS);if(o.enS)it[6]=E(o.enS);
+ meta[k]=o});
+(S.ex||[]).forEach(x=>{const c=cats.find(c=>c.id===x.cat);if(!c)return;if(x.hidden)return;
+ const key=x.key;c.items.push([E(x.fa||key),E(x.en||x.fa||key),x.img?(x.img.startsWith('assets/products/')?x.img.slice(16):IMG(x.img)):'cylinders.jpg',E(x.faD),E(x.enD||x.faD),E(x.faS),E(x.enS||x.faS)]);
+ c.items[c.items.length-1].key=key;meta[key]=x});
+const keyOf=it=>it.key||it[1];
+const badge=k=>{const m=meta[k];if(!m||!m.status)return'';const en=lang==='en';return`<span class="hm-st hm-${m.status}">${ST[m.status][en?1:0]}</span>`};
+const price=k=>{const m=meta[k];if(!m)return'';let h='';if(m.status==='sale'&&m.salePrice)h=(m.price?`<s>${E(m.price)}</s> `:'')+`<b>${E(m.salePrice)}</b>`;else if(m.price)h=`<b>${E(m.price)}</b>`;return h?`<div class="hm-pr">${h}</div>`:''};
+/* wrap render */
+const _rc=renderCatalog;renderCatalog=function(){_rc();document.querySelectorAll('.product-card').forEach(card=>{const c=cats.find(x=>x.id===card.dataset.c),it=c&&c.items[+card.dataset.j];if(!it)return;const k=keyOf(it);
+ const w=card.querySelector('.product-image-wrap');if(w&&!w.querySelector('.hm-st'))w.insertAdjacentHTML('afterbegin',badge(k));
+ const t=card.querySelector('.product-title');if(t&&!card.querySelector('.hm-pr'))t.insertAdjacentHTML('afterend',price(k));
+ if(ph){const q=card.querySelector('.product-quote');if(q)q.href='tel:'+ph}})};
+const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id===cid),it=c.items[j],k=keyOf(it),d=(S.det||{})[k],box=document.querySelector('#modalBody>div');if(!box)return;
+ const lst=a=>'<ul>'+a.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>',sec=(t,x)=>x&&x.length?`<h4>${t}</h4>`+(Array.isArray(x)?lst(x):`<p>${E(x)}</p>`):'';
+ let h='';if(d&&lang==='fa'){h=sec('عملکرد',d.fn)+sec('اجزای جک',d.comp)+sec('نصب و نکات فنی',d.inst)+sec('مشخصات فنی',d.sp)+sec('عوامل مؤثر بر کیفیت',d.q);
+  let cur=null;const T=[];(d.tb||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
+  T.forEach(t=>{h+=`<h4>${E(t.t)}</h4><div class="hm-tw"><table><tr><th>قطر</th><th>کورس‌ها (mm)</th></tr>${t.r.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
+  if(d.nt)h+=`<p class="hm-note">${E(d.nt)}</p>`}
+ const head=badge(k)+price(k),q=box.querySelector('.product-quote');if(head)box.querySelector('h3').insertAdjacentHTML('afterend',head);if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(ph&&q)q.href='tel:'+ph};
+const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}';document.head.appendChild(st);
+render();
+})();

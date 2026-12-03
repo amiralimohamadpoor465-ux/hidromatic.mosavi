@@ -1,0 +1,48 @@
+import SEED from './seed.js';
+const J=(o,s=200,h={})=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...h}});
+const enc=new TextEncoder(),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const eq=(a,b)=>{a=String(a);b=String(b);let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0};
+async function hmac(k,m){const key=await crypto.subtle.importKey('raw',enc.encode(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64(await crypto.subtle.sign('HMAC',key,enc.encode(m)))}
+async function pbk(p,salt){const key=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},key,256))}
+const cookie=(r,n)=>((r.headers.get('cookie')||'').split(/;\s*/).find(x=>x.startsWith(n+'='))||'').slice(n.length+1);
+async function authed(r,env){if(!env.SESSION_SECRET)return false;const c=cookie(r,'hm_s');const [exp,u,sig]=c.split('.');if(!sig||+exp<Date.now())return false;return eq(sig,await hmac(env.SESSION_SECRET,exp+'|'+u))}
+async function creds(env){const a=await env.SITE_KV.get('auth',{type:'json'});return a||(env.ADMIN_USER&&env.ADMIN_PASS?{u:env.ADMIN_USER,plain:env.ADMIN_PASS}:null)}
+async function getSite(env){return (await env.SITE_KV.get('site',{type:'json'}))||SEED}
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
+const ST=new Set(['','instock','sale']);
+const img=v=>{v=str(v,200);return /^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v)?v:''};
+function clean(s){const o={v:1,settings:{phone:str(s?.settings?.phone,30)},banners:[],ov:{},det:{},ex:[]};
+ for(let i=0;i<4;i++){const b=s?.banners?.[i]||{};o.banners.push({img:img(b.img),faT:str(b.faT,120),enT:str(b.enT,120),faD:str(b.faD,240),enD:str(b.enD,240),faB:str(b.faB,40),enB:str(b.enB,40),link:/^(#[\w-]*|https?:\/\/[^\s"'<>]+)$/.test(b.link||'')?b.link:''})}
+ const item=x=>({status:ST.has(x?.status)?x.status:'',price:str(x?.price,40),salePrice:str(x?.salePrice,40),img:img(x?.img),hidden:!!x?.hidden,fa:str(x?.fa,120),en:str(x?.en,120),faD:str(x?.faD,1500),enD:str(x?.enD,1500),faS:str(x?.faS,1500),enS:str(x?.enS,1500)});
+ for(const [k,v] of Object.entries(s?.ov||{}).slice(0,300))o.ov[str(k,120)]=item(v);
+ for(const [k,v] of Object.entries(s?.det||{}).slice(0,300))o.det[str(k,120)]={intro:str(v.intro,3000),fn:arr(v.fn,600,30),comp:arr(v.comp,300,30),inst:str(v.inst,2000),sp:arr(v.sp,300,40),q:str(v.q,2000),nt:str(v.nt,1000),tb:str(v.tb,8000)};
+ for(const v of (s?.ex||[]).slice(0,200))o.ex.push({key:str(v.key,120)||('x'+Math.random().toString(36).slice(2,10)),cat:str(v.cat,30),...item(v)});
+ return o}
+async function ip(r){return r.headers.get('cf-connecting-ip')||'x'}
+export default {async fetch(r,env){const u=new URL(r.url),p=u.pathname;
+ try{
+ if(p.startsWith('/img/')&&r.method==='GET'){const id=p.slice(5);if(!/^[A-Za-z0-9_-]{6,40}$/.test(id))return new Response('bad',{status:400});
+  const {value,metadata}=await env.SITE_KV.getWithMetadata('img:'+id,{type:'arrayBuffer'});if(!value)return new Response('not found',{status:404});
+  return new Response(value,{headers:{'content-type':metadata?.t||'image/jpeg','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}})}
+ if(p==='/api/site'&&r.method==='GET'){const s=await getSite(env);return J(s,200,{'cache-control':'public, max-age=20'})}
+ if(p==='/api/login'&&r.method==='POST'){if(!env.SESSION_SECRET)return J({e:'SESSION_SECRET تنظیم نشده'},500);
+  const k='fail:'+await ip(r),n=+(await env.SITE_KV.get(k)||0);if(n>=6)return J({e:'تلاش بیش از حد؛ ۱۵ دقیقه بعد دوباره امتحان کنید'},429);
+  const b=await r.json().catch(()=>({})),c=await creds(env);let ok=false;
+  if(c){const uo=eq(b.u||'',c.u);ok=c.plain!==undefined?(uo&&eq(b.p||'',c.plain)):(uo&&eq(await pbk(b.p||'',c.salt),c.h))}
+  if(!ok){await env.SITE_KV.put(k,String(n+1),{expirationTtl:900});return J({e:'نام کاربری یا رمز اشتباه است'},401)}
+  await env.SITE_KV.delete(k);const exp=Date.now()+8*3600e3,sig=await hmac(env.SESSION_SECRET,exp+'|'+c.u);
+  return J({ok:1},200,{'set-cookie':`hm_s=${exp}.${encodeURIComponent(c.u)}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`})}
+ if(p==='/api/logout'){return J({ok:1},200,{'set-cookie':'hm_s=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'})}
+ if(p.startsWith('/api/admin/')){
+  if(!(await authed(r,env)))return J({e:'نیاز به ورود'},401);
+  if(r.method!=='GET'&&r.headers.get('x-hm')!=='1')return J({e:'درخواست نامعتبر'},403);
+  if(p==='/api/admin/me')return J({ok:1});
+  if(p==='/api/admin/site'&&r.method==='PUT'){const t=await r.text();if(t.length>1500000)return J({e:'حجم زیاد است'},413);const s=clean(JSON.parse(t));await env.SITE_KV.put('site',JSON.stringify(s));return J({ok:1})}
+  if(p==='/api/admin/upload'&&r.method==='POST'){const ty=r.headers.get('content-type')||'';if(!/^image\/(jpeg|png|webp|gif)$/.test(ty))return J({e:'فقط تصویر JPG/PNG/WebP'},415);
+   const buf=await r.arrayBuffer();if(buf.byteLength>5e6||!buf.byteLength)return J({e:'حداکثر ۵ مگابایت'},413);
+   const id=b64(crypto.getRandomValues(new Uint8Array(12)));await env.SITE_KV.put('img:'+id,buf,{metadata:{t:ty}});return J({path:'img/'+id})}
+  if(p==='/api/admin/password'&&r.method==='POST'){const b=await r.json();if(!b.p||b.p.length<8||!b.u)return J({e:'رمز حداقل ۸ کاراکتر'},400);
+   const salt=b64(crypto.getRandomValues(new Uint8Array(12)));await env.SITE_KV.put('auth',JSON.stringify({u:str(b.u,40),salt,h:await pbk(b.p,salt)}));return J({ok:1},200,{'set-cookie':'hm_s=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'})}
+ }
+ return J({e:'not found'},404)}catch(e){return J({e:'خطای سرور'},500)}}};

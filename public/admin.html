@@ -1,0 +1,68 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>پنل مدیریت | هیدروماتیک موسوی</title>
+<style>
+:root{--n:#102a50;--b:#1b4e83;--l:#e4eaf0;--g:#12805c;--r:#d62839;--bg:#f4f8fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17283d;font-family:Vazirmatn,Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:var(--n);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+main{max-width:980px;margin:auto;padding:14px}.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button,.btn{border:1px solid var(--l);background:#fff;border-radius:10px;padding:5px 14px;cursor:pointer;font:inherit}.tabs .on,.btn.p{background:var(--b);color:#fff;border-color:var(--b)}.btn.g{background:var(--g);color:#fff;border-color:var(--g)}.btn.r{background:var(--r);color:#fff;border-color:var(--r)}
+label{display:block;font-size:13px;color:#68788c;margin-top:8px}input,select,textarea{width:100%;font:inherit;border:1px solid var(--l);border-radius:8px;padding:6px 10px;background:#fff}textarea{min-height:76px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--l);padding:8px 0;flex-wrap:wrap}
+.chip{border-radius:8px;padding:0 10px;font-size:12px;color:#fff;background:#8392a4}.chip.instock{background:var(--g)}.chip.sale{background:var(--r)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.sv{position:sticky;bottom:8px;background:#fff;border:1px solid #ff8a00;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.msg{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;border-radius:10px;padding:8px 18px;z-index:20}
+.lg{max-width:340px;margin:60px auto}img.th{max-height:90px;display:block;margin:4px 0;border-radius:8px}small{color:#68788c}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={'':'بدون برچسب',instock:'موجود در انبار',sale:'حراج'};
+let SITE,CAT,tab='p',cat='',cur=null,dirty=false;
+const toast=t=>{const d=document.createElement('div');d.className='msg';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)};
+const api=async(u,o={})=>{const r=await fetch(u,{...o,headers:{'x-hm':'1',...(o.headers||{})},credentials:'same-origin'});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.e||'خطا'),{s:r.status});return j};
+async function boot(){try{await api('/api/admin/me');await load();panel()}catch(e){login()}}
+async function load(){[SITE,CAT]=await Promise.all([fetch('/api/site',{cache:'no-store'}).then(r=>r.json()),fetch('/catalog.json').then(r=>r.json())]);SITE.ov=SITE.ov||{};SITE.det=SITE.det||{};SITE.ex=SITE.ex||[];SITE.banners=SITE.banners||[];SITE.settings=SITE.settings||{};while(SITE.banners.length<4)SITE.banners.push({});cat=cat||CAT[0].id}
+function login(){$('#app').innerHTML=`<main><div class="card lg"><h3>ورود به پنل مدیریت</h3><label>نام کاربری</label><input id="u" autocomplete="username"><label>رمز عبور</label><input id="p" type="password" autocomplete="current-password"><div class="row"><button class="btn p" id="go">ورود</button></div></div></main>`;
+const go=async()=>{try{await api('/api/login',{method:'POST',body:JSON.stringify({u:$('#u').value,p:$('#p').value})});await load();panel()}catch(e){toast(e.message)}};$('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()}}
+async function save(){try{await api('/api/admin/site',{method:'PUT',body:JSON.stringify(SITE)});dirty=false;toast('ذخیره و منتشر شد');panel()}catch(e){toast(e.message)}}
+function panel(){const T=[['p','محصولات'],['b','بنرها'],['s','تنظیمات'],['a','حساب مدیر'],['k','پشتیبان']];
+$('#app').innerHTML=`<header><b>پنل مدیریت هیدروماتیک موسوی</b><span><a href="/" style="color:#fff">مشاهده سایت</a> &nbsp; <button class="btn" id="lo">خروج</button></span></header><main><div class="tabs">${T.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="pn"></div><div class="sv"><span>${dirty?'تغییرات ذخیره‌نشده دارید':'همه تغییرات ذخیره شده'}</span><button class="btn g" id="sv">ذخیره و انتشار</button></div></main>`;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;cur=null;panel()});$('#sv').onclick=save;$('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});login()};
+({p:prods,b:banners,s:settings,a:account,k:backup})[tab]()}
+/* ---- upload ---- */
+async function upload(file){const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(file)});const sc=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'image/jpeg'},body:bl});return j.path}
+function imgBox(o,key){return `<label>تصویر (آپلود روی KV کلودفلر، بدون R2)</label>${o.img?`<img class="th" src="/${E(o.img)}">`:''}<div class="row"><input type="file" accept="image/*" class="fi" style="flex:1"><button class="btn r rm">حذف تصویر</button></div>`}
+function imgWire(box,o,redraw){box.querySelector('.fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{o.img=await upload(f);dirty=true;toast('آپلود شد');redraw()}catch(x){toast(x.message||'خطا در آپلود')}};box.querySelector('.rm').onclick=()=>{o.img='';dirty=true;redraw()}}
+const F=(o,k,l,t,ph)=>`<label>${l}</label>${t?`<textarea data-k="${k}" placeholder="${E(ph||'')}">${E(Array.isArray(o[k])?o[k].join('\n'):o[k])}</textarea>`:`<input data-k="${k}" value="${E(o[k])}" placeholder="${E(ph||'')}">`}`;
+function wire(box,o){box.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{const k=el.dataset.k;o[k]=Array.isArray(o[k])?el.value.split('\n').map(x=>x.trim()).filter(Boolean):el.value;dirty=true})}
+/* ---- products ---- */
+function items(){const c=CAT.find(x=>x.id===cat);const base=c.items.map(it=>({key:it[1],base:it,ex:false}));const ex=SITE.ex.filter(x=>x.cat===cat).map(x=>({key:x.key,ex:x}));return base.concat(ex)}
+function prods(){const L=items();$('#pn').innerHTML=`<div class="card"><label>دسته‌بندی</label><select id="cs">${CAT.map(c=>`<option value="${c.id}" ${c.id===cat?'selected':''}>${E(c.fa)}</option>`).join('')}</select>
+${L.map((x,i)=>{const o=x.ex||SITE.ov[x.key]||{};return `<div class="li"><span>${E(x.ex?x.ex.fa:x.base[0])} <span class="chip ${o.status||''}">${ST[o.status||'']}</span>${o.hidden?' <small>(مخفی)</small>':''}</span><span><button class="btn p" data-e="${i}">ویرایش</button></span></div>`}).join('')}
+<div class="row"><button class="btn g" id="nw">+ محصول جدید در این دسته</button></div></div><div id="ed"></div>`;
+$('#cs').onchange=e=>{cat=e.target.value;cur=null;prods()};
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{cur=L[+b.dataset.e];edit()});
+$('#nw').onclick=()=>{const x={key:'x'+Math.random().toString(36).slice(2,10),cat,status:'',price:'',salePrice:'',img:'',hidden:false,fa:'محصول جدید',en:'',faD:'',enD:'',faS:'',enS:''};SITE.ex.push(x);dirty=true;cur={key:x.key,ex:x};prods();edit()}}
+function edit(){if(!cur)return;const x=cur,o=x.ex||(SITE.ov[x.key]=SITE.ov[x.key]||{status:'',price:'',salePrice:'',img:'',hidden:false,fa:'',en:'',faD:'',enD:'',faS:'',enS:''}),d=SITE.det[x.key]=SITE.det[x.key]||{intro:'',fn:[],comp:[],inst:'',sp:[],q:'',nt:'',tb:''};const b=x.base||[];
+const box=$('#ed');box.innerHTML=`<div class="card"><b>ویرایش: ${E(x.ex?o.fa:b[0])}</b>
+<label>وضعیت محصول</label><select id="stt"><option value="">بدون برچسب</option><option value="instock">موجود در انبار</option><option value="sale">حراج</option></select>
+<div class="two">${F(o,'price','قیمت (اختیاری)','','مثلاً ۱٬۲۰۰٬۰۰۰ تومان')}${F(o,'salePrice','قیمت حراج (فقط در حالت حراج)')}</div>
+<label><input type="checkbox" id="hd" style="width:auto" ${o.hidden?'checked':''}> مخفی شود (از سایت حذف شود)</label>
+${F(o,'fa','عنوان فارسی','',b[0])}${x.ex?F(o,'en','عنوان انگلیسی'):''}${F(o,'faD','معرفی فارسی','t',b[3])}${F(o,'enD','معرفی انگلیسی','t',b[4])}${F(o,'faS','مشخصات فارسی (کوتاه)','t',b[5])}${F(o,'enS','مشخصات انگلیسی (کوتاه)','t',b[6])}${imgBox(o)}
+<hr><b>دیتاشیت کامل (فارسی)</b>${F(d,'fn','عملکرد (هر خط یک مورد)','t')}${F(d,'comp','اجزا (هر خط یک مورد)','t')}${F(d,'inst','نصب و نکات فنی','t')}${F(d,'sp','مشخصات فنی (هر خط یک مورد)','t')}${F(d,'q','کیفیت / نکته خرید','t')}${F(d,'nt','یادداشت','t')}
+<label>جدول کورس — خط عنوان با # شروع شود؛ هر خط: قطر: کورس‌ها با ویرگول</label><textarea data-k="tb" style="min-height:160px">${E(d.tb)}</textarea>
+${x.ex?'<div class="row"><button class="btn r" id="dl">حذف این محصول</button></div>':''}</div>`;
+$('#stt').value=o.status||'';$('#stt').onchange=e=>{o.status=e.target.value;dirty=true};$('#hd').onchange=e=>{o.hidden=e.target.checked;dirty=true};
+box.querySelectorAll('[data-k]').forEach(el=>{const t=el.dataset.k,src=['price','salePrice','fa','en','faD','enD','faS','enS'].includes(t)?o:d;el.oninput=()=>{src[t]=Array.isArray(src[t])?el.value.split('\n').map(s=>s.trim()).filter(Boolean):el.value;dirty=true}});
+imgWire(box,o,()=>edit());
+if(x.ex)$('#dl').onclick=()=>{if(confirm('این محصول حذف شود؟')){SITE.ex=SITE.ex.filter(z=>z!==x.ex);delete SITE.det[x.key];dirty=true;cur=null;prods()}};box.scrollIntoView({behavior:'smooth'})}
+/* ---- banners ---- */
+function banners(){$('#pn').innerHTML=SITE.banners.slice(0,4).map((b,i)=>`<div class="card" data-i="${i}"><b>بنر ${i+1}</b><small> (خالی = متن و تصویر پیش‌فرض سایت)</small>${F(b,'faT','عنوان فارسی')}${F(b,'enT','عنوان انگلیسی')}${F(b,'faD','متن فارسی')}${F(b,'enD','متن انگلیسی')}<div class="two">${F(b,'faB','متن دکمه فارسی')}${F(b,'enB','متن دکمه انگلیسی')}</div>${F(b,'link','لینک دکمه (#catalog یا https://...)')}${imgBox(b)}</div>`).join('');
+document.querySelectorAll('[data-i]').forEach(bx=>{const b=SITE.banners[+bx.dataset.i];wire(bx,b);imgWire(bx,b,banners)})}
+function settings(){$('#pn').innerHTML=`<div class="card" id="st">${F(SITE.settings,'phone','شماره تلفن استعلام')}</div>`;wire($('#st'),SITE.settings)}
+function account(){$('#pn').innerHTML=`<div class="card"><b>تغییر نام کاربری و رمز عبور</b><label>نام کاربری جدید</label><input id="nu"><label>رمز جدید (حداقل ۸ کاراکتر)</label><input id="np" type="password"><div class="row"><button class="btn p" id="ch">اعمال و خروج</button></div></div>`;
+$('#ch').onclick=async()=>{try{await api('/api/admin/password',{method:'POST',body:JSON.stringify({u:$('#nu').value.trim(),p:$('#np').value})});toast('تغییر کرد؛ دوباره وارد شوید');login()}catch(e){toast(e.message)}}}
+function backup(){$('#pn').innerHTML=`<div class="card"><b>پشتیبان‌گیری</b><div class="row"><button class="btn p" id="ex">دانلود پشتیبان (JSON)</button></div><label>بازگردانی از فایل پشتیبان</label><input type="file" id="im" accept=".json"><small>تصاویر روی KV می‌مانند و داخل فایل پشتیبان فقط آدرسشان ذخیره می‌شود.</small></div>`;
+$('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(SITE,null,1)],{type:'application/json'}));a.download='hidromatic-backup.json';a.click()};
+$('#im').onchange=async e=>{try{SITE=JSON.parse(await e.target.files[0].text());dirty=true;toast('بارگذاری شد؛ ذخیره و انتشار را بزنید');panel()}catch(x){toast('فایل نامعتبر')}}}
+boot();
+</script></body></html>
