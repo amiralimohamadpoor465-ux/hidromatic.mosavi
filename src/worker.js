@@ -14,7 +14,7 @@ async function getSite(env){
  let catalog={};
  try{const r=await env.ASSETS.fetch(new Request('https://assets/tork-catalog.json'));if(r.ok)catalog=await r.json()}catch(e){}
  const by=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].map(x=>[x[k],x])).values()];
- return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:saved.settings?.phone&&saved.settings.phone!=='09153176755'?saved.settings.phone:'0153776050',whatsapp:saved.settings?.whatsapp||''},cx:by(catalog.cx,saved.cx,'id'),ex:by(catalog.ex,saved.ex,'key'),det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
+ return {...saved,settings:{...(catalog.settings||{}),...(saved.settings||{}),phone:saved.settings?.phone&&saved.settings.phone!=='09153176755'?saved.settings.phone:'0153776050',whatsapp:saved.settings?.whatsapp||catalog.settings?.whatsapp||'989153176755'},cx:by(catalog.cx,saved.cx,'id'),ex:by(catalog.ex,saved.ex,'key'),det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
 }
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
