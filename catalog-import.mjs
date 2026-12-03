@@ -22,7 +22,7 @@ const UA = { 'user-agent': 'Mozilla/5.0 (compatible; catalog-importer)', accept:
 const log = (...a) => console.error(...a);
 const BRAND_NAMES = String(opt('brand', 'tork,elite')).split(',').map(b => b.trim()).filter(Boolean);
 const BRAND = new RegExp(BRAND_NAMES.length ? BRAND_NAMES.map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s-]*')).join('|') + '(?:[\\s-]*hydraulics?)?(?:\\.com)?' : '(?!)', 'gi');
-const scrub = s => String(s || '').replace(BRAND, '').replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[\s\-–|:]+|[\s\-–|:]+$/g, '').trim();
+const scrub = s => String(s || '').replace(/(?:ترک|تورک)[\s‌-]*هیدرولیک/gi, '').replace(BRAND, '').replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[\s\-–|:]+|[\s\-–|:]+$/g, '').trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- شبکه ---------- */
@@ -134,6 +134,7 @@ function build({ cats, prods }, media) {
     ids.add(id); idOf.set(c.slug, id); return id;
   };
   const items = [];
+  const keyCounts = new Map();
   for (const p of prods) {
     const real = p.cats.filter(c => c.slug && c.slug !== 'uncategorized');
     const depth = c => { let d = 0, x = c; const m = Object.fromEntries(cats.map(k => [k.id, k])); while (x && x.parent && m[x.parent] && d < 5) { x = m[x.parent]; d++ } return d; };
@@ -143,10 +144,12 @@ function build({ cats, prods }, media) {
     const spec = [...p.attrs, ...rows(p.desc), ...rows(p.short)].map(([a, b]) => `${a}: ${b}`);
     const feats = [...lis(p.short), ...lis(p.desc)].filter(x => x.length > 2);
     const pdfs = [...new Set([...pdfLinks(p.desc, p.link), ...pdfLinks(p.short, p.link)])];
-    const slug = slugify(p.slug) || slugify(p.name);
+    const slug = slugify(p.slug) || slugify(p.name) || 'product';
+    const keyCount = (keyCounts.get(slug) || 0) + 1; keyCounts.set(slug, keyCount);
+    const productKey = ('imp-' + slug + (keyCount > 1 ? '-' + keyCount : '')).slice(0, 120);
     const mp = media.filter(m => { const t = slugify(m.title + ' ' + m.url.split('/').pop()); return slug.length > 4 && t.includes(slug); }).map(m => m.url);
     items.push({
-      key: ('imp-' + slug).slice(0, 120), cat: catId(cat), en: cut(p.name, 120), enD: cut(stext || dtext, 1500), enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
+      key: productKey, cat: catId(cat), en: cut(p.name, 120), enD: cut(stext || dtext, 1500), enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
       img: p.images[0] || '', sourceImage: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], sourcePdfs: [...new Set([...pdfs, ...mp])], src: p.link,
       det: { intro: cut(dtext, 3000), fn: feats.slice(0, 30).map(x => cut(x, 600)), comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
