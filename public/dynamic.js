@@ -1,7 +1,7 @@
 /* Loads admin-managed data (status, prices, images, banners, jack details) on top of app.js */
 (async function(){
 let S;try{const r=await fetch('/api/site');if(!r.ok)return;S=await r.json()}catch(e){return}
-try{const cr=await fetch('/tork-catalog.json');if(cr.ok){const C=await cr.json();S.cx=[...(S.cx||[]),...(C.cx||[]).filter(x=>!(S.cx||[]).some(y=>y.id===x.id))];S.ex=[...(S.ex||[]),...(C.ex||[]).filter(x=>!(S.ex||[]).some(y=>y.key===x.key))];S.det={...(C.det||{}),...(S.det||{})}}}catch(e){console.warn('Tork catalogue is not available yet',e)}
+try{const cr=await fetch('/tork-catalog.json');if(cr.ok){const C=await cr.json();S.cx=[...(S.cx||[]),...(C.cx||[]).filter(x=>!(S.cx||[]).some(y=>y.id===x.id))];S.ex=[...(S.ex||[]),...(C.ex||[]).filter(x=>!(S.ex||[]).some(y=>y.key===x.key))];S.det={...(C.det||{}),...(S.det||{})};S.catalogs=[...(S.catalogs||[]),...(C.catalogs||[])]}}catch(e){console.warn('Tork catalogue is not available yet',e)}
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
 const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
