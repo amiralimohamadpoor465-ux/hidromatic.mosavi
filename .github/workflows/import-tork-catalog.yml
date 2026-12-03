@@ -1,0 +1,42 @@
+name: Import Tork hydraulic catalogue
+
+on:
+  push:
+    branches:
+      - branding/hidromatic-mosavi
+    paths:
+      - .github/workflows/import-tork-catalog.yml
+      - catalog-import.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out working branch
+        uses: actions/checkout@v4
+        with:
+          ref: branding/hidromatic-mosavi
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch and normalize all Persian-store products
+        run: |
+          node catalog-import.mjs --base https://torkhydraulics.com/fa --out import-out --no-media
+          node --input-type=module -e "import fs from 'node:fs'; const s=JSON.parse(fs.readFileSync('import-out/site-import.json','utf8')); const n=s.ex?.length||0; const c=s.cx?.length||0; if(n<150||c<20) throw new Error('Incomplete source catalogue: '+n+' products, '+c+' categories'); console.log('Validated '+n+' products and '+c+' categories');"
+          cp import-out/site-import.json public/tork-catalog.json
+      - name: Commit imported catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/tork-catalog.json
+          if git diff --cached --quiet; then
+            echo "Catalogue is already up to date."
+          else
+            git commit -m "افزودن کاتالوگ محصولات هیدرولیک به هیدروماتیک موسوی"
+            git push
+          fi
