@@ -9,16 +9,28 @@ async function pbk(p,salt){const key=await crypto.subtle.importKey('raw',enc.enc
 const cookie=(r,n)=>((r.headers.get('cookie')||'').split(/;\s*/).find(x=>x.startsWith(n+'='))||'').slice(n.length+1);
 async function authed(r,env){if(!env.SESSION_SECRET)return false;const c=cookie(r,'hm_s');const [exp,u,sig]=c.split('.');if(!sig||+exp<Date.now())return false;return eq(sig,await hmac(env.SESSION_SECRET,exp+'|'+u))}
 async function creds(env){const a=await env.SITE_KV.get('auth',{type:'json'});return a||(env.ADMIN_USER&&env.ADMIN_PASS?{u:env.ADMIN_USER,plain:env.ADMIN_PASS}:null)}
-async function getSite(env){return (await env.SITE_KV.get('site',{type:'json'}))||SEED}
+async function getSite(env){
+ const saved=(await env.SITE_KV.get('site',{type:'json'}))||SEED;
+ let catalog={};
+ try{const r=await env.ASSETS.fetch(new Request('https://assets/tork-catalog.json'));if(r.ok)catalog=await r.json()}catch(e){}
+ const by=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].map(x=>[x[k],x])).values()];
+ return {...saved,cx:by(catalog.cx,saved.cx,'id'),ex:by(catalog.ex,saved.ex,'key'),det:{...(catalog.det||{}),...(saved.det||{})},catalogs:by(catalog.catalogs,saved.catalogs,'url')};
+}
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const arr=(v,n,m)=>Array.isArray(v)?v.slice(0,m).map(x=>str(x,n)):[];
 const ST=new Set(['','instock','sale']);
 const pdfp=v=>{v=str(v,60);return /^pdf\/[A-Za-z0-9_-]{6,40}$/.test(v)?v:''};
 const cid=v=>{v=str(v,30);return /^[a-z0-9_-]{2,30}$/.test(v)?v:''};
-const img=v=>{v=str(v,200);return /^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v)?v:''};
+const img=v=>{
+ v=str(v,200);
+ if(/^(img\/[A-Za-z0-9_-]{6,40}|assets\/products\/[A-Za-z0-9._-]+)$/.test(v))return v;
+ try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&u.pathname.startsWith('/wp-content/uploads/')?v:''}catch(e){return ''}
+};
+const sourceUrl=v=>{v=str(v,500);try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&u.pathname.startsWith('/fa/product/')?v:''}catch(e){return ''}};
+const sourcePdfs=v=>Array.isArray(v)?v.slice(0,20).map(x=>{x=str(x,500);try{const u=new URL(x);return u.protocol==='https:'&&u.hostname==='torkhydraulics.com'&&/\.pdf$/i.test(u.pathname)?x:''}catch(e){return ''}}).filter(Boolean):[];
 
 function clean(s){
- const o={v:1,settings:{phone:str(s?.settings?.phone,30)},banners:[],ov:{},det:{},ex:[],cx:[],co:{}};
+ const o={v:1,settings:{phone:str(s?.settings?.phone,30)},banners:[],ov:{},det:{},ex:[],cx:[],co:{},catalogs:Array.isArray(s?.catalogs)?s.catalogs.slice(0,20).map(x=>({title:str(x.title,120),url:sourcePdfs([x.url])[0]||''})).filter(x=>x.url):[]};
 
  for(let i=0;i<4;i++){
   const b=s?.banners?.[i]||{};
@@ -46,7 +58,9 @@ function clean(s){
   faD:str(x?.faD,1500),
   enD:str(x?.enD,1500),
   faS:str(x?.faS,1500),
-  enS:str(x?.enS,1500)
+  enS:str(x?.enS,1500),
+  sourceUrl:sourceUrl(x?.sourceUrl),
+  sourcePdfs:sourcePdfs(x?.sourcePdfs)
  });
 
  // حداکثر ۱۲۰۰ محصول
@@ -63,7 +77,9 @@ function clean(s){
    sp:arr(v.sp,300,40),
    q:str(v.q,2000),
    nt:str(v.nt,1000),
-   tb:str(v.tb,8000)
+   tb:str(v.tb,8000),
+   sourceUrl:sourceUrl(v.sourceUrl),
+   sourcePdfs:sourcePdfs(v.sourcePdfs)
   };
 
  // حداکثر ۱۰۰۰ محصول جدید
@@ -80,7 +96,9 @@ function clean(s){
   faDesc:str(x?.faDesc,300),
   enDesc:str(x?.enDesc,300),
   img:img(x?.img),
-  hidden:!!x?.hidden
+  hidden:!!x?.hidden,
+  group:str(x?.group,80),
+  groupEn:str(x?.groupEn,80)
  });
 
  // حداکثر ۱۰۰ دسته جدید
