@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  استخراج محصولات / دسته‌ها / عکس‌ها / دیتاشیت‌ها از یک سایت ووکامرس (مثل torkhydraulics.com)
+  استخراج محصولات / دسته‌ها / عکس‌ها / دیتاشیت‌ها از یک سایت ووکامرس
   و ساخت فایل JSON سازگار با پنل مدیریت هیدروماتیک موسوی (cx = دسته‌ها، ex = محصولات، det = دیتاشیت).
   نیازها: Node 18 به بالا. هیچ پکیجی نصب نمی‌خواهد.
 
@@ -16,11 +16,13 @@ const A = process.argv.slice(2);
 const opt = (n, d) => { const i = A.indexOf('--' + n); return i < 0 ? d : (A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true); };
 const BASE = String(opt('base', '')).replace(/\/$/, '');
 const OUT = String(opt('out', 'import-out'));
+const NO_MEDIA = !!opt('no-media');
 const SITE = opt('site') && String(opt('site')).replace(/\/$/, '');
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; catalog-importer)', accept: '*/*' };
 const log = (...a) => console.error(...a);
-const BRAND = new RegExp(String(opt('brand', 'tork')).split(',').map(b => b.trim()).filter(Boolean).map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s-]*')).join('|') + '(?:[\\s-]*hydraulics?)?(?:\\.com)?', 'gi');
-const scrub = s => String(s || '').replace(BRAND, '').replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[\s\-–|:]+|[\s\-–|:]+$/g, '').trim();
+const BRAND_NAMES = String(opt('brand', 'tork,elite')).split(',').map(b => b.trim()).filter(Boolean);
+const BRAND = new RegExp(BRAND_NAMES.length ? BRAND_NAMES.map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s-]*')).join('|') + '(?:[\\s-]*hydraulics?)?(?:\\.com)?' : '(?!)', 'gi');
+const scrub = s => String(s || '').replace(/(?:ترک|تورک)[\s‌-]*هیدرولیک/gi, '').replace(BRAND, '').replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[\s\-–|:]+|[\s\-–|:]+$/g, '').trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- شبکه ---------- */
@@ -132,6 +134,7 @@ function build({ cats, prods }, media) {
     ids.add(id); idOf.set(c.slug, id); return id;
   };
   const items = [];
+  const keyCounts = new Map();
   for (const p of prods) {
     const real = p.cats.filter(c => c.slug && c.slug !== 'uncategorized');
     const depth = c => { let d = 0, x = c; const m = Object.fromEntries(cats.map(k => [k.id, k])); while (x && x.parent && m[x.parent] && d < 5) { x = m[x.parent]; d++ } return d; };
@@ -141,15 +144,17 @@ function build({ cats, prods }, media) {
     const spec = [...p.attrs, ...rows(p.desc), ...rows(p.short)].map(([a, b]) => `${a}: ${b}`);
     const feats = [...lis(p.short), ...lis(p.desc)].filter(x => x.length > 2);
     const pdfs = [...new Set([...pdfLinks(p.desc, p.link), ...pdfLinks(p.short, p.link)])];
-    const slug = slugify(p.slug) || slugify(p.name);
+    const slug = slugify(p.slug) || slugify(p.name) || 'product';
+    const keyCount = (keyCounts.get(slug) || 0) + 1; keyCounts.set(slug, keyCount);
+    const productKey = ('imp-' + slug + (keyCount > 1 ? '-' + keyCount : '')).slice(0, 120);
     const mp = media.filter(m => { const t = slugify(m.title + ' ' + m.url.split('/').pop()); return slug.length > 4 && t.includes(slug); }).map(m => m.url);
     items.push({
-      key: ('imp-' + slug).slice(0, 120), cat: catId(cat), en: cut(p.name, 120), enD: cut(stext || dtext, 1500), enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
-      img: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], src: p.link,
-      det: { intro: cut(dtext, 3000), fn: feats.slice(0, 30).map(x => cut(x, 600)), comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
+      key: productKey, cat: catId(cat), en: cut(p.name, 120), enD: 'Confirm the model code and technical specifications against the circuit and operating conditions.', enS: cut(spec.slice(0, 12).join('; ') || (p.sku ? 'SKU: ' + p.sku : ''), 1500),
+      img: p.images[0] || '', sourceImage: p.images[0] || '', pdfs: [...new Set([...pdfs, ...mp])], sourcePdfs: [...new Set([...pdfs, ...mp])], src: p.link,
+      det: { intro: '', fn: [], comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
   }
-  const catList = [...used.values()].map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: cut(c.desc || '', 300), src: c.slug }));
+  const catList = [...new Map([...cats.filter(c => c.slug && c.slug !== 'uncategorized'), ...used.values()].map(c => [c.slug, c])).values()].filter(c => c.slug && c.slug !== 'uncategorized').map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: '', src: c.slug }));
   return { catList, items };
 }
 
@@ -182,6 +187,9 @@ async function main() {
   const media = await mediaPdfs(); log('PDF در کتابخانه‌ی رسانه:', media.length);
   const R = build(data, media);
 
+  let loose = [];
+  if (!NO_MEDIA) {
+  // دانلود رسانه فقط در حالت صریح؛ حالت پیش‌فرض به فایل‌های دارای حق نشر دست نمی‌زند.
   // عکس‌ها
   await pool(R.items, 6, async it => {
     if (!it.img) return;
@@ -199,11 +207,14 @@ async function main() {
       it.pdfFile = seen.get(u);
     }
   });
-  const used = new Set(R.items.flatMap(i => i.pdfs)); const loose = [...new Map(media.filter(m => !used.has(m.url)).map(m => [m.url, m])).values()];
+  const used = new Set(R.items.flatMap(i => i.pdfs)); loose = [...new Map(media.filter(m => !used.has(m.url)).map(m => [m.url, m])).values()];
   await fs.mkdir(path.join(OUT, 'catalogs'), { recursive: true });
   const catLines = [];
   await pool(loose, 4, async m => { const f = (slugify(scrub(m.title)) || slugify(m.url.split('/').pop())).slice(0, 80) + '.pdf'; await fs.writeFile(path.join(OUT, 'catalogs', f), await get(m.url, { bin: true })); catLines.push(`${f}\t${scrub(m.title)}`); });
   await fs.writeFile(path.join(OUT, 'catalogs/INDEX.tsv'), catLines.join('\n'));
+  } else {
+    log('حالت بدون دانلود رسانه فعال است؛ تصاویر و PDFها فقط به‌صورت پیوند منبع نگه داشته می‌شوند.');
+  }
 
   // ترجمه
   let T = {};
@@ -222,13 +233,21 @@ async function main() {
     const r = await fetch(SITE + '/api/admin/pdf', { method: 'POST', headers: { 'content-type': 'application/pdf', 'x-hm': '1', cookie }, body: await fs.readFile(path.join(OUT, 'pdfs', it.pdfFile)) });
     if (r.ok) it.pdf = (await r.json()).path; else log('  آپلود PDF ناموفق:', it.key, r.status);
   }
-  for (const c of R.catList) { const t = T['c:' + c.id] || {}; site.cx.push({ id: c.id, fa: t.name || c.en, en: c.en, faDesc: t.desc || c.enDesc, enDesc: c.enDesc, img: '', hidden: false }); }
+  const categoryGroup = c => {
+    const n = (c.en + ' ' + c.src).toLowerCase();
+    if (/جک|سیلندر|پیستون|گلویی|قرقری|پولکی|piston|cylinder/.test(n)) return ['قطعات جک و سیلندر', 'Cylinder and Jack Parts'];
+    if (/پمپ|مخزن|فیلتر|مبدل|یونیت|بلوک|pump|tank|filter|cooler|manifold/.test(n)) return ['پاور یونیت و مدیریت روغن', 'Power Units and Oil Management'];
+    if (/شیر|ولو|بوبین|پرشر|گیج|valve|coil|pressure|gauge|lcv|hlsv|ltc|shuttle|relief/.test(n)) return ['شیرها و کنترل جریان', 'Valves and Flow Control'];
+    return ['اتصالات و لوازم هیدرولیک', 'Hydraulic Fittings and Accessories'];
+  };
+  for (const c of R.catList) { const t = T['c:' + c.id] || {}, g = categoryGroup(c); site.cx.push({ id: c.id, fa: t.name || c.en, en: c.en, faDesc: '', enDesc: '', group: g[0], groupEn: g[1], img: '', hidden: false }); }
   const missing = [];
   for (const it of R.items) {
     const t = T['p:' + it.key] || {}; if (!t.name) missing.push(it.key);
-    site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: it.imgPath || '', pdf: it.pdf || '', hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || it.enD, enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
-    site.det[it.key] = { ...it.det, fn: t.fn?.length === it.det.fn.length ? t.fn : it.det.fn, sp: t.sp?.length === it.det.sp.length ? t.sp : it.det.sp };
+    site.ex.push({ key: it.key, cat: it.cat, status: '', price: '', salePrice: '', img: NO_MEDIA ? (it.sourceImage || '') : (it.imgPath || ''), pdf: it.pdf || '', sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], hidden: false, fa: t.name || it.en, en: it.en, faD: t.desc || 'برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.', enD: it.enD, faS: t.spec || it.enS, enS: it.enS });
+    site.det[it.key] = { ...it.det, sourceUrl: it.src, sourcePdfs: it.sourcePdfs || [], fn: t.fn?.length === it.det.fn.length ? t.fn : it.det.fn, sp: t.sp?.length === it.det.sp.length ? t.sp : it.det.sp };
   }
+  site.catalogs = media.filter(m => /\.pdf(?:$|[?#])/i.test(m.url || '')).map(m => ({ title: scrub(m.title), url: m.url }));
   await fs.writeFile(path.join(OUT, 'site-import.json'), JSON.stringify(site, null, 1));
   await fs.writeFile(path.join(OUT, 'REPORT.txt'), `محصولات: ${R.items.length}\nدسته‌ها: ${R.catList.length}\nعکس: ${R.items.filter(i => i.imgPath).length}\nPDF محصول: ${R.items.filter(i => i.pdfFile).length}\nکاتالوگ‌های جدا: ${loose.length}\nبدون ترجمه فارسی: ${opt('translate') ? missing.length : 'همه (ترجمه اجرا نشد)'}\n`);
   const left = (JSON.stringify(site).match(BRAND) || []).length; await fs.appendFile(path.join(OUT, 'REPORT.txt'), `باقی‌مانده‌ی نام برند در JSON: ${left}\n`);

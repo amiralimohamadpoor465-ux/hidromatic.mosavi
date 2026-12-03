@@ -1,6 +1,7 @@
 /* Loads admin-managed data (status, prices, images, banners, jack details) on top of app.js */
 (async function(){
 let S;try{const r=await fetch('/api/site');if(!r.ok)return;S=await r.json()}catch(e){return}
+try{const cr=await fetch('/tork-catalog.json');if(cr.ok){const C=await cr.json();S.cx=[...(S.cx||[]),...(C.cx||[]).filter(x=>!(S.cx||[]).some(y=>y.id===x.id))];S.ex=[...(S.ex||[]),...(C.ex||[]).filter(x=>!(S.ex||[]).some(y=>y.key===x.key))];S.det={...(C.det||{}),...(S.det||{})};S.catalogs=[...(S.catalogs||[]),...(C.catalogs||[])]}}catch(e){console.warn('Tork catalogue is not available yet',e)}
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
 const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
@@ -19,7 +20,7 @@ const slides=[...document.querySelectorAll('.slide')];
 /* categories: hide/rename base ones, add new ones */
 const CO=S.co||{};
 for(let i=cats.length-1;i>=0;i--){const c=cats[i],o=CO[c.id];if(!o)continue;if(o.hidden){cats.splice(i,1);continue}if(o.fa)c.fa=E(o.fa);if(o.en)c.en=E(o.en);if(o.faDesc)c.faDesc=E(o.faDesc);if(o.enDesc)c.enDesc=E(o.enDesc);if(o.img)c.cover=IMG(o.img)}
-(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:E(x.fa||x.id),en:E(x.en||x.fa||x.id),faDesc:E(x.faDesc),enDesc:E(x.enDesc||x.faDesc),cover:x.img?IMG(x.img):'cylinders.jpg',items:[]})});
+(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:E(x.fa||x.id),en:E(x.en||x.fa||x.id),faDesc:E(x.faDesc),enDesc:E(x.enDesc||x.faDesc),group:E(x.group||''),groupEn:E(x.groupEn||''),cover:x.img?(x.img.startsWith('http')?x.img:IMG(x.img)):'cylinders.jpg',items:[]})});
 /* items */
 const find=k=>{for(const c of cats){const it=c.items.find(x=>x[1]===k);if(it)return[c,it]}return[]};
 Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
@@ -27,7 +28,7 @@ Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
  if(o.fa)it[0]=E(o.fa);if(o.en)it[1]=it[1];if(o.img)it[2]=IMG(o.img);if(o.faD)it[3]=E(o.faD);if(o.enD)it[4]=E(o.enD);if(o.faS)it[5]=E(o.faS);if(o.enS)it[6]=E(o.enS);
  meta[k]=o});
 (S.ex||[]).forEach(x=>{const c=cats.find(c=>c.id===x.cat);if(!c)return;if(x.hidden)return;
- const key=x.key;c.items.push([E(x.fa||key),E(x.en||x.fa||key),x.img?(x.img.startsWith('assets/products/')?x.img.slice(16):IMG(x.img)):'cylinders.jpg',E(x.faD),E(x.enD||x.faD),E(x.faS),E(x.enS||x.faS)]);
+ const key=x.key;c.items.push([E(x.fa||key),E(x.en||x.fa||key),x.img?(x.img.startsWith('http')?x.img:(x.img.startsWith('assets/products/')?x.img.slice(16):IMG(x.img))):'cylinders.jpg',E(x.faD),E(x.enD||x.faD),E(x.faS),E(x.enS||x.faS)]);
  c.items[c.items.length-1].key=key;meta[key]=x});
 const keyOf=it=>it.key||it[1];
 const badge=k=>{const m=meta[k];if(!m||!m.status)return'';const en=lang==='en';return`<span class="hm-st hm-${m.status}">${ST[m.status][en?1:0]}</span>`};
@@ -44,8 +45,24 @@ const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id
   let cur=null;const T=[];(d.tb||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
   T.forEach(t=>{h+=`<h4>${E(t.t)}</h4><div class="hm-tw"><table><tr><th>قطر</th><th>کورس‌ها (mm)</th></tr>${t.r.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
   if(d.nt)h+=`<p class="hm-note">${E(d.nt)}</p>`}
+ if(d&&d.sourcePdfs&&d.sourcePdfs.length)h+=`<h4>${lang==='en'?'Manufacturer catalogues and documents':'کاتالوگ‌ها و مدارک مرجع'}</h4>`+d.sourcePdfs.filter(u=>/^https?:\/\//i.test(u)).map((u,i)=>`<p><a href="${E(u)}" target="_blank" rel="noopener">${lang==='en'?'Open source PDF':'مشاهده PDF در منبع'} ${i+1}</a></p>`).join('');if(d&&d.sourceUrl&&/^https?:\/\//i.test(d.sourceUrl))h+=`<p><a href="${E(d.sourceUrl)}" target="_blank" rel="noopener">${lang==='en'?'View original product information':'مشاهده اطلاعات و مدارک محصول در منبع'}</a></p>`
  const head=badge(k)+price(k),q=box.querySelector('.product-quote');if(head)box.querySelector('h3').insertAdjacentHTML('afterend',head);const pm=meta[k];if(pm&&pm.pdf)h+=`<p><a href="/${E(pm.pdf)}" target="_blank" rel="noopener">${lang==='en'?'Download datasheet (PDF)':'دانلود دیتاشیت (PDF)'}</a></p>`;
  if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(ph&&q)q.href='tel:'+ph};
-const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}.family-card .subcategory-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.family-card .subcategory-links button{border:1px solid #dce5ee;background:#f7fafc;color:#173b60;border-radius:18px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}.catalog-family{margin:28px 0}.catalog-family-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #dbe5ef;padding:8px 2px;margin-bottom:12px}.catalog-family-head h2{font-size:clamp(18px,2vw,24px);margin:0;color:#102a50}.catalog-family-head span{font-size:12px;color:#718096;white-space:nowrap}.catalog-family .catalog-category{margin-top:14px}';document.head.appendChild(st);
 render();
-})();
+const docs = S.catalogs || [];
+if (docs.length) {
+  const host = document.querySelector('#catalogSections');
+  if (host) {
+    const links = docs.filter(d => /^https?:\/\//i.test(d.url || '')).map(d =>
+      '<article class="catalog-page"><span class="product-title">' + E(d.title || 'PDF catalogue') + '</span><a class="product-more" href="' + E(d.url) + '" target="_blank" rel="noopener">' + (lang === 'en' ? 'Open PDF' : 'مشاهده فایل PDF') + '</a></article>'
+    ).join('');
+    if (links) {
+      const sec = document.createElement('section');
+      sec.className = 'catalog-category hm-source-catalogs';
+      sec.innerHTML = '<div class="catalog-category-head"><div><h3>' + (lang === 'en' ? 'Reference catalogues' : 'کاتالوگ‌ها و مدارک مرجع') + '</h3><p>' + (lang === 'en' ? 'Original documents hosted by the source website' : 'فایل‌ها از وب‌سایت مرجع باز می‌شوند و در این پروژه کپی نشده‌اند') + '</p></div></div><div class="catalog-page-grid">' + links + '</div>';
+      host.appendChild(sec);
+    }
+  }
+}
+})();;
