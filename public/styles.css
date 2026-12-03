@@ -77,3 +77,23 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 @media(max-width:700px){.slide img{display:none}.modal-body{grid-template-columns:1fr}}
 
 .hm-invoice{border-color:#16815d!important;background:rgba(22,129,93,.07)!important;color:#126b4e!important;font-weight:800!important}.hm-invoice:hover{background:rgba(22,129,93,.14)!important}.invoice-official{padding:18px 0;background:#eef6f2;border-block:1px solid #d6e9df}.invoice-official .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.invoice-official strong{color:#126b4e}.invoice-official p{margin:0;color:#405c50}.invoice-official a{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:10px;background:#126b4e;color:#fff;text-decoration:none;font-weight:700}
+
+/* Calm catalogue presentation: restrained colour, clean product photography and subtle motion. */
+.product-card{background:#fff;border:1px solid #e2e8ef;border-radius:15px;box-shadow:0 5px 16px rgba(18,42,70,.055);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;animation:hm-card-in .38s ease both}
+.product-card:hover{transform:translateY(-3px);border-color:#b9cddd;box-shadow:0 10px 24px rgba(18,42,70,.09)}
+.product-image-wrap{background:#f5f7fa!important}
+.product-image-wrap img{transition:transform .35s ease!important}
+.product-card:hover .product-image-wrap img{transform:scale(1.025)!important;filter:none!important}
+.product-image-glow,.catalog-number:after{display:none!important}
+.product-spec{background:#f7f9fb!important;border-color:#e8edf2!important}
+.product-quote:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(18,42,70,.09)}
+.hm-pneumatic-library{margin-top:30px}
+.hm-pneu-doc{background:#fff}
+.hm-pneu-doc .product-more{margin-top:12px;text-align:center;text-decoration:none}
+.hm-family-doc-link{margin:6px 0 0;padding:9px 11px;background:#f4f8fb;color:#234c70;border:1px solid #dce7ef;border-radius:9px;font-size:12px}
+.hm-family-doc-link:hover{background:#eaf2f8;color:#173b60}
+.hm-pneu-modal-docs{margin-top:18px;padding-top:12px;border-top:1px solid #e5ebf1}
+.hm-pneu-modal-docs ul{padding-inline-start:20px;line-height:2}
+.hm-pneu-modal-docs a{color:#1765a8;text-decoration:underline;text-underline-offset:3px}
+@keyframes hm-card-in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.product-card,.product-image-wrap img{animation:none!important;transition:none!important}}
