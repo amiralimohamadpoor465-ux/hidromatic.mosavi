@@ -9,7 +9,7 @@ run_worker_first = ["/api/*", "/img/*"]
 
 [[kv_namespaces]]
 binding = "SITE_KV"
-id = "PUT_YOUR_KV_NAMESPACE_ID_HERE"
+id = "f5fe291ed9d048dd8d11a84ee996bac2"
 
 # Secrets (set with: npx wrangler secret put NAME):
 #   SESSION_SECRET  (long random string)
