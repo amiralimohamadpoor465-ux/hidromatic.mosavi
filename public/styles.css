@@ -127,3 +127,24 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 .hm-catalog-subgroup-head span{font-size:12px;opacity:.75;white-space:nowrap}
 .hm-category-subgroup{margin:14px 0}
 .hm-category-subgroup h4{margin:0 0 8px;font-size:14px;font-weight:800}
+
+
+/* Hidromatic Mosavi anniversary banner and technical catalogue library */
+.hm-store-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:22px;margin-top:28px;margin-bottom:28px;padding:clamp(22px,4vw,38px);border-radius:22px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(54,132,183,.55),transparent 32%),linear-gradient(120deg,#071a34 0%,#123b68 55%,#17618a 100%);box-shadow:0 16px 40px rgba(10,36,66,.2)}
+.hm-store-banner:before{content:"";position:absolute;z-index:-1;inset:12px;border:1px solid rgba(255,255,255,.22);border-radius:15px}
+.hm-store-banner:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;inset-inline-end:18%;top:-130px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
+.hm-store-banner-mark{flex:0 0 66px;width:66px;height:66px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.8);border-radius:16px;font-size:25px;font-weight:950;letter-spacing:-2px}
+.hm-store-banner>div:nth-child(2){flex:1}
+.hm-store-banner>div:nth-child(2)>span{font-size:13px;font-weight:800;color:#e6c27c}
+.hm-store-banner h2{margin:5px 0 3px;font-size:clamp(18px,2.6vw,27px);font-weight:900;color:#fff}
+.hm-store-banner p{margin:0;color:#dce9f5;font-size:14px}
+.hm-store-banner>strong{font-size:clamp(28px,5vw,48px);font-weight:950;color:#f1cc7f;white-space:nowrap}
+.hm-catalog-library{padding-top:28px;padding-bottom:28px}
+.hm-catalog-library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hm-catalog-library-grid a{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:18px;border:1px solid #dce5ee;border-radius:15px;background:linear-gradient(145deg,#fff,#f4f8fb);color:#173451;text-decoration:none;box-shadow:0 6px 18px rgba(18,42,70,.05);transition:transform .2s,border-color .2s}
+.hm-catalog-library-grid a:hover{transform:translateY(-3px);border-color:#9bbbd4}
+.hm-catalog-library-grid b{font-size:19px;color:#174c79}
+.hm-catalog-library-grid span{font-size:13px;line-height:1.9}
+.hm-catalog-library-grid small{margin-top:auto;color:#7b8b9a;font-size:11px}
+@media(max-width:850px){.hm-catalog-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hm-store-banner{gap:13px;padding:22px 18px}.hm-store-banner-mark{flex-basis:48px;width:48px;height:48px;font-size:19px}.hm-store-banner p{font-size:12px}.hm-store-banner>strong{font-size:26px}.hm-catalog-library-grid{grid-template-columns:1fr}.hm-catalog-library-grid a{min-height:112px}}
