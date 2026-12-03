@@ -93,16 +93,17 @@ $('#im').onchange=async e=>{try{SITE=JSON.parse(await e.target.files[0].text());
 /* ---- authenticated pneumatic daily reports ---- */
 const KIND_FA={production:'تولید',sales:'فروش',dispatch:'ارسال',returns:'مرجوعی'};
 const localISO=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
-const sumKind=(rows,k)=>rows.filter(x=>x.kind===k).reduce((n,x)=>n+Number(x.quantity||0),0);
-async function reports(){try{const j=await api('/api/admin/pneumatic-reports');REPORTS=j.items||[]}catch(e){REPORTS=[];toast(e.message)}
+const sumKind=(rows,k,unit)=>rows.filter(x=>x.kind===k&&(!unit||x.unit===unit)).reduce((n,x)=>n+Number(x.quantity||0),0);
+async function reports(){const keepDate=$('#rpDate')?.value||localISO();try{const j=await api('/api/admin/pneumatic-reports');REPORTS=j.items||[]}catch(e){REPORTS=[];toast(e.message)}
  REPORT_PRODUCTS=[];(CAT||[]).filter(c=>c.id!=='hydraulic').forEach(c=>(c.items||[]).forEach(it=>REPORT_PRODUCTS.push({category:c.fa||c.id,product:it[0]||it[1]||'محصول پنوماتیک'})));
  if(!REPORT_PRODUCTS.length)REPORT_PRODUCTS.push({category:'سایر',product:'محصول پنوماتیک'});
- renderReports(localISO());
+ renderReports(keepDate);
 }
-function renderReports(date){
- const daily=REPORTS.filter(x=>x.date===date),production=sumKind(daily,'production'),sales=sumKind(daily,'sales'),dispatch=sumKind(daily,'dispatch'),returns=sumKind(daily,'returns');
+const formatKind=(rows,k)=>{const totals={};rows.filter(x=>x.kind===k).forEach(x=>totals[x.unit]=(totals[x.unit]||0)+Number(x.quantity||0));return Object.entries(totals).map(([u,n])=>n.toLocaleString('fa-IR')+' '+u).join(' · ')||'۰'};
+function renderReports(date,chartUnit='عدد'){
+ const daily=REPORTS.filter(x=>x.date===date),production=formatKind(daily,'production'),sales=formatKind(daily,'sales'),dispatch=formatKind(daily,'dispatch'),returns=formatKind(daily,'returns');
  const opts=REPORT_PRODUCTS.map((x,i)=>'<option value="'+i+'">'+E(x.category)+' — '+E(x.product)+'</option>').join('');
- const days=[];const anchorDate=new Date(date+'T00:00:00Z');for(let i=13;i>=0;i--){const d=new Date(anchorDate);d.setUTCDate(d.getUTCDate()-i);const key=d.toISOString().slice(0,10);days.push({date:key,total:sumKind(REPORTS.filter(x=>x.date===key),'production')})}
+ const days=[];const anchorDate=new Date(date+'T00:00:00Z');for(let i=13;i>=0;i--){const d=new Date(anchorDate);d.setUTCDate(d.getUTCDate()-i);const key=d.toISOString().slice(0,10);days.push({date:key,total:sumKind(REPORTS.filter(x=>x.date===key),'production',chartUnit)})}
  const max=Math.max(1,...days.map(x=>x.total));
  const bars=days.map(x=>'<div class="rp-bar-row"><small>'+x.date.slice(5)+'</small><div class="rp-bar"><i style="width:'+Math.max(0,x.total/max*100)+'%"></i></div><b>'+x.total.toLocaleString('fa-IR')+'</b></div>').join('');
  const rows=daily.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>'<div class="li"><span><b>'+E(x.product)+'</b><br><small>'+E(x.category)+' · '+E(KIND_FA[x.kind]||x.kind)+' · '+Number(x.quantity).toLocaleString('fa-IR')+' '+E(x.unit)+(x.note?' · '+E(x.note):'')+'</small></span><button class="btn r" data-rdel="'+E(x.id)+'">حذف</button></div>').join('');
@@ -115,7 +116,7 @@ function renderReports(date){
  <div class="two"><div class="card"><small>تولید روز</small><h2>${production.toLocaleString('fa-IR')}</h2></div><div class="card"><small>فروش روز</small><h2>${sales.toLocaleString('fa-IR')}</h2></div><div class="card"><small>ارسال روز</small><h2>${dispatch.toLocaleString('fa-IR')}</h2></div><div class="card"><small>مرجوعی روز</small><h2>${returns.toLocaleString('fa-IR')}</h2></div></div>
  <div class="card"><b>روند تولید ۱۴ روز منتهی به ${E(date)}</b><div class="rp-bars">${bars}</div></div>
  <div class="card"><b>ثبت‌های تاریخ انتخاب‌شده (${daily.length})</b>${rows||'<p><small>برای این تاریخ گزارشی ثبت نشده است.</small></p>'}</div>`;
- $('#rpDate').onchange=e=>renderReports(e.target.value||localISO());
+ $('#rpDate').onchange=e=>renderReports(e.target.value||localISO(),$('#rpChartUnit')?.value||'عدد');$('#rpChartUnit').onchange=e=>renderReports($('#rpDate').value,e.target.value);
  $('#rpAdd').onclick=async()=>{const p=REPORT_PRODUCTS[+$('#rpProduct').value]||REPORT_PRODUCTS[0],quantity=Number($('#rpQty').value);if(!Number.isFinite(quantity)||quantity<=0){toast('مقدار را درست وارد کنید');return}
  try{await api('/api/admin/pneumatic-reports',{method:'POST',body:JSON.stringify({date:$('#rpDate').value,kind:$('#rpKind').value,product:p.product,category:p.category,quantity,unit:$('#rpUnit').value,note:$('#rpNote').value})});toast('گزارش ثبت شد');await reports();}catch(e){toast(e.message)}};
  document.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{if(!confirm('این ثبت روزانه حذف شود؟'))return;try{await api('/api/admin/pneumatic-reports?id='+encodeURIComponent(b.dataset.rdel),{method:'DELETE'});toast('گزارش حذف شد');await reports()}catch(e){toast(e.message)}});
