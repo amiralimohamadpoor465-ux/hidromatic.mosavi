@@ -1,7 +1,7 @@
 export default {
  "v": 1,
  "settings": {
-  "phone": "09153176755"
+  "phone": "0153776050"
  },
  "banners": [
   {},

@@ -1,0 +1,25 @@
+name: Validate hydraulic catalogue
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JavaScript syntax
+        run: |
+          node --check public/app.js
+          node --check public/dynamic.js
+          node --check src/worker.js
+          node --input-type=commonjs -e "const fs=require('fs');const h=fs.readFileSync('public/admin.html','utf8');const m=h.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)throw Error('admin script missing');new Function(m[1]);console.log('Admin script syntax OK')"
+      - name: Validate hydraulic catalogue integrity
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';const c=JSON.parse(fs.readFileSync('public/tork-catalog.json','utf8'));const ids=new Set(c.ex.map(x=>x.key));const cats=new Set(c.cx.map(x=>x.id));if(c.ex.length!==162||c.cx.length!==34)throw Error('Expected 162 products and 34 categories');const missing=c.ex.filter(x=>!cats.has(x.cat));if(missing.length)throw Error('Products without category: '+missing.map(x=>x.key).join(','));if(ids.size!==c.ex.length)throw Error('Duplicate product IDs');console.log('Validated '+c.ex.length+' products and '+c.cx.length+' categories');"
