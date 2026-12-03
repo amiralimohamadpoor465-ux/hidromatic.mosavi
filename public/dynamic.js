@@ -20,11 +20,22 @@ const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
 const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
 const meta={}; /* key -> {status,price,salePrice} */
 /* settings */
-const ph=(S.settings&&S.settings.phone)||'09153176755';
-const wa=(S.settings&&S.settings.whatsapp)||'';
-const waHref=wa?'https://wa.me/'+wa.replace(/[^0-9]/g,''):'';
+const ph=String((S.settings&&S.settings.phone)||'09153176755').replace(/[^0-9+]/g,'')||'09153176755';
+/* WhatsApp is a first-class contact method: use the verified business number as a safe fallback. */
+const wa=String((S.settings&&S.settings.whatsapp)||'989153176755').replace(/[^0-9]/g,'')||'989153176755';
+const waHref='https://wa.me/'+wa;
+const waMessage=text=>waHref+'?text='+encodeURIComponent(text);
 document.querySelectorAll('a.product-call').forEach(a=>{a.href='tel:'+ph});
-const globalWa=document.querySelector('#waContact');if(globalWa){if(waHref){globalWa.href=waHref+'?text='+encodeURIComponent(lang==='en'?'Hello, I would like to enquire about price and availability.':'سلام، برای استعلام قیمت و موجودی محصولات پیام می‌دهم.');}else{globalWa.setAttribute('aria-disabled','true');globalWa.title='شماره واتساپ را در پنل مدیریت ثبت کنید';}}
+const globalWa=document.querySelector('#waContact');
+if(globalWa){globalWa.href=waMessage(lang==='en'?'Hello, I would like to enquire about price and availability.':'سلام، برای استعلام قیمت و موجودی محصولات پیام می‌دهم.');globalWa.removeAttribute('aria-disabled');globalWa.target='_blank';globalWa.rel='noopener noreferrer';globalWa.title='ارتباط مستقیم در واتساپ';}
+if(!document.querySelector('#hmFloatingWhatsApp')){
+ const floating=document.createElement('a');
+ floating.id='hmFloatingWhatsApp';floating.className='hm-floating-whatsapp';
+ floating.href=waMessage('سلام، برای استعلام محصولات هیدروماتیک موسوی پیام می‌دهم.');
+ floating.target='_blank';floating.rel='noopener noreferrer';floating.setAttribute('aria-label','ارتباط مستقیم با هیدروماتیک موسوی در واتساپ');
+ floating.innerHTML='<span class="hm-wa-icon" aria-hidden="true">◉</span><span>واتساپ · ۰۹۱۵۳۱۷۶۷۵۵</span>';
+ document.body.appendChild(floating);
+}
 /* banners (edit the 4 existing slides in place so the slider keeps working) */
 const slides=[...document.querySelectorAll('.slide')];
 (S.banners||[]).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
