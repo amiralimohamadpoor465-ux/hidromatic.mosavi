@@ -154,7 +154,7 @@ function build({ cats, prods }, media) {
       det: { intro: '', fn: [], comp: [], inst: '', sp: spec.slice(0, 40).map(x => cut(x, 300)), q: '', nt: '', tb: '' }
     });
   }
-  const catList = cats.filter(c => c.slug && c.slug !== 'uncategorized').map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: cut(c.desc || '', 300), src: c.slug }));
+  const catList = [...new Map([...cats.filter(c => c.slug && c.slug !== 'uncategorized'), ...used.values()].map(c => [c.slug, c])).values()].filter(c => c.slug && c.slug !== 'uncategorized').map(c => ({ id: catId(c), en: cut(c.name, 80), enDesc: '', src: c.slug }));
   return { catList, items };
 }
 
@@ -233,7 +233,14 @@ async function main() {
     const r = await fetch(SITE + '/api/admin/pdf', { method: 'POST', headers: { 'content-type': 'application/pdf', 'x-hm': '1', cookie }, body: await fs.readFile(path.join(OUT, 'pdfs', it.pdfFile)) });
     if (r.ok) it.pdf = (await r.json()).path; else log('  آپلود PDF ناموفق:', it.key, r.status);
   }
-  for (const c of R.catList) { const t = T['c:' + c.id] || {}; site.cx.push({ id: c.id, fa: t.name || c.en, en: c.en, faDesc: t.desc || c.enDesc, enDesc: c.enDesc, img: '', hidden: false }); }
+  const categoryGroup = c => {
+    const n = (c.en + ' ' + c.src).toLowerCase();
+    if (/جک|سیلندر|پیستون|گلویی|قرقری|پولکی|piston|cylinder/.test(n)) return ['قطعات جک و سیلندر', 'Cylinder and Jack Parts'];
+    if (/پمپ|مخزن|فیلتر|مبدل|یونیت|بلوک|pump|tank|filter|cooler|manifold/.test(n)) return ['پاور یونیت و مدیریت روغن', 'Power Units and Oil Management'];
+    if (/شیر|ولو|بوبین|پرشر|گیج|valve|coil|pressure|gauge|lcv|hlsv|ltc|shuttle|relief/.test(n)) return ['شیرها و کنترل جریان', 'Valves and Flow Control'];
+    return ['اتصالات و لوازم هیدرولیک', 'Hydraulic Fittings and Accessories'];
+  };
+  for (const c of R.catList) { const t = T['c:' + c.id] || {}, g = categoryGroup(c); site.cx.push({ id: c.id, fa: t.name || c.en, en: c.en, faDesc: '', enDesc: '', group: g[0], groupEn: g[1], img: '', hidden: false }); }
   const missing = [];
   for (const it of R.items) {
     const t = T['p:' + it.key] || {}; if (!t.name) missing.push(it.key);
