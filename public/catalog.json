@@ -185,12 +185,16 @@
         "2/2-way, normally closed/open, single or double acting; body material and operating limits are model-specific.",
         [
           {
-            "label": "Bürkert Type 2000 – صفحه رسمی و دیتاشیت PDF",
-            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/253761"
+            "label": "Bürkert Type 2000 – دیتاشیت رسمی و نقشه مقطع اجزا",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
           },
           {
-            "label": "Bürkert Type 2100 – صفحه رسمی و دیتاشیت PDF",
-            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/188102"
+            "label": "Bürkert Type 2100 – دیتاشیت رسمی",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
+          },
+          {
+            "label": "Bürkert Type 2XXX – کاتالوگ رسمی متعلقات اکچویتور",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
           }
         ]
       ],
@@ -611,6 +615,134 @@
         "A pneumatic float or float accessory is used for level detection or control depending on the application; specify the exact type when ordering.",
         "نوع عملکرد و کاربرد دقیق، سایز و جنس قطعه پیش از ثبت سفارش تأیید شود.",
         "Confirm exact function, application, size and material before ordering."
+      ]
+    ]
+  },
+  {
+    "id": "angle-actuators",
+    "fa": "انگل ولو، اکچویتورها و قطعات",
+    "en": "Angle Seat Valves, Actuators & Parts",
+    "faDesc": "بدنه شیر، اکچویتور، کیت آب‌بندی، مجموعه سیت و دیسک و متعلقات کنترلی",
+    "enDesc": "Valve bodies, pneumatic actuators, seal kits, seat and disc sets, and control accessories",
+    "cover": "valves.jpg",
+    "items": [
+      [
+        "اکچویتور پنوماتیک انگل ولو Type 2000",
+        "Type 2000 Pneumatic Actuator",
+        "valves.jpg",
+        "اکچویتور پنوماتیک بخش محرک شیر است و با فشار هوای فرمان، ساقه و مجموعه آب‌بند را حرکت می‌دهد. نمونه مرجع رسمی Bürkert Type 2000 است؛ انتخاب قطعه باید با قطر اکچویتور، عملکرد نرمال‌بسته/باز و مدل بدنه تطبیق داده شود.",
+        "The pneumatic actuator drives the valve stem and sealing assembly using pilot air. Bürkert Type 2000 is used here as an official reference; match actuator size, control function and valve body before ordering.",
+        "مرجع: Bürkert Type 2000؛ PA یا PPS در پیکربندی‌های مشخص؛ ابعاد و نیروی محرک تابع سایز و مدل است.",
+        "Reference: Bürkert Type 2000; PA or PPS in specified configurations; dimensions and force depend on size and model.",
+        [
+          {
+            "label": "صفحه رسمی اکچویتور Type 2000",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/214655"
+          },
+          {
+            "label": "دیتاشیت رسمی Type 2000",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+          }
+        ]
+      ],
+      [
+        "اکچویتور پنوماتیک انگل ولو Type 2100",
+        "Type 2100 Pneumatic Actuator",
+        "valves.jpg",
+        "اکچویتور ELEMENT برای شیر زاویه‌ای Type 2100 به‌عنوان یک مجموعه مستقل قابل شناسایی است. این قطعه را باید بر اساس قطر محرک، فشار هوای فرمان، نوع عملکرد و اتصال به بدنه انتخاب کرد.",
+        "The ELEMENT actuator used with Type 2100 angle-seat valves can be specified as a separate assembly. Select by actuator size, pilot-air pressure, control function and body interface.",
+        "مرجع: Bürkert Type 2100؛ فشار و دمای مجاز تابع ترکیب کامل شیر و شماره فنی است.",
+        "Reference: Bürkert Type 2100; allowable pressure and temperature depend on the complete valve configuration and article number.",
+        [
+          {
+            "label": "صفحه رسمی اکچویتور Type 2100",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/20092026"
+          },
+          {
+            "label": "دیتاشیت رسمی Type 2100",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
+          }
+        ]
+      ],
+      [
+        "کیت آب‌بندی و پکینگ اکچویتور",
+        "Actuator Seal & Packing Kit",
+        "valves.jpg",
+        "کیت آب‌بندی برای سرویس پکینگ ساقه، اورینگ‌ها و آب‌بندهای مرتبط استفاده می‌شود. در خانواده Bürkert Type 2000/2100 مجموعه‌های SET5 به‌عنوان کیت آب‌بندی/پکینگ معرفی شده‌اند؛ شماره سفارش دقیق به سایز و نسخه شیر وابسته است.",
+        "The seal kit services the stem packing, O-rings and related seals. Bürkert Type 2000/2100 documentation identifies SET5 sealing/packing sets; the exact order number depends on valve size and revision.",
+        "مرجع قطعه: SET5؛ پیش از سفارش با سایز اکچویتور و شماره سریال/آرتیکل تطبیق شود.",
+        "Part reference: SET5; verify actuator size and valve serial/article number before ordering.",
+        [
+          {
+            "label": "Bürkert Type 2000 – اطلاعات SET5 و قطعات",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+          },
+          {
+            "label": "Bürkert Type 2100 – مجموعه قطعات یدکی",
+            "url": "https://www.burkert.com/en/content/download/201298/file/MA2100-Replacement-EU-ML.pdf"
+          }
+        ]
+      ],
+      [
+        "مجموعه دیسک، سیت و پین انگل ولو",
+        "Angle Valve Seat, Disc & Pin Set",
+        "valves.jpg",
+        "این مجموعه در پایین بدنه قرار می‌گیرد و شامل قطعات آب‌بندی نشیمن، دیسک/صفحه متحرک و پین اتصال ساقه است. در مستندات Bürkert برای Type 2000 و 2100 مجموعه SET6 یا Valve Set معرفی شده است.",
+        "This lower valve assembly contains the seat sealing parts, moving swivel plate/disc and stem pin. Bürkert Type 2000/2100 documentation identifies the corresponding SET6 or valve set.",
+        "مرجع قطعه: SET6؛ نوع آب‌بند و ابعاد باید با بدنه و سیال سازگار باشد.",
+        "Part reference: SET6; seal material and dimensions must match the body and process medium.",
+        [
+          {
+            "label": "Type 2000 – نقشه مقطع و اجزای داخلی",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+          },
+          {
+            "label": "Type 2100 – دستورالعمل مجموعه Valve Set",
+            "url": "https://www.burkert.com/en/content/download/201298/file/MA2100-Replacement-EU-ML.pdf"
+          }
+        ]
+      ],
+      [
+        "هد کنترلی و شیر پایلوت اکچویتور",
+        "Control Head & Pilot Valve",
+        "valves.jpg",
+        "هد کنترلی روی اکچویتور نصب می‌شود و می‌تواند شیر پایلوت، نشانگر LED و حسگر موقعیت را در یک مجموعه داشته باشد. Bürkert Type 8691 برای خانواده 21XX و Type 8697 برای محرک‌های CLASSIC از مراجع رسمی این گروه هستند.",
+        "A control head mounts on the actuator and can combine a pilot valve, LED indication and position sensing. Bürkert Type 8691 for 21XX and Type 8697 for CLASSIC actuators are official references.",
+        "مرجع: Type 8691 و Type 8697؛ سازگاری با قطر و سری اکچویتور الزامی است.",
+        "References: Type 8691 and Type 8697; compatibility with actuator size and series is required.",
+        [
+          {
+            "label": "Type 2100 – بخش رسمی متعلقات و Control Head 8691",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
+          },
+          {
+            "label": "Type 2000 – بخش رسمی نشانگر موقعیت 8697",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+          },
+          {
+            "label": "کاتالوگ متعلقات اکچویتور Type 2XXX",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
+          }
+        ]
+      ],
+      [
+        "نشانگر موقعیت و فیدبک الکتریکی",
+        "Electrical Position Indicator & Feedback",
+        "valves.jpg",
+        "نشانگر موقعیت، وضعیت باز یا بسته بودن شیر را به‌صورت بصری یا با سیگنال الکتریکی اعلام می‌کند. در مجموعه‌های Bürkert از سری‌های 8691 و 8697 استفاده می‌شود؛ انتخاب باید با نوع اکچویتور و سیستم کنترل سازگار باشد.",
+        "A position indicator reports whether the valve is open or closed visually or through an electrical signal. Bürkert 8691 and 8697 families are references; match them to the actuator and control system.",
+        "مرجع: Type 8691/8697؛ خروجی، نوع حسگر و درجه حفاظت بر اساس نسخه انتخابی بررسی شود.",
+        "References: Type 8691/8697; verify output, sensor type and ingress protection for the selected version.",
+        [
+          {
+            "label": "Bürkert Type 2XXX – کاتالوگ رسمی متعلقات",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
+          },
+          {
+            "label": "دیتاشیت Type 2100 – متعلقات موقعیت",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
+          }
+        ]
       ]
     ]
   }
