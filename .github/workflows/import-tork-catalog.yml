@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tork-catalog-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   import-catalogue:
     runs-on: ubuntu-latest
@@ -27,7 +31,7 @@ jobs:
       - name: Fetch and normalize all Persian-store products
         run: |
           node catalog-import.mjs --base https://torkhydraulics.com/fa --out import-out --no-media
-          node --input-type=module -e "import fs from 'node:fs'; const s=JSON.parse(fs.readFileSync('import-out/site-import.json','utf8')); const n=s.ex?.length||0; const c=s.cx?.length||0; if(n<150||c<20) throw new Error('Incomplete source catalogue: '+n+' products, '+c+' categories'); console.log('Validated '+n+' products and '+c+' categories');"
+          node --input-type=module -e "import fs from 'node:fs'; const s=JSON.parse(fs.readFileSync('import-out/site-import.json','utf8')); const n=s.ex?.length||0; const c=s.cx?.length||0; const d=Object.keys(s.det||{}).length; if(n<150||c<20||d<150) throw new Error('Incomplete source catalogue: '+n+' products, '+c+' categories, '+d+' detail records'); console.log('Validated '+n+' products, '+c+' categories and '+d+' detail records');"
           cp import-out/site-import.json public/tork-catalog.json
       - name: Commit imported catalogue
         run: |
@@ -38,5 +42,6 @@ jobs:
             echo "Catalogue is already up to date."
           else
             git commit -m "افزودن کاتالوگ محصولات هیدرولیک به هیدروماتیک موسوی"
+            git pull --rebase origin branding/hidromatic-mosavi
             git push
           fi
