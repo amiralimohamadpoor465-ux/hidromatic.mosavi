@@ -3274,8 +3274,8 @@
       "en": "راپچر ولو R10 L-R",
       "faD": "برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.",
       "enD": "Confirm the model code and technical specifications against the circuit and operating conditions.",
-      "faS": "",
-      "enS": ""
+      "faS": "مدل: R10 L-R؛ نوع: شیر ترکیدگی/ایمنی هیدرولیک؛ جنس بدنه: فولاد مقاوم با پوشش ضدخوردگی؛ دمای کاری اعلام‌شده: ۲۰- تا ۸۰+ درجه سانتی‌گراد؛ فشار ترکیدگی، نوع اتصال و ابعاد باید از سازنده و بر اساس سفارش تأیید شود.",
+      "enS": "Model: R10 L-R; type: hydraulic rupture/safety valve; body: corrosion-resistant steel; stated temperature range: -20 to +80°C; confirm rupture setting, connection and dimensions with the manufacturer."
     },
     {
       "key": "imp-product",
@@ -3328,8 +3328,8 @@
       "en": "مخزن کششی ۱۲ لیتر",
       "faD": "برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.",
       "enD": "Confirm the model code and technical specifications against the circuit and operating conditions.",
-      "faS": "",
-      "enS": ""
+      "faS": "ظرفیت مخزن: ۴۵ لیتر؛ ساختار: کششی بدون جوش (Weldless)؛ جنس بدنه: فولاد صنعتی؛ پوشش: رنگ پودری الکترواستاتیک؛ قابلیت نصب متعلقات مخزن بر اساس سفارش. ابعاد و اتصالات نهایی با مدل تطبیق داده شود.",
+      "enS": "Tank capacity: 45 L; weldless drawn-steel construction; industrial steel body; electrostatic powder coating; tank accessories configurable to order. Confirm final dimensions and ports against the selected model."
     },
     {
       "key": "imp-6",
@@ -3418,8 +3418,8 @@
       "en": "شیر بالابر ET-02N",
       "faD": "برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.",
       "enD": "Confirm the model code and technical specifications against the circuit and operating conditions.",
-      "faS": "",
-      "enS": ""
+      "faS": "مدل: ET-02N؛ حداکثر فشار کاری: ۲۵۰ bar؛ محدوده دبی: ۰٫۵ تا ۲۵ لیتر بر دقیقه؛ محدوده تنظیم فشار: ۵ تا ۸۰ bar؛ وزن: حدود ۰٫۶۵ کیلوگرم؛ رزوه BSP یا NPT طبق سفارش؛ دمای کاری: ۲۰- تا ۸۰+ درجه سانتی‌گراد؛ نصب خطی یا پنلی.",
+      "enS": "Model: ET-02N; max operating pressure: 250 bar; flow range: 0.5–25 L/min; pressure adjustment: 5–80 bar; approx. weight: 0.65 kg; BSP or NPT thread by request; operating temperature: -20 to +80°C; inline or panel mounting."
     },
     {
       "key": "imp-et-04",
@@ -3436,8 +3436,8 @@
       "en": "شیر بالابر ET-04",
       "faD": "برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.",
       "enD": "Confirm the model code and technical specifications against the circuit and operating conditions.",
-      "faS": "",
-      "enS": ""
+      "faS": "مدل: ET-04؛ حداکثر فشار کاری: ۲۵۰ bar؛ محدوده دبی: ۰ تا ۲۵ لیتر بر دقیقه؛ دمای سیال: ۲۰- تا ۸۰+ درجه سانتی‌گراد؛ جنس بدنه: فولاد کربنی؛ آب‌بند: NBR یا Viton؛ پوشش: زینک-نیکل یا اکسید سیاه؛ تنظیم با پیچ خارجی؛ نصب خطی یا کارتریجی؛ پورت‌های G1/4، G3/8 و G1/2؛ وزن تقریبی: ۱٫۲ کیلوگرم.",
+      "enS": "Model: ET-04; max operating pressure: 250 bar; flow range: 0–25 L/min; fluid temperature: -20 to +80°C; carbon-steel body; NBR or optional Viton seals; zinc-nickel or black-oxide finish; external screw adjustment; inline or cartridge mounting; G1/4, G3/8 and G1/2 ports; approx. weight: 1.2 kg."
     },
     {
       "key": "imp-et-02",
