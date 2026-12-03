@@ -195,14 +195,25 @@ async function main() {
   for (const it of R.items) {
     const candidates = it.sourceImages?.length ? it.sourceImages : (it.img ? [it.img] : []);
     let chosen = null, chosenBuffer = null;
-    for (const url of candidates) {
+    const tryCandidate = async url => {
       try {
         const buffer = await get(url, { bin: true });
-        if (buffer.length < 1000) continue;
+        if (buffer.length < 1000) return false;
         const hash = (await import('node:crypto')).createHash('sha256').update(buffer).digest('hex');
-        if (imageHashes.has(hash)) continue;
-        chosen = url; chosenBuffer = buffer; imageHashes.add(hash); break;
-      } catch (e) { log('  دریافت تصویر ناموفق:', it.key, e.message); }
+        if (imageHashes.has(hash)) return false;
+        chosen = url; chosenBuffer = buffer; imageHashes.add(hash); return true;
+      } catch (e) { log('  دریافت تصویر ناموفق:', it.key, e.message); return false; }
+    };
+    for (const url of candidates) if (await tryCandidate(url)) break;
+    // اگر تصویر Store API قبلاً برای محصول دیگری استفاده شده بود، گالری صفحه رسمی را هم بررسی کن.
+    if (!chosen && it.src) {
+      try {
+        const html = await get(it.src);
+        const gallery = [...html.matchAll(/(?:data-large_image|data-src|data-original|src)=[\""']([^\""']+\.(?:jpe?g|png|webp)(?:\?[^\""']*)?)[\""']/gi)]
+          .map(m => { try { return new URL(dec(m[1]), it.src).href; } catch { return ''; } })
+          .filter(u => u && /torkhydraulics\.com/i.test(new URL(u).hostname));
+        for (const url of [...new Set(gallery)]) if (await tryCandidate(url)) break;
+      } catch (e) { log('  دریافت گالری صفحه ناموفق:', it.key, e.message); }
     }
     if (!chosen) throw new Error('No unique official gallery image found for product ' + it.key + ' (' + it.src + ')');
     it.img = chosen;
