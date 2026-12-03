@@ -1,1 +1,568 @@
-[{"id":"air","fa":"واحدهای مراقبت هوا","en":"Air Preparation Units","faDesc":"فیلتر، رگلاتور، روغن‌زن، واحدهای ترکیبی و قطعات یدکی","enDesc":"Filters, regulators, lubricators, combined FRL units and spare parts","cover":"smc-frl-unit.jpg","items":[["طرح SMC","SMC Design","product-012.jpg","واحد مراقبت طرح SMC مجموعه‌ای ماژولار برای آماده‌سازی هوای فشرده است. فیلتر، رگلاتور و روغن‌زن می‌توانند به‌صورت ترکیبی یا جداگانه نصب شوند تا ذرات و رطوبت گرفته شود، فشار تنظیم شود و در صورت نیاز روان‌کاری انجام گیرد.","SMC-style air preparation is a modular system. Filter, regulator and lubricator units can be installed together or separately to remove particles and moisture, regulate pressure and provide lubrication when required.","فیلتر ۴۰ میکرون؛ فشار کاری ۱٫۵ تا ۸٫۵ bar؛ حداکثر فشار ۱۰ bar؛ دمای ۵ تا ۶۰°C؛ سایزهای ۱/۴ تا ۱ اینچ.","40 μm filtration; 1.5–8.5 bar working pressure; 10 bar max; 5–60°C; sizes 1/4 to 1 inch."],["طرح SHAKO","SHAKO Design","product-015.jpg","واحدهای مراقبت طرح SHAKO برای حذف گردوغبار و رطوبت و تنظیم فشار هوای فشرده استفاده می‌شوند. ساختار کاتالوگ شامل فیلتر، رگلاتور و روغن‌زن با امکان سفارش جداگانه اجزا است.","SHAKO-style air preparation units filter dust and moisture and regulate compressed-air pressure. The catalogue range includes filters, regulators and lubricators, with components available separately.","فشار کاری ۱٫۵ تا ۸٫۵ bar؛ فیلتراسیون ۴۰ میکرون؛ حداکثر فشار ۱۰ bar؛ دمای ۵ تا ۶۰°C.","1.5–8.5 bar working pressure; 40 μm filtration; 10 bar max; 5–60°C."],["طرح FESTO","FESTO Design","product-034.jpg","گروه طرح FESTO برای آماده‌سازی هوای ورودی تجهیزات پنوماتیک عرضه شده است. انتخاب فیلتر، رگلاتور یا واحد ترکیبی باید با دبی مصرفی، فشار موردنیاز و سایز اتصال دستگاه هماهنگ باشد.","The FESTO-style range prepares the air supplied to pneumatic equipment. Select a filter, regulator or combined unit according to required flow, operating pressure and port size.","مدل و سایز دقیق با توجه به کد محصول و اتصال موردنیاز استعلام شود.","Confirm the exact model and size against the product code and required connection."],["طرح AirTAC","AirTAC Design","product-042.jpg","واحدهای طرح AirTAC برای فیلتراسیون، تنظیم فشار و روان‌کاری هوای فشرده در مدارهای پنوماتیک به‌کار می‌روند. قطعات می‌توانند در ترکیب‌های تک‌تکه، دوتکه یا سه‌تکه انتخاب شوند.","AirTAC-style units filter, regulate and lubricate compressed air in pneumatic circuits. Components can be selected as single, two-piece or three-piece combinations.","ترکیب فیلتر، رگلاتور و روغن‌زن بر اساس نیاز مدار انتخاب می‌شود.","Choose filter, regulator and lubricator combinations to suit the circuit."],["قطعات یدکی واحد مراقبت","F.R.L Spare Parts","product-046.jpg","قطعات یدکی واحد مراقبت برای سرویس و بازسازی مجموعه‌های FRL استفاده می‌شوند. کاتالوگ قطعاتی مانند صافی برنجی فیلتر، دیافراگم رگلاتور و محفظه شفاف فیلتر و روغن‌زن را معرفی می‌کند.","FRL spare parts are used to service and rebuild air-preparation assemblies. The catalogue identifies brass filter elements, regulator diaphragms, and transparent filter and lubricator bowls.","پیش از سفارش، مدل و ابعاد قطعه با واحد مراقبت تطبیق داده شود.","Match the part model and dimensions to the FRL unit before ordering."]]},{"id":"valves","fa":"شیرهای پنوماتیک","en":"Pneumatic Valves","faDesc":"شیرهای برقی، بادی، دستی، مکانیکی و کنترل جریان","enDesc":"Solenoid, air-operated, manual, mechanical and flow-control valves","cover":"valves.jpg","items":[["شیرهای برقی (سلونوئیدی)","Solenoid Valves","product-053.jpg","شیرهای برقی سلونوئیدی با دریافت فرمان الکتریکی مسیر هوای فشرده را تغییر می‌دهند و برای کنترل حرکت جک‌ها و عملگرها به‌کار می‌روند. کاتالوگ مدل‌های کتابی تک‌بوبین و دوبوبین و سری‌های 2V و 2W را معرفی می‌کند.","Solenoid valves use an electrical signal to switch compressed-air paths and control cylinders and actuators. The catalogue includes single- and double-solenoid spool valves and 2V and 2W series.","مدل‌های کتابی: فشار ۱٫۵ تا ۸٫۵ bar، IP65 و ولتاژهای ۱۲/۲۴V DC و ۲۲۰V AC؛ مشخصات نهایی تابع مدل است.","Spool models: 1.5–8.5 bar, IP65, 12/24 V DC and 220 V AC options; confirm by model."],["شیرهای تحریک بادی","Air Control Valves","product-060.jpg","شیرهای تحریک بادی با فشار فرمان پنوماتیکی عمل می‌کنند و برای کنترل جهت جریان و فرمان‌دهی به عملگرها در مدارهایی که فرمان الکتریکی لازم نیست مناسب‌اند.","Air-piloted valves operate from a pneumatic pilot signal and control flow direction and actuators where an electrical command is not required.","نوع تحریک، تعداد راه‌ها و سایز پورت باید با نقشه مدار تطبیق داده شود.","Match actuation type, number of ways and port size to the circuit diagram."],["شیرهای تحریک دستی و پدالی","Manually Actuated Valves","product-063.jpg","شیرهای دستی و پدالی با نیروی اپراتور فعال می‌شوند و برای ارسال فرمان مستقیم به مدار پنوماتیک در ایستگاه‌های کاری و ماشین‌آلات کاربرد دارند.","Manual and foot-operated valves are actuated by the operator and provide direct pneumatic commands at workstations and machines.","انتخاب مدل بر اساس نوع عملگر، وضعیت برگشت و سایز اتصال انجام می‌شود.","Select by actuator style, return configuration and port size."],["شیرهای مکانیکی","Mechanical Valves","product-067.jpg","شیرهای مکانیکی از طریق تماس یا حرکت یک قطعه مکانیکی تحریک می‌شوند. این گروه برای دریافت فرمان از موقعیت قطعات متحرک و کنترل توالی عملکرد در ماشین‌آلات استفاده می‌شود.","Mechanical valves are triggered by contact or movement of a mechanical part. They are used to detect machine positions and control operating sequences.","مدل و نوع تحریک باید با موقعیت نصب و حرکت قطعه هماهنگ باشد.","Choose the model and actuator to suit the installation point and machine movement."],["شیرهای کنترل جریان و فشار","Flow / Pressure Control Valves","product-071.jpg","شیرهای کنترل جریان و فشار برای تنظیم دبی عبوری و محدودکردن یا تنظیم فشار هوای مدار استفاده می‌شوند. کنترل جریان می‌تواند سرعت حرکت عملگر پنوماتیک را تنظیم کند.","Flow and pressure control valves regulate air flow and pressure in a pneumatic circuit. Flow adjustment can be used to control actuator speed.","محدوده تنظیم و سایز پورت را مطابق مشخصات هر مدل بررسی کنید.","Check each model’s adjustment range and port size."],["قطعات یدکی شیرها","Valve Spare Parts","product-077.jpg","قطعات یدکی شیرها برای سرویس و تعمیر شیرهای پنوماتیک استفاده می‌شوند. برای جلوگیری از ناسازگاری، قطعه باید بر اساس سری و کد دقیق شیر انتخاب شود.","Valve spare parts are used to service and repair pneumatic valves. Select parts by the exact valve series and model code to ensure compatibility.","برای تطبیق قطعه، تصویر پلاک یا کد حک‌شده روی شیر ارائه شود.","Provide the valve label or stamped model code for part matching."]]},{"id":"cylinders","fa":"جک‌های پنوماتیک","en":"Air Cylinders","faDesc":"جک چهارمیل، پروفیلی، قلمی، کامپکت و دوشفت","enDesc":"Tie-rod, profile, mini, compact and twin-rod cylinders","cover":"cylinders.jpg","items":[["جک چهارمیل SC","TIE-ROD Cylinder SC","product-088.jpg","جک چهارمیل SC از نوع سیلندرهای مهارشده با میل‌ tie-rod است. این ساختار با مهار دو سر سیلندر به کمک میل‌های طولی، مجموعه‌ای قابل سرویس برای ایجاد حرکت خطی با هوای فشرده فراهم می‌کند.","The SC tie-rod cylinder uses longitudinal tie rods to secure the end covers, providing a serviceable pneumatic actuator for linear motion.","سری SC؛ قطر پیستون، کورس و نوع اتصال باید بر اساس سفارش تعیین شود.","SC series; bore, stroke and port configuration are order-specific."],["جک پروفیلی DNC","Profile Cylinder DNC","product-090.jpg","جک پروفیلی DNC بدنه پروفیلی دارد و برای ایجاد حرکت خطی در تجهیزات اتوماسیون و ماشین‌آلات صنعتی استفاده می‌شود. ابعاد نصب و کورس از عوامل اصلی انتخاب این مدل هستند.","The DNC profile cylinder has a profile-shaped body and provides linear motion in automation equipment and industrial machinery. Mounting dimensions and stroke are key selection factors.","سری DNC؛ قطر، کورس و نوع نصب طبق مدل انتخاب می‌شود.","DNC series; bore, stroke and mounting style depend on the model."],["جک قلمی MA","Mini Cylinder MA","product-093.jpg","جک قلمی MA یک سیلندر جمع‌وجور برای نصب در فضاهای محدود است. این مدل برای حرکت خطی در مکانیزم‌ها و تجهیزات سبک پنوماتیکی کاربرد دارد.","The MA mini cylinder is a compact actuator for installations with limited space. It provides linear motion in mechanisms and light pneumatic equipment.","سری MA؛ قطر و کورس را مطابق فضای نصب و نیروی موردنیاز انتخاب کنید.","MA series; select bore and stroke for available space and required force."],["جک کامپکت SDA","Compact Cylinder SDA","product-098.jpg","جک کامپکت SDA با طول کلی کوتاه، برای کاربردهایی مناسب است که فضای نصب محدود است اما به حرکت خطی پنوماتیکی نیاز دارند.","The SDA compact cylinder has a short overall length for applications requiring pneumatic linear motion in restricted spaces.","سری SDA؛ قطر، کورس و نوع نصب بر اساس مدل تعیین می‌شود.","SDA series; bore, stroke and mounting depend on the model."],["جک دوشفت TN","Twin Rod Cylinder TN","product-100.jpg","جک دوشفت TN با دو میله راهنما، حرکت را پایدارتر می‌کند و در برابر چرخش بار مقاومت بیشتری دارد. این ساختار برای کاربردهایی که به هدایت بهتر قطعه متحرک نیاز دارند مناسب است.","The TN twin-rod cylinder uses two guide rods for more stable motion and greater resistance to load rotation, suiting applications that need guided movement.","سری TN؛ ظرفیت بار، کورس و ابعاد نصب باید با کاربرد تطبیق داده شود.","TN series; match load, stroke and mounting dimensions to the application."]]},{"id":"fittings","fa":"اتصالات پنوماتیک","en":"Pneumatic Fittings","faDesc":"اتصالات مستقیم، زانویی، چندراهی، شیرهای دستی و صداخفه‌کن","enDesc":"Straight, elbow, multi-way fittings, hand valves and silencers","cover":"fittings.jpg","items":[["اتصالات مستقیم","Straight Fittings","product-103.jpg","اتصالات مستقیم برای پیوند شیلنگ پنوماتیک با پورت تجهیزات یا اتصال دو بخش هم‌راستا استفاده می‌شوند. انتخاب نوع رزوه و قطر لوله برای آب‌بندی صحیح اهمیت دارد.","Straight fittings connect pneumatic tubing to equipment ports or join aligned tube sections. Correct thread type and tube diameter are essential for sealing.","نوع رزوه، قطر لوله و جنس اتصال را هنگام سفارش مشخص کنید.","Specify thread type, tube diameter and fitting material when ordering."],["اتصالات زانویی","Elbow Fittings","product-105.jpg","اتصالات زانویی مسیر شیلنگ را در زاویه تغییر می‌دهند و به چیدمان فشرده‌تر مدار در فضاهای محدود کمک می‌کنند.","Elbow fittings turn the tubing route at an angle and help arrange pneumatic circuits in confined spaces.","زاویه، نوع رزوه و قطر لوله مطابق مدل انتخاب می‌شود.","Select angle, thread and tube diameter by model."],["رابط مستقیم","Straight Unions","product-107.jpg","رابط مستقیم برای اتصال دو شیلنگ هم‌قطر یا ایجاد امتداد در مسیر لوله پنوماتیک استفاده می‌شود.","Straight unions join two tubes of matching diameter or extend a pneumatic tubing run.","قطر خارجی شیلنگ و نوع اتصال را تطبیق دهید.","Match the tube outside diameter and connection type."],["اتصالات چندراهی","Multi-way Fittings","product-109.jpg","اتصالات چندراهی امکان انشعاب‌گیری و توزیع هوای فشرده میان چند مسیر را فراهم می‌کنند و در طراحی مدارهای چندعملگر کاربرد دارند.","Multi-way fittings split and distribute compressed air across several branches and are useful in multi-actuator circuits.","تعداد خروجی‌ها، قطر لوله و نوع اتصال بر اساس مدار انتخاب شود.","Choose outlet count, tube diameter and connection type for the circuit."],["شیرهای دستی","Hand Valves","product-111.jpg","شیرهای دستی این گروه برای قطع و وصل یا کنترل دستی مسیر هوای فشرده به‌کار می‌روند و در نقاطی که نیاز به فرمان مستقیم اپراتور وجود دارد نصب می‌شوند.","Hand valves in this range manually open, close or control compressed-air lines and are installed where direct operator control is needed.","نوع شیر و سایز اتصال را با فشار و دبی مدار تطبیق دهید.","Match valve type and port size to circuit pressure and flow."],["اتصالات کامپکت","Compact Fittings","product-113.jpg","اتصالات کامپکت یا مینیاتوری برای مدارهایی طراحی شده‌اند که فضای نصب کمی دارند. ابعاد کوچک آن‌ها به چیدمان فشرده تجهیزات کمک می‌کند.","Compact or miniature fittings are designed for circuits with limited installation space. Their small dimensions support dense equipment layouts.","قطر لوله و رزوه باید دقیقاً با پورت تجهیز مطابقت داشته باشد.","Tube diameter and thread must match the equipment port."],["صداخفه‌کن‌ها","Silencers","product-115.jpg","صداخفه‌کن‌های پنوماتیک روی خروجی تخلیه شیرها نصب می‌شوند تا صدای خروج هوای فشرده را کاهش دهند. انتخاب سایز مناسب مانع ایجاد محدودیت غیرضروری در تخلیه می‌شود.","Pneumatic silencers fit valve exhaust ports to reduce noise from escaping compressed air. Correct sizing helps avoid unnecessary exhaust restriction.","رزوه و ظرفیت عبور هوا را با مشخصات شیر تطبیق دهید.","Match thread and flow capacity to the valve specifications."]]},{"id":"tubes","fa":"شیلنگ‌های پنوماتیک","en":"Air Tubes","faDesc":"شیلنگ PU، PA، فنری و ابزارهای جانبی","enDesc":"PU, PA, coiled tubes and accessories","cover":"tubes.jpg","items":[["شیلنگ PU","PU Air Tubes","product-117.jpg","شیلنگ PU پلی‌یورتان انعطاف‌پذیر برای انتقال هوای فشرده میان اجزای مدار استفاده می‌شود. انعطاف‌پذیری آن برای مسیرهای متحرک و نصب‌هایی با خم‌های متعدد مفید است.","PU polyurethane tubing carries compressed air between circuit components. Its flexibility is useful for moving routes and installations with multiple bends.","قطر خارجی، ضخامت و فشار مجاز را با اتصالات و شرایط مدار تطبیق دهید.","Match outside diameter, wall thickness and pressure rating to fittings and circuit conditions."],["شیلنگ PA","PA Air Tubes","product-118.jpg","شیلنگ PA پلی‌آمید یا ناجین برای انتقال هوای فشرده در مسیرهایی که به لوله‌ای نسبتاً سخت‌تر و پایدارتر نیاز دارند استفاده می‌شود.","PA polyamide tubing, also called Najin, carries compressed air in routes requiring a relatively rigid and dimensionally stable tube.","سایز و فشار کاری مطابق مدل و شرایط نصب بررسی شود.","Check size and working pressure for the model and installation."],["شیلنگ فنری صنعتی","Industrial Coil Hose","product-119.jpg","شیلنگ فنری صنعتی پس از کشیده‌شدن قابلیت جمع‌شدن دارد و برای ابزارها و تجهیزات متحرکی که نیاز به آزادی حرکت دارند مناسب است.","Industrial coiled hose retracts after extension and suits tools and moving equipment that need freedom of movement.","طول کشیده‌شده، قطر و نوع کوپلینگ را با محل استفاده تطبیق دهید.","Match extended length, diameter and coupling type to the application."],["شیلنگ فنری ترمز","Air Brake Coil","product-120.jpg","شیلنگ فنری ترمز برای اتصال مسیر هوای سیستم ترمز بادی تریلر و وسایل نقلیه سنگین در نظر گرفته شده است. انتخاب باید بر اساس نوع اتصال و مشخصات کاربرد انجام شود.","Air-brake coiled hose is intended for pneumatic brake-air connections on trailers and heavy vehicles. Select according to connection type and application requirements.","نوع اتصال و طول موردنیاز را هنگام استعلام اعلام کنید.","Specify connection type and required length when enquiring."],["شیلنگ فنری PU","PU Coil Hose","product-121.jpg","شیلنگ فنری PU برای اتصال ابزارهای بادی و نقاط مصرف متحرک استفاده می‌شود و پس از استفاده به حالت جمع‌شده بازمی‌گردد.","PU coiled hose connects pneumatic tools and moving points of use, returning to a compact coil after use.","طول، قطر و نوع سرشلنگی باید با ابزار مصرف‌کننده هماهنگ باشد.","Match length, diameter and end fitting to the pneumatic tool."],["کاتر شیلنگ","Tube Cutter","product-122.jpg","کاتر شیلنگ برای ایجاد برش تمیز و عمود در شیلنگ‌های پنوماتیک استفاده می‌شود. برش صاف به آب‌بندی بهتر اتصال‌های فشاری کمک می‌کند.","A tube cutter makes clean, square cuts in pneumatic tubing. A straight cut helps push-in fittings seal correctly.","سازگاری ابزار با قطر شیلنگ را پیش از سفارش بررسی کنید.","Check the cutter’s compatible tube diameter before ordering."],["تفنگی باد","Air Gun","product-123.jpg","تفنگی باد برای هدایت جریان هوای فشرده به‌منظور پاک‌سازی گردوغبار و ذرات از سطوح و تجهیزات استفاده می‌شود.","An air blow gun directs compressed air to clear dust and particles from surfaces and equipment.","نوع نازل و اتصال ورودی را مطابق کاربرد انتخاب کنید.","Choose nozzle style and inlet connection for the application."]]},{"id":"couplings","fa":"کوپلینگ‌های پنوماتیک","en":"Pneumatic Couplings","faDesc":"سری‌های SM، SF، SH، SP و کوپلینگ چندراهی","enDesc":"SM, SF, SH, SP series and multi-joint couplers","cover":"couplings.jpg","items":[["سری SM؛ بیرون رزوه","SM Series – Male Thread","product-127.jpg","کوپلینگ سری SM از خانواده اتصالات سریع پنوماتیک با اتصال بیرون رزوه است و برای اتصال و جداسازی سریع تجهیزات از خط هوای فشرده به‌کار می‌رود.","The SM series is a pneumatic quick coupling with an external-thread connection, allowing fast connection and disconnection from compressed-air lines.","فشار کاری خانواده کوپلینگ باد: ۰ تا ۹ bar؛ حداکثر فشار عملکرد ۱۳ bar؛ دمای ۵ تا ۶۰°C؛ مناسب شیلنگ PU و PA.","Pneumatic coupling range: 0–9 bar working pressure; 13 bar max operating pressure; 5–60°C; compatible with PU and PA tubing."],["سری SF؛ داخل رزوه","SF Series – Female Thread","product-128.jpg","کوپلینگ سری SF با اتصال داخل رزوه برای نصب روی پورت‌های رزوه‌دار تجهیزات پنوماتیک طراحی شده است و امکان اتصال سریع بخش نر و ماده را فراهم می‌کند.","The SF series has an internal-thread connection for mounting to threaded pneumatic equipment ports and provides quick connection between male and female halves.","فشار کاری ۰ تا ۹ bar؛ حداکثر ۱۳ bar؛ دمای ۵ تا ۶۰°C.","0–9 bar working pressure; 13 bar max; 5–60°C."],["سری SH؛ شیلنگ‌خور","SH Series – Hose Barb","product-129.jpg","کوپلینگ سری SH از نوع شیلنگ‌خور است و برای اتصال مستقیم شیلنگ به مجموعه کوپلینگ سریع استفاده می‌شود.","The SH series is a hose-tail coupling for direct connection of tubing to a quick-coupling assembly.","برای شیلنگ PU یا PA؛ سایز متناسب با قطر شیلنگ انتخاب شود.","For PU or PA tubing; select the size to match tube diameter."],["سری SP؛ مهره‌ای","SP Series – Nut Type","product-128-variant.jpg","کوپلینگ سری SP از نوع مهره‌ای است و برای اتصال سریع در مسیرهای پنوماتیک به‌کار می‌رود. دو بخش نر و ماده امکان قطع و وصل سریع تجهیزات را فراهم می‌کنند.","The SP series is a nut-type pneumatic coupling for quick connection in air circuits. Male and female halves allow rapid equipment disconnection and reconnection.","فشار کاری خانواده ۰ تا ۹ bar؛ حداکثر فشار عملکرد ۱۳ bar.","Range working pressure 0–9 bar; maximum operating pressure 13 bar."],["کوپلینگ چندراهی","Multi-Joint Coupler","product-127-variant.jpg","کوپلینگ چندراهی برای توزیع هوای فشرده میان چند خروجی طراحی شده و به اتصال هم‌زمان چند ابزار یا شاخه پنوماتیک کمک می‌کند.","A multi-joint coupler distributes compressed air across multiple outlets and helps connect several pneumatic tools or branches.","تعداد خروجی و نوع اتصال را مطابق نیاز خط انتخاب کنید.","Choose outlet count and connection type for the air line."]]},{"id":"hydraulic","fa":"قطعات هیدرولیک","en":"Hydraulic Components","faDesc":"کوپلینگ، ضربه‌گیر، سوپاپ یک‌طرفه و فلوکنترل","enDesc":"Couplings, buffers, check valves and flow controls","cover":"hydraulic.jpg","items":[["کوپلینگ هیدرولیک","Hydraulic Couplings","product-131.jpg","کوپلینگ هیدرولیک اتصال سریع از دو بخش نر و ماده تشکیل می‌شود. سوپاپ‌های داخلی در زمان جداسازی به کاهش خروج روغن کمک می‌کنند و اتصال مجدد را آسان می‌سازند.","A quick-connect hydraulic coupling consists of male and female halves. Internal check valves help limit oil loss during disconnection and simplify reconnection.","فولاد؛ ISO 7241-1 A؛ حداکثر فشار ۲۸۰ bar؛ دمای ‎-20 تا 80°C؛ سایز M22، 1/2، 3/8 و 1/4.","Steel; ISO 7241-1 A; 280 bar maximum; -20 to 80°C; M22, 1/2, 3/8 and 1/4 sizes."],["ضربه‌گیر هیدرولیک","Hydraulic Buffer","product-133.jpg","ضربه‌گیر هیدرولیک انرژی جنبشی قطعه متحرک را جذب می‌کند و با کاهش شدت برخورد، ارتعاش و ضربه انتهای کورس را کم می‌کند.","A hydraulic buffer absorbs kinetic energy from a moving part and reduces end-of-stroke impact and vibration.","جبران‌سازی خودکار؛ سایز M10 تا M25؛ کورس ۸ تا ۲۵ mm؛ سرعت مجاز ۰٫۸ تا ۴ m/s.","Automatic compensation; M10–M25; 8–25 mm stroke; permitted speed 0.8–4 m/s."],["سوپاپ یک‌طرفه هیدرولیک","Hydraulic Check Valve","product-134.jpg","سوپاپ یک‌طرفه هیدرولیک اجازه عبور روغن در یک جهت را می‌دهد و از برگشت جریان در مسیر مخالف جلوگیری می‌کند.","A hydraulic check valve allows oil to flow in one direction and prevents reverse flow.","فولاد سخت‌کاری‌شده؛ فشار ۲۵۰ bar؛ سایزهای G1، G3/4، G1/2، G3/8 و G1/4.","Hardened steel; 250 bar; G1, G3/4, G1/2, G3/8 and G1/4 sizes."],["شیر فلوکنترل هیدرولیک","Hydraulic Flow Control","product-135.jpg","شیر فلوکنترل هیدرولیک با محدودکردن سطح عبور روغن، دبی مدار را تنظیم می‌کند و معمولاً برای کنترل سرعت حرکت جک هیدرولیک به‌کار می‌رود.","A hydraulic flow-control valve adjusts circuit flow by restricting the oil passage and is commonly used to control hydraulic cylinder speed.","فولاد سخت‌کاری‌شده؛ فشار ۲۵۰ bar؛ سایزهای G3/4، G1/2، G3/8 و G1/4.","Hardened steel; 250 bar; G3/4, G1/2, G3/8 and G1/4 sizes."]]},{"id":"accessories","fa":"لوازم جانبی","en":"Accessories","faDesc":"شیر ربع‌گرد، تخلیه تانک، سنسور و کیت تعمیر","enDesc":"Mini ball valves, drain valves, sensors and repair kits","cover":"accessories.jpg","items":[["شیر ربع‌گرد","Mini Ball Valve","product-140.jpg","شیر ربع‌گرد مینیاتوری با چرخش دسته، مسیر عبور سیال را باز یا بسته می‌کند. کاتالوگ جنس بدنه، ساق و ساچمه را برنج با پوشش نیکل معرفی می‌کند.","The miniature quarter-turn ball valve opens or closes the flow path by rotating its handle. The catalogue specifies a nickel-plated brass body, stem and ball.","سیال هوا و آب؛ فشار ۰ تا ۱۰ bar؛ دمای ۰ تا ۸۰°C؛ سایز ۱/۴، ۳/۸ و ۱/۲.","Air and water; 0–10 bar; 0–80°C; 1/4, 3/8 and 1/2 sizes."],["شیر تخلیه تانک","Manual Drain Valve","product-139.jpg","شیر تخلیه تانک برای خارج‌کردن آب و میعانات جمع‌شده از مخزن یا بخش پایینی مدار استفاده می‌شود. بدنه معرفی‌شده در کاتالوگ از جنس برنج است.","A tank drain valve releases accumulated water and condensate from a tank or the low point of a circuit. The catalogue specifies a brass body.","فشار ۰ تا ۱۰ bar؛ دمای ۰ تا ۸۰°C؛ سایز 1/2 NPT و M22.","0–10 bar; 0–80°C; 1/2 NPT and M22 sizes."],["سنسور جک پنوماتیک","Air Cylinder Sensors","product-143.jpg","سنسور جک پنوماتیک برای تشخیص موقعیت پیستون و ارسال سیگنال به سیستم کنترل استفاده می‌شود. سنسور باید با شیار نصب و مدل جک سازگار باشد.","An air-cylinder sensor detects piston position and sends a signal to the control system. The sensor must match the cylinder model and mounting slot.","نوع سنسور، طول کابل و سازگاری با جک پیش از سفارش بررسی شود.","Confirm sensor type, cable length and cylinder compatibility before ordering."],["کیت تعمیر جک پنوماتیک","Air Cylinder Repair Kit","product-138.jpg","کیت تعمیر جک پنوماتیک شامل قطعات مصرفی موردنیاز برای سرویس و بازسازی سیلندر است. انتخاب کیت صحیح به سری، قطر و مدل جک وابسته است.","An air-cylinder repair kit contains service parts used to maintain and rebuild a cylinder. The correct kit depends on cylinder series, bore and model.","برای تطبیق کیت، مدل و قطر جک اعلام شود.","Provide the cylinder model and bore to match the kit."]]}]
+[
+  {
+    "id": "air",
+    "fa": "واحدهای مراقبت هوا",
+    "en": "Air Preparation Units",
+    "faDesc": "فیلتر، رگلاتور، روغن‌زن، واحدهای ترکیبی و قطعات یدکی",
+    "enDesc": "Filters, regulators, lubricators, combined FRL units and spare parts",
+    "cover": "smc-frl-unit.jpg",
+    "items": [
+      [
+        "طرح SMC",
+        "SMC Design",
+        "product-012.jpg",
+        "واحد مراقبت طرح SMC مجموعه‌ای ماژولار برای آماده‌سازی هوای فشرده است. فیلتر، رگلاتور و روغن‌زن می‌توانند به‌صورت ترکیبی یا جداگانه نصب شوند تا ذرات و رطوبت گرفته شود، فشار تنظیم شود و در صورت نیاز روان‌کاری انجام گیرد.",
+        "SMC-style air preparation is a modular system. Filter, regulator and lubricator units can be installed together or separately to remove particles and moisture, regulate pressure and provide lubrication when required.",
+        "فیلتر ۴۰ میکرون؛ فشار کاری ۱٫۵ تا ۸٫۵ bar؛ حداکثر فشار ۱۰ bar؛ دمای ۵ تا ۶۰°C؛ سایزهای ۱/۴ تا ۱ اینچ.",
+        "40 μm filtration; 1.5–8.5 bar working pressure; 10 bar max; 5–60°C; sizes 1/4 to 1 inch."
+      ],
+      [
+        "طرح SHAKO",
+        "SHAKO Design",
+        "product-015.jpg",
+        "واحدهای مراقبت طرح SHAKO برای حذف گردوغبار و رطوبت و تنظیم فشار هوای فشرده استفاده می‌شوند. ساختار کاتالوگ شامل فیلتر، رگلاتور و روغن‌زن با امکان سفارش جداگانه اجزا است.",
+        "SHAKO-style air preparation units filter dust and moisture and regulate compressed-air pressure. The catalogue range includes filters, regulators and lubricators, with components available separately.",
+        "فشار کاری ۱٫۵ تا ۸٫۵ bar؛ فیلتراسیون ۴۰ میکرون؛ حداکثر فشار ۱۰ bar؛ دمای ۵ تا ۶۰°C.",
+        "1.5–8.5 bar working pressure; 40 μm filtration; 10 bar max; 5–60°C."
+      ],
+      [
+        "طرح FESTO",
+        "FESTO Design",
+        "product-034.jpg",
+        "گروه طرح FESTO برای آماده‌سازی هوای ورودی تجهیزات پنوماتیک عرضه شده است. انتخاب فیلتر، رگلاتور یا واحد ترکیبی باید با دبی مصرفی، فشار موردنیاز و سایز اتصال دستگاه هماهنگ باشد.",
+        "The FESTO-style range prepares the air supplied to pneumatic equipment. Select a filter, regulator or combined unit according to required flow, operating pressure and port size.",
+        "مدل و سایز دقیق با توجه به کد محصول و اتصال موردنیاز استعلام شود.",
+        "Confirm the exact model and size against the product code and required connection."
+      ],
+      [
+        "طرح AirTAC",
+        "AirTAC Design",
+        "product-042.jpg",
+        "واحدهای طرح AirTAC برای فیلتراسیون، تنظیم فشار و روان‌کاری هوای فشرده در مدارهای پنوماتیک به‌کار می‌روند. قطعات می‌توانند در ترکیب‌های تک‌تکه، دوتکه یا سه‌تکه انتخاب شوند.",
+        "AirTAC-style units filter, regulate and lubricate compressed air in pneumatic circuits. Components can be selected as single, two-piece or three-piece combinations.",
+        "ترکیب فیلتر، رگلاتور و روغن‌زن بر اساس نیاز مدار انتخاب می‌شود.",
+        "Choose filter, regulator and lubricator combinations to suit the circuit."
+      ],
+      [
+        "قطعات یدکی واحد مراقبت",
+        "F.R.L Spare Parts",
+        "product-046.jpg",
+        "قطعات یدکی واحد مراقبت برای سرویس و بازسازی مجموعه‌های FRL استفاده می‌شوند. کاتالوگ قطعاتی مانند صافی برنجی فیلتر، دیافراگم رگلاتور و محفظه شفاف فیلتر و روغن‌زن را معرفی می‌کند.",
+        "FRL spare parts are used to service and rebuild air-preparation assemblies. The catalogue identifies brass filter elements, regulator diaphragms, and transparent filter and lubricator bowls.",
+        "پیش از سفارش، مدل و ابعاد قطعه با واحد مراقبت تطبیق داده شود.",
+        "Match the part model and dimensions to the FRL unit before ordering."
+      ]
+    ]
+  },
+  {
+    "id": "valves",
+    "fa": "شیرهای پنوماتیک",
+    "en": "Pneumatic Valves",
+    "faDesc": "شیرهای برقی، بادی، دستی، مکانیکی و کنترل جریان",
+    "enDesc": "Solenoid, air-operated, manual, mechanical and flow-control valves",
+    "cover": "valves.jpg",
+    "items": [
+      [
+        "شیرهای برقی (سلونوئیدی)",
+        "Solenoid Valves",
+        "product-053.jpg",
+        "شیرهای برقی سلونوئیدی با دریافت فرمان الکتریکی مسیر هوای فشرده را تغییر می‌دهند و برای کنترل حرکت جک‌ها و عملگرها به‌کار می‌روند. کاتالوگ مدل‌های کتابی تک‌بوبین و دوبوبین و سری‌های 2V و 2W را معرفی می‌کند.",
+        "Solenoid valves use an electrical signal to switch compressed-air paths and control cylinders and actuators. The catalogue includes single- and double-solenoid spool valves and 2V and 2W series.",
+        "مدل‌های کتابی: فشار ۱٫۵ تا ۸٫۵ bar، IP65 و ولتاژهای ۱۲/۲۴V DC و ۲۲۰V AC؛ مشخصات نهایی تابع مدل است.",
+        "Spool models: 1.5–8.5 bar, IP65, 12/24 V DC and 220 V AC options; confirm by model."
+      ],
+      [
+        "شیرهای تحریک بادی",
+        "Air Control Valves",
+        "product-060.jpg",
+        "شیرهای تحریک بادی با فشار فرمان پنوماتیکی عمل می‌کنند و برای کنترل جهت جریان و فرمان‌دهی به عملگرها در مدارهایی که فرمان الکتریکی لازم نیست مناسب‌اند.",
+        "Air-piloted valves operate from a pneumatic pilot signal and control flow direction and actuators where an electrical command is not required.",
+        "نوع تحریک، تعداد راه‌ها و سایز پورت باید با نقشه مدار تطبیق داده شود.",
+        "Match actuation type, number of ways and port size to the circuit diagram."
+      ],
+      [
+        "شیرهای تحریک دستی و پدالی",
+        "Manually Actuated Valves",
+        "product-063.jpg",
+        "شیرهای دستی و پدالی با نیروی اپراتور فعال می‌شوند و برای ارسال فرمان مستقیم به مدار پنوماتیک در ایستگاه‌های کاری و ماشین‌آلات کاربرد دارند.",
+        "Manual and foot-operated valves are actuated by the operator and provide direct pneumatic commands at workstations and machines.",
+        "انتخاب مدل بر اساس نوع عملگر، وضعیت برگشت و سایز اتصال انجام می‌شود.",
+        "Select by actuator style, return configuration and port size."
+      ],
+      [
+        "شیرهای مکانیکی",
+        "Mechanical Valves",
+        "product-067.jpg",
+        "شیرهای مکانیکی از طریق تماس یا حرکت یک قطعه مکانیکی تحریک می‌شوند. این گروه برای دریافت فرمان از موقعیت قطعات متحرک و کنترل توالی عملکرد در ماشین‌آلات استفاده می‌شود.",
+        "Mechanical valves are triggered by contact or movement of a mechanical part. They are used to detect machine positions and control operating sequences.",
+        "مدل و نوع تحریک باید با موقعیت نصب و حرکت قطعه هماهنگ باشد.",
+        "Choose the model and actuator to suit the installation point and machine movement."
+      ],
+      [
+        "شیرهای کنترل جریان و فشار",
+        "Flow / Pressure Control Valves",
+        "product-071.jpg",
+        "شیرهای کنترل جریان و فشار برای تنظیم دبی عبوری و محدودکردن یا تنظیم فشار هوای مدار استفاده می‌شوند. کنترل جریان می‌تواند سرعت حرکت عملگر پنوماتیک را تنظیم کند.",
+        "Flow and pressure control valves regulate air flow and pressure in a pneumatic circuit. Flow adjustment can be used to control actuator speed.",
+        "محدوده تنظیم و سایز پورت را مطابق مشخصات هر مدل بررسی کنید.",
+        "Check each model’s adjustment range and port size."
+      ],
+      [
+        "قطعات یدکی شیرها",
+        "Valve Spare Parts",
+        "product-077.jpg",
+        "قطعات یدکی شیرها برای سرویس و تعمیر شیرهای پنوماتیک استفاده می‌شوند. برای جلوگیری از ناسازگاری، قطعه باید بر اساس سری و کد دقیق شیر انتخاب شود.",
+        "Valve spare parts are used to service and repair pneumatic valves. Select parts by the exact valve series and model code to ensure compatibility.",
+        "برای تطبیق قطعه، تصویر پلاک یا کد حک‌شده روی شیر ارائه شود.",
+        "Provide the valve label or stamped model code for part matching."
+      ],
+      [
+        "شیر کشویی پنوماتیک",
+        "Pneumatic Sliding Gate Valve",
+        "valves.jpg",
+        "شیر کشویی برای قطع و وصل مسیر جریان به‌کار می‌رود. انتخاب مدل باید بر اساس نوع سیال، فشار، دما و نوع اتصال انجام شود.",
+        "A sliding gate valve isolates flow. Select the model according to media, pressure, temperature and connection type.",
+        "مشخصات فشار، دما، سایز و جنس بدنه وابسته به مدل سازنده است؛ پیش از سفارش استعلام شود.",
+        "Pressure, temperature, size and body material depend on the manufacturer model; confirm before ordering."
+      ],
+      [
+        "شیر یک‌طرفه پنوماتیک",
+        "Pneumatic Check Valve",
+        "valves.jpg",
+        "شیر یک‌طرفه عبور هوا یا سیال را در یک جهت مجاز و از برگشت جریان جلوگیری می‌کند.",
+        "A check valve permits flow in one direction and prevents reverse flow.",
+        "جهت نصب، فشار مجاز و سایز اتصال باید با مدل انتخابی تطبیق داده شود.",
+        "Verify flow direction, rated pressure and port size for the selected model."
+      ],
+      [
+        "شیر وکیوم پنوماتیک",
+        "Pneumatic Vacuum Valve",
+        "valves.jpg",
+        "شیر وکیوم برای کنترل یا قطع و وصل مدار خلأ در تجهیزات صنعتی استفاده می‌شود.",
+        "A vacuum valve controls or isolates vacuum circuits in industrial equipment.",
+        "نوع عملکرد، محدوده خلأ، آب‌بندی و سایز اتصال طبق کاتالوگ سازنده تعیین می‌شود.",
+        "Actuation, vacuum range, sealing and port size are model-specific."
+      ],
+      [
+        "شیر ۲/۲ راهه بخار استیل",
+        "Stainless Steel 2/2-Way Steam Valve",
+        "valves.jpg",
+        "شیر دو راهه دو وضعیته برای قطع و وصل بخار؛ در مدل‌های پنوماتیکی با اکچویتور و در مدل‌های برقی با بوبین عرضه می‌شود.",
+        "A 2/2-way on/off valve isolates steam; versions may use a pneumatic actuator or solenoid coil.",
+        "جنس استیل، سایز، فشار و دمای بخار و نوع آب‌بندی باید از دیتاشیت همان مدل بررسی شود.",
+        "Confirm stainless grade, size, steam pressure and temperature, and seal material from the exact datasheet."
+      ],
+      [
+        "انگل ولو اکچویتوردار",
+        "Pneumatic Angle Seat Valve with Actuator",
+        "valves.jpg",
+        "انگل ولو با اکچویتور پنوماتیک برای کنترل قطع و وصل سیالاتی مانند بخار، آب و هوا استفاده می‌شود.",
+        "An actuated angle-seat valve provides on/off control for media such as steam, water and air.",
+        "مدل‌های ۲/۲، نرمال‌بسته یا نرمال‌باز، تک‌اثره یا دواثره؛ جنس بدنه و محدوده کاری وابسته به مدل است.",
+        "2/2-way, normally closed/open, single or double acting; body material and operating limits are model-specific."
+      ],
+      [
+        "شیر پروانه‌ای پنوماتیک",
+        "Pneumatic Butterfly Valve",
+        "valves.jpg",
+        "شیر پروانه‌ای با اکچویتور پنوماتیک برای قطع و وصل یا کنترل جریان در خطوط لوله استفاده می‌شود.",
+        "A pneumatically actuated butterfly valve isolates or modulates flow in pipelines.",
+        "سایز، کلاس فشار، جنس دیسک و لاینر و استاندارد نصب باید از کاتالوگ مدل انتخابی بررسی شود.",
+        "Check size, pressure class, disc and liner materials, and mounting standard in the selected model catalogue."
+      ],
+      [
+        "شیر سیگنال پنوماتیک",
+        "Pneumatic Signal Valve",
+        "valves.jpg",
+        "شیر سیگنال برای ارسال یا تغییر سیگنال هوای فرمان در مدارهای کنترل پنوماتیک به‌کار می‌رود.",
+        "A pneumatic signal valve switches or routes pilot-air signals in pneumatic control circuits.",
+        "نوع تحریک، تعداد راه و وضعیت نرمال باید مطابق نقشه مدار و مدل سازنده انتخاب شود.",
+        "Choose actuation, number of ports and normal state to match the circuit diagram and manufacturer model."
+      ]
+    ]
+  },
+  {
+    "id": "cylinders",
+    "fa": "جک‌های پنوماتیک",
+    "en": "Air Cylinders",
+    "faDesc": "جک چهارمیل، پروفیلی، قلمی، کامپکت و دوشفت",
+    "enDesc": "Tie-rod, profile, mini, compact and twin-rod cylinders",
+    "cover": "cylinders.jpg",
+    "items": [
+      [
+        "جک چهارمیل SC",
+        "TIE-ROD Cylinder SC",
+        "product-088.jpg",
+        "جک چهارمیل SC از نوع سیلندرهای مهارشده با میل‌ tie-rod است. این ساختار با مهار دو سر سیلندر به کمک میل‌های طولی، مجموعه‌ای قابل سرویس برای ایجاد حرکت خطی با هوای فشرده فراهم می‌کند.",
+        "The SC tie-rod cylinder uses longitudinal tie rods to secure the end covers, providing a serviceable pneumatic actuator for linear motion.",
+        "سری SC؛ قطر پیستون، کورس و نوع اتصال باید بر اساس سفارش تعیین شود.",
+        "SC series; bore, stroke and port configuration are order-specific."
+      ],
+      [
+        "جک پروفیلی DNC",
+        "Profile Cylinder DNC",
+        "product-090.jpg",
+        "جک پروفیلی DNC بدنه پروفیلی دارد و برای ایجاد حرکت خطی در تجهیزات اتوماسیون و ماشین‌آلات صنعتی استفاده می‌شود. ابعاد نصب و کورس از عوامل اصلی انتخاب این مدل هستند.",
+        "The DNC profile cylinder has a profile-shaped body and provides linear motion in automation equipment and industrial machinery. Mounting dimensions and stroke are key selection factors.",
+        "سری DNC؛ قطر، کورس و نوع نصب طبق مدل انتخاب می‌شود.",
+        "DNC series; bore, stroke and mounting style depend on the model."
+      ],
+      [
+        "جک قلمی MA",
+        "Mini Cylinder MA",
+        "product-093.jpg",
+        "جک قلمی MA یک سیلندر جمع‌وجور برای نصب در فضاهای محدود است. این مدل برای حرکت خطی در مکانیزم‌ها و تجهیزات سبک پنوماتیکی کاربرد دارد.",
+        "The MA mini cylinder is a compact actuator for installations with limited space. It provides linear motion in mechanisms and light pneumatic equipment.",
+        "سری MA؛ قطر و کورس را مطابق فضای نصب و نیروی موردنیاز انتخاب کنید.",
+        "MA series; select bore and stroke for available space and required force."
+      ],
+      [
+        "جک کامپکت SDA",
+        "Compact Cylinder SDA",
+        "product-098.jpg",
+        "جک کامپکت SDA با طول کلی کوتاه، برای کاربردهایی مناسب است که فضای نصب محدود است اما به حرکت خطی پنوماتیکی نیاز دارند.",
+        "The SDA compact cylinder has a short overall length for applications requiring pneumatic linear motion in restricted spaces.",
+        "سری SDA؛ قطر، کورس و نوع نصب بر اساس مدل تعیین می‌شود.",
+        "SDA series; bore, stroke and mounting depend on the model."
+      ],
+      [
+        "جک دوشفت TN",
+        "Twin Rod Cylinder TN",
+        "product-100.jpg",
+        "جک دوشفت TN با دو میله راهنما، حرکت را پایدارتر می‌کند و در برابر چرخش بار مقاومت بیشتری دارد. این ساختار برای کاربردهایی که به هدایت بهتر قطعه متحرک نیاز دارند مناسب است.",
+        "The TN twin-rod cylinder uses two guide rods for more stable motion and greater resistance to load rotation, suiting applications that need guided movement.",
+        "سری TN؛ ظرفیت بار، کورس و ابعاد نصب باید با کاربرد تطبیق داده شود.",
+        "TN series; match load, stroke and mounting dimensions to the application."
+      ]
+    ]
+  },
+  {
+    "id": "fittings",
+    "fa": "اتصالات پنوماتیک",
+    "en": "Pneumatic Fittings",
+    "faDesc": "اتصالات مستقیم، زانویی، چندراهی، شیرهای دستی و صداخفه‌کن",
+    "enDesc": "Straight, elbow, multi-way fittings, hand valves and silencers",
+    "cover": "fittings.jpg",
+    "items": [
+      [
+        "اتصالات مستقیم",
+        "Straight Fittings",
+        "product-103.jpg",
+        "اتصالات مستقیم برای پیوند شیلنگ پنوماتیک با پورت تجهیزات یا اتصال دو بخش هم‌راستا استفاده می‌شوند. انتخاب نوع رزوه و قطر لوله برای آب‌بندی صحیح اهمیت دارد.",
+        "Straight fittings connect pneumatic tubing to equipment ports or join aligned tube sections. Correct thread type and tube diameter are essential for sealing.",
+        "نوع رزوه، قطر لوله و جنس اتصال را هنگام سفارش مشخص کنید.",
+        "Specify thread type, tube diameter and fitting material when ordering."
+      ],
+      [
+        "اتصالات زانویی",
+        "Elbow Fittings",
+        "product-105.jpg",
+        "اتصالات زانویی مسیر شیلنگ را در زاویه تغییر می‌دهند و به چیدمان فشرده‌تر مدار در فضاهای محدود کمک می‌کنند.",
+        "Elbow fittings turn the tubing route at an angle and help arrange pneumatic circuits in confined spaces.",
+        "زاویه، نوع رزوه و قطر لوله مطابق مدل انتخاب می‌شود.",
+        "Select angle, thread and tube diameter by model."
+      ],
+      [
+        "رابط مستقیم",
+        "Straight Unions",
+        "product-107.jpg",
+        "رابط مستقیم برای اتصال دو شیلنگ هم‌قطر یا ایجاد امتداد در مسیر لوله پنوماتیک استفاده می‌شود.",
+        "Straight unions join two tubes of matching diameter or extend a pneumatic tubing run.",
+        "قطر خارجی شیلنگ و نوع اتصال را تطبیق دهید.",
+        "Match the tube outside diameter and connection type."
+      ],
+      [
+        "اتصالات چندراهی",
+        "Multi-way Fittings",
+        "product-109.jpg",
+        "اتصالات چندراهی امکان انشعاب‌گیری و توزیع هوای فشرده میان چند مسیر را فراهم می‌کنند و در طراحی مدارهای چندعملگر کاربرد دارند.",
+        "Multi-way fittings split and distribute compressed air across several branches and are useful in multi-actuator circuits.",
+        "تعداد خروجی‌ها، قطر لوله و نوع اتصال بر اساس مدار انتخاب شود.",
+        "Choose outlet count, tube diameter and connection type for the circuit."
+      ],
+      [
+        "شیرهای دستی",
+        "Hand Valves",
+        "product-111.jpg",
+        "شیرهای دستی این گروه برای قطع و وصل یا کنترل دستی مسیر هوای فشرده به‌کار می‌روند و در نقاطی که نیاز به فرمان مستقیم اپراتور وجود دارد نصب می‌شوند.",
+        "Hand valves in this range manually open, close or control compressed-air lines and are installed where direct operator control is needed.",
+        "نوع شیر و سایز اتصال را با فشار و دبی مدار تطبیق دهید.",
+        "Match valve type and port size to circuit pressure and flow."
+      ],
+      [
+        "اتصالات کامپکت",
+        "Compact Fittings",
+        "product-113.jpg",
+        "اتصالات کامپکت یا مینیاتوری برای مدارهایی طراحی شده‌اند که فضای نصب کمی دارند. ابعاد کوچک آن‌ها به چیدمان فشرده تجهیزات کمک می‌کند.",
+        "Compact or miniature fittings are designed for circuits with limited installation space. Their small dimensions support dense equipment layouts.",
+        "قطر لوله و رزوه باید دقیقاً با پورت تجهیز مطابقت داشته باشد.",
+        "Tube diameter and thread must match the equipment port."
+      ],
+      [
+        "صداخفه‌کن‌ها",
+        "Silencers",
+        "product-115.jpg",
+        "صداخفه‌کن‌های پنوماتیک روی خروجی تخلیه شیرها نصب می‌شوند تا صدای خروج هوای فشرده را کاهش دهند. انتخاب سایز مناسب مانع ایجاد محدودیت غیرضروری در تخلیه می‌شود.",
+        "Pneumatic silencers fit valve exhaust ports to reduce noise from escaping compressed air. Correct sizing helps avoid unnecessary exhaust restriction.",
+        "رزوه و ظرفیت عبور هوا را با مشخصات شیر تطبیق دهید.",
+        "Match thread and flow capacity to the valve specifications."
+      ]
+    ]
+  },
+  {
+    "id": "tubes",
+    "fa": "شیلنگ‌های پنوماتیک",
+    "en": "Air Tubes",
+    "faDesc": "شیلنگ PU، PA، فنری و ابزارهای جانبی",
+    "enDesc": "PU, PA, coiled tubes and accessories",
+    "cover": "tubes.jpg",
+    "items": [
+      [
+        "شیلنگ PU",
+        "PU Air Tubes",
+        "product-117.jpg",
+        "شیلنگ PU پلی‌یورتان انعطاف‌پذیر برای انتقال هوای فشرده میان اجزای مدار استفاده می‌شود. انعطاف‌پذیری آن برای مسیرهای متحرک و نصب‌هایی با خم‌های متعدد مفید است.",
+        "PU polyurethane tubing carries compressed air between circuit components. Its flexibility is useful for moving routes and installations with multiple bends.",
+        "قطر خارجی، ضخامت و فشار مجاز را با اتصالات و شرایط مدار تطبیق دهید.",
+        "Match outside diameter, wall thickness and pressure rating to fittings and circuit conditions."
+      ],
+      [
+        "شیلنگ PA",
+        "PA Air Tubes",
+        "product-118.jpg",
+        "شیلنگ PA پلی‌آمید یا ناجین برای انتقال هوای فشرده در مسیرهایی که به لوله‌ای نسبتاً سخت‌تر و پایدارتر نیاز دارند استفاده می‌شود.",
+        "PA polyamide tubing, also called Najin, carries compressed air in routes requiring a relatively rigid and dimensionally stable tube.",
+        "سایز و فشار کاری مطابق مدل و شرایط نصب بررسی شود.",
+        "Check size and working pressure for the model and installation."
+      ],
+      [
+        "شیلنگ فنری صنعتی",
+        "Industrial Coil Hose",
+        "product-119.jpg",
+        "شیلنگ فنری صنعتی پس از کشیده‌شدن قابلیت جمع‌شدن دارد و برای ابزارها و تجهیزات متحرکی که نیاز به آزادی حرکت دارند مناسب است.",
+        "Industrial coiled hose retracts after extension and suits tools and moving equipment that need freedom of movement.",
+        "طول کشیده‌شده، قطر و نوع کوپلینگ را با محل استفاده تطبیق دهید.",
+        "Match extended length, diameter and coupling type to the application."
+      ],
+      [
+        "شیلنگ فنری ترمز",
+        "Air Brake Coil",
+        "product-120.jpg",
+        "شیلنگ فنری ترمز برای اتصال مسیر هوای سیستم ترمز بادی تریلر و وسایل نقلیه سنگین در نظر گرفته شده است. انتخاب باید بر اساس نوع اتصال و مشخصات کاربرد انجام شود.",
+        "Air-brake coiled hose is intended for pneumatic brake-air connections on trailers and heavy vehicles. Select according to connection type and application requirements.",
+        "نوع اتصال و طول موردنیاز را هنگام استعلام اعلام کنید.",
+        "Specify connection type and required length when enquiring."
+      ],
+      [
+        "شیلنگ فنری PU",
+        "PU Coil Hose",
+        "product-121.jpg",
+        "شیلنگ فنری PU برای اتصال ابزارهای بادی و نقاط مصرف متحرک استفاده می‌شود و پس از استفاده به حالت جمع‌شده بازمی‌گردد.",
+        "PU coiled hose connects pneumatic tools and moving points of use, returning to a compact coil after use.",
+        "طول، قطر و نوع سرشلنگی باید با ابزار مصرف‌کننده هماهنگ باشد.",
+        "Match length, diameter and end fitting to the pneumatic tool."
+      ],
+      [
+        "کاتر شیلنگ",
+        "Tube Cutter",
+        "product-122.jpg",
+        "کاتر شیلنگ برای ایجاد برش تمیز و عمود در شیلنگ‌های پنوماتیک استفاده می‌شود. برش صاف به آب‌بندی بهتر اتصال‌های فشاری کمک می‌کند.",
+        "A tube cutter makes clean, square cuts in pneumatic tubing. A straight cut helps push-in fittings seal correctly.",
+        "سازگاری ابزار با قطر شیلنگ را پیش از سفارش بررسی کنید.",
+        "Check the cutter’s compatible tube diameter before ordering."
+      ],
+      [
+        "تفنگی باد",
+        "Air Gun",
+        "product-123.jpg",
+        "تفنگی باد برای هدایت جریان هوای فشرده به‌منظور پاک‌سازی گردوغبار و ذرات از سطوح و تجهیزات استفاده می‌شود.",
+        "An air blow gun directs compressed air to clear dust and particles from surfaces and equipment.",
+        "نوع نازل و اتصال ورودی را مطابق کاربرد انتخاب کنید.",
+        "Choose nozzle style and inlet connection for the application."
+      ]
+    ]
+  },
+  {
+    "id": "couplings",
+    "fa": "کوپلینگ‌های پنوماتیک",
+    "en": "Pneumatic Couplings",
+    "faDesc": "سری‌های SM، SF، SH، SP و کوپلینگ چندراهی",
+    "enDesc": "SM, SF, SH, SP series and multi-joint couplers",
+    "cover": "couplings.jpg",
+    "items": [
+      [
+        "سری SM؛ بیرون رزوه",
+        "SM Series – Male Thread",
+        "product-127.jpg",
+        "کوپلینگ سری SM از خانواده اتصالات سریع پنوماتیک با اتصال بیرون رزوه است و برای اتصال و جداسازی سریع تجهیزات از خط هوای فشرده به‌کار می‌رود.",
+        "The SM series is a pneumatic quick coupling with an external-thread connection, allowing fast connection and disconnection from compressed-air lines.",
+        "فشار کاری خانواده کوپلینگ باد: ۰ تا ۹ bar؛ حداکثر فشار عملکرد ۱۳ bar؛ دمای ۵ تا ۶۰°C؛ مناسب شیلنگ PU و PA.",
+        "Pneumatic coupling range: 0–9 bar working pressure; 13 bar max operating pressure; 5–60°C; compatible with PU and PA tubing."
+      ],
+      [
+        "سری SF؛ داخل رزوه",
+        "SF Series – Female Thread",
+        "product-128.jpg",
+        "کوپلینگ سری SF با اتصال داخل رزوه برای نصب روی پورت‌های رزوه‌دار تجهیزات پنوماتیک طراحی شده است و امکان اتصال سریع بخش نر و ماده را فراهم می‌کند.",
+        "The SF series has an internal-thread connection for mounting to threaded pneumatic equipment ports and provides quick connection between male and female halves.",
+        "فشار کاری ۰ تا ۹ bar؛ حداکثر ۱۳ bar؛ دمای ۵ تا ۶۰°C.",
+        "0–9 bar working pressure; 13 bar max; 5–60°C."
+      ],
+      [
+        "سری SH؛ شیلنگ‌خور",
+        "SH Series – Hose Barb",
+        "product-129.jpg",
+        "کوپلینگ سری SH از نوع شیلنگ‌خور است و برای اتصال مستقیم شیلنگ به مجموعه کوپلینگ سریع استفاده می‌شود.",
+        "The SH series is a hose-tail coupling for direct connection of tubing to a quick-coupling assembly.",
+        "برای شیلنگ PU یا PA؛ سایز متناسب با قطر شیلنگ انتخاب شود.",
+        "For PU or PA tubing; select the size to match tube diameter."
+      ],
+      [
+        "سری SP؛ مهره‌ای",
+        "SP Series – Nut Type",
+        "product-128-variant.jpg",
+        "کوپلینگ سری SP از نوع مهره‌ای است و برای اتصال سریع در مسیرهای پنوماتیک به‌کار می‌رود. دو بخش نر و ماده امکان قطع و وصل سریع تجهیزات را فراهم می‌کنند.",
+        "The SP series is a nut-type pneumatic coupling for quick connection in air circuits. Male and female halves allow rapid equipment disconnection and reconnection.",
+        "فشار کاری خانواده ۰ تا ۹ bar؛ حداکثر فشار عملکرد ۱۳ bar.",
+        "Range working pressure 0–9 bar; maximum operating pressure 13 bar."
+      ],
+      [
+        "کوپلینگ چندراهی",
+        "Multi-Joint Coupler",
+        "product-127-variant.jpg",
+        "کوپلینگ چندراهی برای توزیع هوای فشرده میان چند خروجی طراحی شده و به اتصال هم‌زمان چند ابزار یا شاخه پنوماتیک کمک می‌کند.",
+        "A multi-joint coupler distributes compressed air across multiple outlets and helps connect several pneumatic tools or branches.",
+        "تعداد خروجی و نوع اتصال را مطابق نیاز خط انتخاب کنید.",
+        "Choose outlet count and connection type for the air line."
+      ]
+    ]
+  },
+  {
+    "id": "hydraulic",
+    "fa": "قطعات هیدرولیک",
+    "en": "Hydraulic Components",
+    "faDesc": "کوپلینگ، ضربه‌گیر، سوپاپ یک‌طرفه و فلوکنترل",
+    "enDesc": "Couplings, buffers, check valves and flow controls",
+    "cover": "hydraulic.jpg",
+    "items": [
+      [
+        "کوپلینگ هیدرولیک",
+        "Hydraulic Couplings",
+        "product-131.jpg",
+        "کوپلینگ هیدرولیک اتصال سریع از دو بخش نر و ماده تشکیل می‌شود. سوپاپ‌های داخلی در زمان جداسازی به کاهش خروج روغن کمک می‌کنند و اتصال مجدد را آسان می‌سازند.",
+        "A quick-connect hydraulic coupling consists of male and female halves. Internal check valves help limit oil loss during disconnection and simplify reconnection.",
+        "فولاد؛ ISO 7241-1 A؛ حداکثر فشار ۲۸۰ bar؛ دمای ‎-20 تا 80°C؛ سایز M22، 1/2، 3/8 و 1/4.",
+        "Steel; ISO 7241-1 A; 280 bar maximum; -20 to 80°C; M22, 1/2, 3/8 and 1/4 sizes."
+      ],
+      [
+        "ضربه‌گیر هیدرولیک",
+        "Hydraulic Buffer",
+        "product-133.jpg",
+        "ضربه‌گیر هیدرولیک انرژی جنبشی قطعه متحرک را جذب می‌کند و با کاهش شدت برخورد، ارتعاش و ضربه انتهای کورس را کم می‌کند.",
+        "A hydraulic buffer absorbs kinetic energy from a moving part and reduces end-of-stroke impact and vibration.",
+        "جبران‌سازی خودکار؛ سایز M10 تا M25؛ کورس ۸ تا ۲۵ mm؛ سرعت مجاز ۰٫۸ تا ۴ m/s.",
+        "Automatic compensation; M10–M25; 8–25 mm stroke; permitted speed 0.8–4 m/s."
+      ],
+      [
+        "سوپاپ یک‌طرفه هیدرولیک",
+        "Hydraulic Check Valve",
+        "product-134.jpg",
+        "سوپاپ یک‌طرفه هیدرولیک اجازه عبور روغن در یک جهت را می‌دهد و از برگشت جریان در مسیر مخالف جلوگیری می‌کند.",
+        "A hydraulic check valve allows oil to flow in one direction and prevents reverse flow.",
+        "فولاد سخت‌کاری‌شده؛ فشار ۲۵۰ bar؛ سایزهای G1، G3/4، G1/2، G3/8 و G1/4.",
+        "Hardened steel; 250 bar; G1, G3/4, G1/2, G3/8 and G1/4 sizes."
+      ],
+      [
+        "شیر فلوکنترل هیدرولیک",
+        "Hydraulic Flow Control",
+        "product-135.jpg",
+        "شیر فلوکنترل هیدرولیک با محدودکردن سطح عبور روغن، دبی مدار را تنظیم می‌کند و معمولاً برای کنترل سرعت حرکت جک هیدرولیک به‌کار می‌رود.",
+        "A hydraulic flow-control valve adjusts circuit flow by restricting the oil passage and is commonly used to control hydraulic cylinder speed.",
+        "فولاد سخت‌کاری‌شده؛ فشار ۲۵۰ bar؛ سایزهای G3/4، G1/2، G3/8 و G1/4.",
+        "Hardened steel; 250 bar; G3/4, G1/2, G3/8 and G1/4 sizes."
+      ]
+    ]
+  },
+  {
+    "id": "accessories",
+    "fa": "لوازم جانبی",
+    "en": "Accessories",
+    "faDesc": "شیر ربع‌گرد، تخلیه تانک، سنسور و کیت تعمیر",
+    "enDesc": "Mini ball valves, drain valves, sensors and repair kits",
+    "cover": "accessories.jpg",
+    "items": [
+      [
+        "شیر ربع‌گرد",
+        "Mini Ball Valve",
+        "product-140.jpg",
+        "شیر ربع‌گرد مینیاتوری با چرخش دسته، مسیر عبور سیال را باز یا بسته می‌کند. کاتالوگ جنس بدنه، ساق و ساچمه را برنج با پوشش نیکل معرفی می‌کند.",
+        "The miniature quarter-turn ball valve opens or closes the flow path by rotating its handle. The catalogue specifies a nickel-plated brass body, stem and ball.",
+        "سیال هوا و آب؛ فشار ۰ تا ۱۰ bar؛ دمای ۰ تا ۸۰°C؛ سایز ۱/۴، ۳/۸ و ۱/۲.",
+        "Air and water; 0–10 bar; 0–80°C; 1/4, 3/8 and 1/2 sizes."
+      ],
+      [
+        "شیر تخلیه تانک",
+        "Manual Drain Valve",
+        "product-139.jpg",
+        "شیر تخلیه تانک برای خارج‌کردن آب و میعانات جمع‌شده از مخزن یا بخش پایینی مدار استفاده می‌شود. بدنه معرفی‌شده در کاتالوگ از جنس برنج است.",
+        "A tank drain valve releases accumulated water and condensate from a tank or the low point of a circuit. The catalogue specifies a brass body.",
+        "فشار ۰ تا ۱۰ bar؛ دمای ۰ تا ۸۰°C؛ سایز 1/2 NPT و M22.",
+        "0–10 bar; 0–80°C; 1/2 NPT and M22 sizes."
+      ],
+      [
+        "سنسور جک پنوماتیک",
+        "Air Cylinder Sensors",
+        "product-143.jpg",
+        "سنسور جک پنوماتیک برای تشخیص موقعیت پیستون و ارسال سیگنال به سیستم کنترل استفاده می‌شود. سنسور باید با شیار نصب و مدل جک سازگار باشد.",
+        "An air-cylinder sensor detects piston position and sends a signal to the control system. The sensor must match the cylinder model and mounting slot.",
+        "نوع سنسور، طول کابل و سازگاری با جک پیش از سفارش بررسی شود.",
+        "Confirm sensor type, cable length and cylinder compatibility before ordering."
+      ],
+      [
+        "کیت تعمیر جک پنوماتیک",
+        "Air Cylinder Repair Kit",
+        "product-138.jpg",
+        "کیت تعمیر جک پنوماتیک شامل قطعات مصرفی موردنیاز برای سرویس و بازسازی سیلندر است. انتخاب کیت صحیح به سری، قطر و مدل جک وابسته است.",
+        "An air-cylinder repair kit contains service parts used to maintain and rebuild a cylinder. The correct kit depends on cylinder series, bore and model.",
+        "برای تطبیق کیت، مدل و قطر جک اعلام شود.",
+        "Provide the cylinder model and bore to match the kit."
+      ],
+      [
+        "چشمی جک پنوماتیک",
+        "Pneumatic Cylinder Rod Eye",
+        "accessories.jpg",
+        "چشمی جک برای اتصال مفصلی سر میله پیستون و انتقال نیرو با امکان جبران ناهم‌راستایی محدود استفاده می‌شود.",
+        "A rod eye provides an articulated connection at the piston rod and accommodates limited misalignment.",
+        "رزوه، قطر سوراخ، عرض و ظرفیت بار باید با جک و شرایط نصب تطبیق داده شود.",
+        "Match thread, bore, width and load rating to the cylinder and mounting."
+      ],
+      [
+        "دوشاخه ساده جک پنوماتیک",
+        "Plain Clevis for Pneumatic Cylinder",
+        "accessories.jpg",
+        "دوشاخه ساده برای اتصال مفصلی میله جک به مکانیزم یا پایه دستگاه استفاده می‌شود.",
+        "A plain clevis connects a cylinder rod to a mechanism or machine bracket.",
+        "سایز رزوه، فاصله داخلی و قطر پین طبق مدل جک انتخاب شود.",
+        "Select thread, internal width and pin diameter for the cylinder model."
+      ],
+      [
+        "دوشاخه کلیپسی جک پنوماتیک",
+        "Clip-Type Clevis for Pneumatic Cylinder",
+        "accessories.jpg",
+        "دوشاخه کلیپسی اتصال مفصلی جک را با پین و ضامن/کلیپس نگهدارنده فراهم می‌کند.",
+        "A clip-type clevis provides a pivot connection retained by a pin and clip.",
+        "ابعاد پین، عرض دوشاخه و رزوه اتصال باید با جک سازگار باشد.",
+        "Verify pin dimensions, clevis width and thread compatibility."
+      ],
+      [
+        "شناور پنوماتیک",
+        "Pneumatic Float Valve / Float Accessory",
+        "accessories.jpg",
+        "شناور یا متعلقات شناوری پنوماتیک بر اساس کاربرد دستگاه برای تشخیص یا کنترل سطح استفاده می‌شود؛ نوع دقیق باید هنگام سفارش مشخص شود.",
+        "A pneumatic float or float accessory is used for level detection or control depending on the application; specify the exact type when ordering.",
+        "نوع عملکرد و کاربرد دقیق، سایز و جنس قطعه پیش از ثبت سفارش تأیید شود.",
+        "Confirm exact function, application, size and material before ordering."
+      ]
+    ]
+  }
+]
