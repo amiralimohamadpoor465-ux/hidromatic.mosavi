@@ -54,7 +54,7 @@ const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id
  const lst=a=>'<ul>'+a.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>',sec=(t,x)=>x&&x.length?`<h4>${t}</h4>`+(Array.isArray(x)?lst(x):`<p>${E(x)}</p>`):'';
  let h='';if(d){const tr=a=>lang==='en'?(a||[]).map(v=>toEnglish(v,'See model-specific technical documentation.')):(a||[]);const dt=v=>lang==='en'?toEnglish(v,'See model-specific technical documentation.'):v;
   h=sec(lang==='en'?'Function': 'عملکرد',tr(d.fn))+sec(lang==='en'?'Cylinder components':'اجزای جک',tr(d.comp))+sec(lang==='en'?'Installation and technical notes':'نصب و نکات فنی',dt(d.inst))+sec(lang==='en'?'Technical specifications':'مشخصات فنی',tr(d.sp))+sec(lang==='en'?'Quality factors':'عوامل مؤثر بر کیفیت',dt(d.q));
-  let cur=null;const T=[];(d.tb||'').split('\\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:lang==='en'?'Stroke table':'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
+  let cur=null;const T=[];(d.tb||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){cur={t:l.slice(1).trim(),r:[]};T.push(cur)}else{if(!cur){cur={t:lang==='en'?'Stroke table':'جدول کورس‌ها',r:[]};T.push(cur)}const i=l.indexOf(':');cur.r.push([l.slice(0,i),l.slice(i+1)])}});
   T.forEach(t=>{h+=`<h4>${lang==='en'?toEnglish(t.t,'Technical table'):E(t.t)}</h4><div class="hm-tw"><table><tr><th>${lang==='en'?'Diameter':'قطر'}</th><th>${lang==='en'?'Strokes (mm)':'کورس‌ها (mm)'}</th></tr>${t.r.map(r=>`<tr><td>${E(lang==='en'?toEnglish(r[0],'Model'):r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
   if(d.nt)h+=`<p class="hm-note">${E(dt(d.nt))}</p>`}
  
