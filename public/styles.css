@@ -307,3 +307,47 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
  .hero .hm-feature-banner{width:calc(100% - 24px);padding:25px 18px 58px}
  .hero .hm-feature-content h2{font-size:34px}
 }
+
+
+/* HM brand interstitial — refined hierarchy, color and motion */
+.hero .hm-feature-banner{position:relative;width:min(1180px,calc(100% - 48px));min-height:350px;margin:clamp(26px,3.5vw,42px) auto 0;padding:clamp(28px,4vw,48px);grid-template-columns:1.12fr .88fr;gap:18px;align-items:center;border:1px solid rgba(125,190,213,.38);border-radius:28px;background:radial-gradient(ellipse at 76% 48%,rgba(27,145,185,.34),transparent 36%),radial-gradient(ellipse at 5% 100%,rgba(222,174,100,.18),transparent 38%),linear-gradient(115deg,#07182b 0%,#0d2d49 54%,#15516d 100%);box-shadow:0 24px 65px rgba(6,28,48,.24)}
+.hero .hm-feature-banner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.055) 50%,transparent 65%);background-size:220% 100%;animation:hmBannerSheen 8s ease-in-out infinite}
+.hero .hm-feature-content{max-width:660px;text-align:right}
+.hero .hm-feature-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid rgba(232,193,125,.38);border-radius:999px;background:rgba(255,255,255,.055);color:#f0cf96;font-size:12px;font-weight:800}
+.hero .hm-feature-kicker i{display:block;width:8px;height:8px;border-radius:50%;background:#65d7bd;box-shadow:0 0 0 5px rgba(101,215,189,.13);animation:hmPulse 1.8s ease-in-out infinite}
+.hero .hm-feature-content h2{margin:4px 0 10px;font-size:clamp(29px,3.6vw,46px);line-height:1.45;letter-spacing:-1px}
+.hero .hm-feature-content h2 .hm-banner-hm{display:inline-block;direction:ltr;color:#f0c77f;font-size:clamp(35px,4vw,52px);letter-spacing:-3px;text-shadow:0 0 28px rgba(240,199,127,.25);animation:hmMarkGlow 3.5s ease-in-out infinite}
+.hero .hm-feature-content h2 [data-fa="هیدروماتیک موسوی"]{color:#fff}
+.hero .hm-feature-content p{max-width:560px;margin:0;color:#d0e2eb;font-size:14px;font-weight:600;line-height:2.1}
+.hero .hm-feature-actions{margin-top:20px}
+.hero .hm-feature-art{min-height:260px}
+.hero .hm-art-core{border-radius:38px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.035));box-shadow:inset 0 0 38px rgba(124,203,226,.12),0 24px 55px rgba(0,0,0,.28),0 0 35px rgba(92,188,215,.12)}
+.hero .hm-art-ring{border-color:rgba(125,218,231,.5)}
+.hero .hm-art-ring.ring-b{border-color:rgba(232,190,119,.48)}
+.hero .hm-feature-foot{right:clamp(28px,4vw,50px);bottom:19px;color:#c2d5df;font-size:11px}
+.hero .hm-feature-foot span:first-child{color:#f0cb8b}
+.hero .hm-feature-foot i{width:5px;height:5px;background:#66d5bd;box-shadow:0 0 0 4px rgba(102,213,189,.12)}
+.hero .hero-bottom{margin-top:24px}
+@keyframes hmBannerSheen{0%,65%,100%{background-position:150% 0}80%{background-position:-80% 0}}
+@keyframes hmMarkGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(240,199,127,.1));transform:translateY(0)}50%{filter:drop-shadow(0 0 12px rgba(240,199,127,.45));transform:translateY(-3px)}}
+@media(max-width:760px){
+ .hero .hm-feature-banner{width:calc(100% - 32px);grid-template-columns:1fr;margin-top:24px;padding:26px 22px 58px;gap:0}
+ .hero .hm-feature-content h2{font-size:34px}
+ .hero .hm-feature-content p{font-size:12px}
+ .hero .hm-feature-art{min-height:195px;margin-top:4px}
+ .hero .hm-art-ring{width:185px}
+ .hero .hm-art-ring.ring-b{width:225px}
+ .hero .hm-art-core{width:145px;height:145px}
+ .hero .hm-feature-foot{right:22px;bottom:17px;font-size:9px;gap:9px}
+}
+@media(max-width:430px){
+ .hero .hm-feature-banner{width:calc(100% - 24px);padding:23px 17px 56px;border-radius:22px}
+ .hero .hm-feature-content h2{font-size:30px}
+ .hero .hm-feature-actions{display:flex;flex-direction:column;align-items:stretch}
+ .hero .hm-feature-actions a{width:100%}
+ .hero .hm-feature-art{min-height:180px}
+ .hero .hm-art-ring{width:165px}
+ .hero .hm-art-ring.ring-b{width:200px}
+ .hero .hm-feature-foot{right:17px;font-size:8px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.hero .hm-feature-banner:after,.hero .hm-feature-kicker i,.hero .hm-banner-hm{animation:none!important}}
