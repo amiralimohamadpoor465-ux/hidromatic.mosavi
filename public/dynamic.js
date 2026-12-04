@@ -40,7 +40,7 @@ if(!document.querySelector('#hmFloatingWhatsApp')){
 const slides=[...document.querySelectorAll('.slide')];
 (S.banners||[]).slice(0,4).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
  const img=s.querySelector('img');
- if(b.img&&img)img.src=/^https?:\\/\\//i.test(b.img)?b.img:'/'+b.img;
+ if(b.img&&img)img.src=/^https?:\/\//i.test(b.img)?b.img:'/'+b.img;
  if(img)img.alt='';
  const overlay=s.querySelector('.slide-text');if(overlay)overlay.style.display='none';
  const link=b.link||'#catalog';
