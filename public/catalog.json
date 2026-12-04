@@ -773,8 +773,8 @@
       [
         "فنر برگشت اکچویتور Type 2000",
         "Type 2000 Actuator Return Spring",
-        "https://www.landefeld.de/shop/media/buerkert/produkte/set3_001_a.jpg",
-        "فنر فشاری برگشت اکچویتور؛ دیتاشیت Bürkert جنس مرجع را استنلس استیل 1.4310 معرفی می‌کند. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است. تصویر، عکس واقعی مجموعه قطعات پنوماتیکی Bürkert است که فنرها را نشان می‌دهد؛ عکس مستقلِ فنر با شماره فنی Type 2000 در منبع سازنده پیدا نشد.",
+        "https://image.makewebcdn.com/makeweb/m_1920x0/yzgyRbwXM/Data_sheet/BURKERT_VALVES_2000_4.png",
+        "فنر برگشت در مقطع Type 2000 مشخص شده است. تصویر، نقشه مقطع فنی سازنده است و عکس مستقل فنر نیست؛ سازنده برای فنر جداگانه تصویر محصول منتشر نکرده است. شماره و پیش‌بار فنر باید با سایز اکچویتور و شماره سفارش تطبیق داده شود.",
         "Return spring; Bürkert specifies stainless steel 1.4310. The image is Bürkert's official spare-parts-set image, not an isolated photograph of this component; this is stated explicitly rather than presenting a fabricated image.",
         "مرجع Type 2000؛ ابعاد و پیش‌بار وابسته به سایز اکچویتور است.",
         "Type 2000; dimensions and preload depend on actuator size.",
@@ -796,8 +796,8 @@
       [
         "ساقه / اسپیندل Type 2000",
         "Type 2000 Valve Spindle",
-        "https://image.makewebcdn.com/makeweb/m_1920x0/yzgyRbwXM/Data_sheet/BURKERT_VALVES_2000_4.png",
-        "ساقه مرکزی انتقال حرکت اکچویتور به دیسک؛ جنس اعلام‌شده استنلس استیل 1.4401 یا 1.4404 است. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است. تصویر، نقشه مقطع Type 2000 برای مشخص‌کردن محل ساقه است، نه عکس مستقل ساقه.",
+        "https://i.ebayimg.com/00/s/MTIwMFgxNjAw/z/aA8AAOSwuNVfAVDf/%24_57.JPG?set_id=8800005007",
+        "ساقه مرکزی انتقال حرکت اکچویتور به دیسک؛ جنس اعلام‌شده استنلس استیل 1.4401 یا 1.4404 است. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است. تصویر، نقشه مقطع Type 2000 برای مشخص‌کردن محل ساقه است، نه عکس مستقل ساقه. تصویر، عکس واقعی مجموعه کامل شیر Type 2000 با ساقه قابل مشاهده است، نه عکس مستقل ساقه جداشده.",
         "Central spindle transmitting actuator motion to the disc; specified stainless steel 1.4401 or 1.4404. The image is Bürkert's official spare-parts-set image, not an isolated photograph of this component; this is stated explicitly rather than presenting a fabricated image.",
         "طول و رزوه وابسته به سایز و نسخه شیر است.",
         "Length and thread depend on valve size and version.",
@@ -813,6 +813,10 @@
           {
             "label": "نقشه مقطع فنی Type 2000 و محل ساقه",
             "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY#page=11"
+          },
+          {
+            "label": "منبع عکس واقعی مجموعه Type 2000 با ساقه",
+            "url": "https://www.ebay.com/itm/184352814126"
           }
         ]
       ],
