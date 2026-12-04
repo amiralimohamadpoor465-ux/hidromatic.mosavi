@@ -58,8 +58,8 @@
     "id": "valves",
     "fa": "شیرهای پنوماتیک",
     "en": "Pneumatic Valves",
-    "faDesc": "شیرهای برقی، بادی، دستی، مکانیکی و کنترل جریان",
-    "enDesc": "Solenoid, air-operated, manual, mechanical and flow-control valves",
+    "faDesc": "شیرهای برقی، بادی، دستی، مکانیکی و کنترل جریان؛ انگل‌ولوها و اکچویتورهای مدل‌دار در کاتالوگ اختصاصی خودشان",
+    "enDesc": "Solenoid, air-operated, manual, mechanical and flow-control valves; model-specific angle-seat valves and actuators are listed in their dedicated catalogue.",
     "cover": "valves.jpg",
     "items": [
       [
@@ -142,7 +142,7 @@
       [
         "شیر یک‌طرفه پنوماتیک",
         "Pneumatic Check Valve",
-        "valves.jpg",
+        "https://www.smcworld.com/upfiles/etc/series/ja-jp/img1-085-AK.jpg",
         "شیر یک‌طرفه عبور هوا یا سیال را در یک جهت مجاز و از برگشت جریان جلوگیری می‌کند.",
         "A check valve permits flow in one direction and prevents reverse flow.",
         "جهت نصب، فشار مجاز و سایز اتصال باید با مدل انتخابی تطبیق داده شود.",
@@ -157,7 +157,7 @@
       [
         "شیر وکیوم پنوماتیک",
         "Pneumatic Vacuum Valve",
-        "valves.jpg",
+        "https://www.smcworld.com/upfiles/etc/series/en-jp/img1-047-SJ3A6.jpg",
         "شیر وکیوم برای کنترل یا قطع و وصل مدار خلأ در تجهیزات صنعتی استفاده می‌شود.",
         "A vacuum valve controls or isolates vacuum circuits in industrial equipment.",
         "نوع عملکرد، محدوده خلأ، آب‌بندی و سایز اتصال طبق کاتالوگ سازنده تعیین می‌شود.",
@@ -176,7 +176,7 @@
       [
         "شیر ۲/۲ راهه بخار استیل",
         "Stainless Steel 2/2-Way Steam Valve",
-        "valves.jpg",
+        "https://industryparts.biz/media/image/product/55343/lg/buerkert-typ-6027-direktwirkendes-2-2-wege-hubankerventil-247937.jpg",
         "شیر دو راهه دو وضعیته برای قطع و وصل بخار؛ در مدل‌های پنوماتیکی با اکچویتور و در مدل‌های برقی با بوبین عرضه می‌شود.",
         "A 2/2-way on/off valve isolates steam; versions may use a pneumatic actuator or solenoid coil.",
         "جنس استیل، سایز، فشار و دمای بخار و نوع آب‌بندی باید از دیتاشیت همان مدل بررسی شود.",
@@ -189,32 +189,9 @@
         ]
       ],
       [
-        "انگل ولو اکچویتوردار",
-        "Pneumatic Angle Seat Valve with Actuator",
-        "valves.jpg",
-        "انگل ولو با اکچویتور پنوماتیک برای کنترل قطع و وصل سیالاتی مانند بخار، آب و هوا استفاده می‌شود.",
-        "An actuated angle-seat valve provides on/off control for media such as steam, water and air.",
-        "مدل‌های ۲/۲، نرمال‌بسته یا نرمال‌باز، تک‌اثره یا دواثره؛ جنس بدنه و محدوده کاری وابسته به مدل است.",
-        "2/2-way, normally closed/open, single or double acting; body material and operating limits are model-specific.",
-        [
-          {
-            "label": "Bürkert Type 2000 – دیتاشیت رسمی و نقشه مقطع اجزا",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
-          },
-          {
-            "label": "Bürkert Type 2100 – دیتاشیت رسمی",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
-          },
-          {
-            "label": "Bürkert Type 2XXX – کاتالوگ رسمی متعلقات اکچویتور",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
-          }
-        ]
-      ],
-      [
         "شیر پروانه‌ای پنوماتیک",
         "Pneumatic Butterfly Valve",
-        "valves.jpg",
+        "https://www.burkert.co.za/var/buerkert/storage/images/5/2/2/5/2445225-36-eng-INT/47976d25df83-8805_029_A_2051_TKU001.png",
         "شیر پروانه‌ای با اکچویتور پنوماتیک برای قطع و وصل یا کنترل جریان در خطوط لوله استفاده می‌شود.",
         "A pneumatically actuated butterfly valve isolates or modulates flow in pipelines.",
         "سایز، کلاس فشار، جنس دیسک و لاینر و استاندارد نصب باید از کاتالوگ مدل انتخابی بررسی شود.",
@@ -229,7 +206,7 @@
       [
         "شیر سیگنال پنوماتیک",
         "Pneumatic Signal Valve",
-        "valves.jpg",
+        "https://i.ebayimg.com/images/g/~QQAAOSwYDhm3qYi/s-l400.jpg",
         "شیر سیگنال برای ارسال یا تغییر سیگنال هوای فرمان در مدارهای کنترل پنوماتیک به‌کار می‌رود.",
         "A pneumatic signal valve switches or routes pilot-air signals in pneumatic control circuits.",
         "نوع تحریک، تعداد راه و وضعیت نرمال باید مطابق نقشه مدار و مدل سازنده انتخاب شود.",
@@ -596,38 +573,70 @@
       [
         "چشمی جک پنوماتیک",
         "Pneumatic Cylinder Rod Eye",
-        "accessories.jpg",
+        "https://ftp.totalkip.ru/report.local/photo/interfaces/big/FotoInt_valma_13347.jpg",
         "چشمی جک برای اتصال مفصلی سر میله پیستون و انتقال نیرو با امکان جبران ناهم‌راستایی محدود استفاده می‌شود.",
         "A rod eye provides an articulated connection at the piston rod and accommodates limited misalignment.",
         "رزوه، قطر سوراخ، عرض و ظرفیت بار باید با جک و شرایط نصب تطبیق داده شود.",
-        "Match thread, bore, width and load rating to the cylinder and mounting."
+        "Match thread, bore, width and load rating to the cylinder and mounting.",
+        [
+          {
+            "label": "منبع تصویر و نمونه واقعی Rod End",
+            "url": "https://totalkip.ru/goods/4274763"
+          },
+          {
+            "label": "کاتالوگ فنی Rod Eye و ابعاد",
+            "url": "https://www.pneumatyka.org/wp-content/uploads/2023/11/Catalogo_H.pdf#page=38"
+          }
+        ]
       ],
       [
         "دوشاخه ساده جک پنوماتیک",
         "Plain Clevis for Pneumatic Cylinder",
-        "accessories.jpg",
+        "https://assets.rs-online.com/image/upload/v1632568856/70321148.jpg",
         "دوشاخه ساده برای اتصال مفصلی میله جک به مکانیزم یا پایه دستگاه استفاده می‌شود.",
         "A plain clevis connects a cylinder rod to a mechanism or machine bracket.",
         "سایز رزوه، فاصله داخلی و قطر پین طبق مدل جک انتخاب شود.",
-        "Select thread, internal width and pin diameter for the cylinder model."
+        "Select thread, internal width and pin diameter for the cylinder model.",
+        [
+          {
+            "label": "منبع تصویر SMC Clevis Mount",
+            "url": "https://us.rs-online.com/product/smc-corporation/d5050/70321148/"
+          }
+        ]
       ],
       [
         "دوشاخه کلیپسی جک پنوماتیک",
         "Clip-Type Clevis for Pneumatic Cylinder",
-        "accessories.jpg",
+        "https://cdn11.bigcommerce.com/s-6s9or4rgyo/images/stencil/1280x1280/products/105021/136502/IFT-M317-95404P__17374.1750692157.jpg?c=1",
         "دوشاخه کلیپسی اتصال مفصلی جک را با پین و ضامن/کلیپس نگهدارنده فراهم می‌کند.",
         "A clip-type clevis provides a pivot connection retained by a pin and clip.",
         "ابعاد پین، عرض دوشاخه و رزوه اتصال باید با جک سازگار باشد.",
-        "Verify pin dimensions, clevis width and thread compatibility."
+        "Verify pin dimensions, clevis width and thread compatibility.",
+        [
+          {
+            "label": "منبع تصویر Fork Clevis همراه پین و خار",
+            "url": "https://signetid.co.uk/fluid-power/pneumatic-vacuum/is0-15552-cylinders-accessories/fork-clevis-to-suit-50-63mm-cylinder/"
+          }
+        ]
       ],
       [
         "شناور پنوماتیک",
         "Pneumatic Float Valve / Float Accessory",
-        "accessories.jpg",
+        "https://i.ebayimg.com/images/g/orMAAOSwC3RmuxDZ/s-l1200.jpg",
         "شناور یا متعلقات شناوری پنوماتیک بر اساس کاربرد دستگاه برای تشخیص یا کنترل سطح استفاده می‌شود؛ نوع دقیق باید هنگام سفارش مشخص شود.",
         "A pneumatic float or float accessory is used for level detection or control depending on the application; specify the exact type when ordering.",
         "نوع عملکرد و کاربرد دقیق، سایز و جنس قطعه پیش از ثبت سفارش تأیید شود.",
-        "Confirm exact function, application, size and material before ordering."
+        "Confirm exact function, application, size and material before ordering.",
+        [
+          {
+            "label": "منبع تصویر Floating Joint",
+            "url": "https://www.ebay.com/itm/296628671051"
+          },
+          {
+            "label": "راهنمای انتخاب اتصالات انتهای میله جک",
+            "url": "https://tameson.com/pages/pneumatic-cylinder-rod-end-accessories"
+          }
+        ]
       ]
     ]
   },
@@ -642,7 +651,7 @@
       [
         "اکچویتور پنوماتیک انگل ولو Type 2000",
         "Type 2000 Pneumatic Actuator",
-        "https://www.burkert.com/var/buerkert/storage/images/0/6/0/9/13089060-8-eng-INT/4d423f275af1-2000_151_A_angle_seat_thread_cast_valve.png",
+        "https://tameson.com/cdn/shop/collections/2000-actuator.8bbdaa65.jpg?v=1737031682",
         "اکچویتور پنوماتیک بخش محرک شیر است و با فشار هوای فرمان، ساقه و مجموعه آب‌بند را حرکت می‌دهد. نمونه مرجع رسمی Bürkert Type 2000 است؛ انتخاب قطعه باید با قطر اکچویتور، عملکرد نرمال‌بسته/باز و مدل بدنه تطبیق داده شود.",
         "The pneumatic actuator drives the valve stem and sealing assembly using pilot air. Bürkert Type 2000 is used here as an official reference; match actuator size, control function and valve body before ordering.",
         "مرجع: Bürkert Type 2000؛ PA یا PPS در پیکربندی‌های مشخص؛ ابعاد و نیروی محرک تابع سایز و مدل است.",
@@ -680,7 +689,7 @@
       [
         "کیت آب‌بندی و پکینگ اکچویتور",
         "Actuator Seal & Packing Kit",
-        "https://www.burkert.com/var/buerkert/storage/images/6/8/1/8/8168186-30-eng-INT/9f049a524fa1-KOMP_SET_KK02_mehr_001_A.png",
+        "https://www.burkert.com/var/buerkert/storage/images/4/4/2/4/7784244-14-eng-INT/36fa4c89434b-SET5_001_A.png",
         "کیت آب‌بندی برای سرویس پکینگ ساقه، اورینگ‌ها و آب‌بندهای مرتبط استفاده می‌شود. در خانواده Bürkert Type 2000/2100 مجموعه‌های SET5 به‌عنوان کیت آب‌بندی/پکینگ معرفی شده‌اند؛ شماره سفارش دقیق به سایز و نسخه شیر وابسته است.",
         "The seal kit services the stem packing, O-rings and related seals. Bürkert Type 2000/2100 documentation identifies SET5 sealing/packing sets; the exact order number depends on valve size and revision.",
         "مرجع قطعه: SET5؛ پیش از سفارش با سایز اکچویتور و شماره سریال/آرتیکل تطبیق شود.",
@@ -699,7 +708,7 @@
       [
         "مجموعه دیسک، سیت و پین انگل ولو",
         "Angle Valve Seat, Disc & Pin Set",
-        "https://www.burkert.com/var/buerkert/storage/images/6/8/1/8/8168186-30-eng-INT/9f049a524fa1-KOMP_SET_KK02_mehr_001_A.png",
+        "https://cdn11.bigcommerce.com/s-8r7qx8yjia/images/stencil/1280x1280/products/31314/128587/20170608_084151434_iOS__08187.1591815114.jpg?c=1",
         "این مجموعه در پایین بدنه قرار می‌گیرد و شامل قطعات آب‌بندی نشیمن، دیسک/صفحه متحرک و پین اتصال ساقه است. در مستندات Bürkert برای Type 2000 و 2100 مجموعه SET6 یا Valve Set معرفی شده است.",
         "This lower valve assembly contains the seat sealing parts, moving swivel plate/disc and stem pin. Bürkert Type 2000/2100 documentation identifies the corresponding SET6 or valve set.",
         "مرجع قطعه: SET6؛ نوع آب‌بند و ابعاد باید با بدنه و سیال سازگار باشد.",
