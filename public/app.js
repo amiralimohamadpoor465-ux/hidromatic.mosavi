@@ -15,3 +15,16 @@ $('#categoryGrid').addEventListener('click',e=>{const b=e.target.closest('[data-
 document.addEventListener('click',e=>{const a=e.target.closest('.product-card');if(a&&!e.target.closest('.product-quote'))openItem(a.dataset.c,+a.dataset.j);if(e.target.closest('[data-close]'))$('#modal').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
 (function(){const s=[...document.querySelectorAll('.slide')],d=$('#dots');let i=0,t;d.innerHTML=s.map((_,k)=>'<button aria-label="'+(k+1)+'"></button>').join('');const b=[...d.children];function go(n){i=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k===i));b.forEach((x,k)=>x.classList.toggle('on',k===i))}function run(){clearInterval(t);t=setInterval(()=>go(i+1),5000)}b.forEach((x,k)=>x.onclick=()=>{go(k);run()});$('#prev').onclick=()=>{go(i-1);run()};$('#next').onclick=()=>{go(i+1);run()};$('#slider').addEventListener('mouseenter',()=>clearInterval(t));$('#slider').addEventListener('mouseleave',run);go(0);run()})();
+
+
+// Scroll-triggered entrance for the premium feature banner (respects reduced-motion).
+(function(){
+ const banner=document.querySelector('.hm-feature-banner');
+ if(!banner)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){banner.classList.add('is-visible');return}
+ if(!('IntersectionObserver' in window)){banner.classList.add('is-visible');return}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+ }),{threshold:.18,rootMargin:'0px 0px -35px 0px'});
+ observer.observe(banner);
+})();
