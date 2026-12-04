@@ -6256,7 +6256,7 @@
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
       "img": "",
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "imp-2-3-4-5-6-7-8-9-10-11-12",
@@ -6333,7 +6333,7 @@
       "group": "اتصالات و لوازم هیدرولیک",
       "groupEn": "Hydraulic Fittings and Accessories",
       "img": "",
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "imp",
@@ -6432,7 +6432,7 @@
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
       "img": "",
-      "hidden": false
+      "hidden": true
     },
     {
       "id": "imp-2-3-4-5-6-7-8-9-10-11-1-13",
