@@ -819,8 +819,8 @@
       [
         "پکینگ ساقه و V-Seal",
         "Angle Valve Stem Packing / V-Seal",
-        "https://www.burkert.com/var/buerkert/storage/images/4/4/2/4/7784244-14-eng-INT/36fa4c89434b-SET5_001_A.png",
-        "مجموعه آب‌بندی اطراف ساقه؛ Type 2000 از رینگ‌های V شکل PTFE تقویت‌شده با جبران فنری استفاده می‌کند. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است.",
+        "https://www.landefeld.de/shop/media/buerkert/produkte/set3_001_a.jpg",
+        "مجموعه آب‌بندی اطراف ساقه؛ Type 2000 از رینگ‌های V شکل PTFE تقویت‌شده با جبران فنری استفاده می‌کند. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است. تصویر، عکس واقعی مجموعه قطعات و آب‌بندهای Bürkert است؛ تصویر قطعه جداگانه با شماره فنی Type 2000 نیست و تطبیق نهایی باید با سایز و شماره سفارش انجام شود.",
         "Stem packing; Type 2000 uses filled PTFE V-rings with spring compensation. The image is Bürkert's official spare-parts-set image, not an isolated photograph of this component; this is stated explicitly rather than presenting a fabricated image.",
         "نوع و ابعاد پکینگ باید با سایز اکچویتور تطبیق داده شود.",
         "Match packing type and dimensions to actuator size.",
@@ -832,6 +832,10 @@
           {
             "label": "راهنمای اختصاصی تعویض Packing Gland",
             "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=15"
+          },
+          {
+            "label": "منبع عکس واقعی مجموعه آب‌بندها و قطعات Bürkert",
+            "url": "https://www.landefeld.de/shop/media/buerkert/produkte/set3_001_a.jpg"
           }
         ]
       ],
@@ -861,8 +865,8 @@
       [
         "سیت / آب‌بند نشیمن Type 2000",
         "Type 2000 Valve Seat Seal",
-        "https://cdn11.bigcommerce.com/s-8r7qx8yjia/images/stencil/1280x1280/products/31314/128587/20170608_084151434_iOS__08187.1591815114.jpg?c=1",
-        "آب‌بند محل تماس دیسک و سیت؛ گزینه‌های رسمی شامل PTFE، PEEK، NBR و FKM است. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است.",
+        "https://www.engineeringbee.com/image/product/651/FB_RECOMMEND/0/5082",
+        "آب‌بند محل تماس دیسک و سیت؛ گزینه‌های رسمی شامل PTFE، PEEK، NBR و FKM است. تصویر درج‌شده، تصویر رسمی مجموعه قطعات یدکی Bürkert است و عکس مستقل همان قطعه نیست؛ برای جلوگیری از نمایش تصویر ساختگی، این محدودیت در توضیحات مشخص شده است. تصویر، عکس واقعی آب‌بند نشیمن Type 2000 با شناسه DN13 است؛ سایز و جنس آب‌بند باید با مدل شیر تطبیق داده شود.",
         "Seal at the disc-seat interface; official options include PTFE, PEEK, NBR and FKM. The image is Bürkert's official spare-parts-set image, not an isolated photograph of this component; this is stated explicitly rather than presenting a fabricated image.",
         "انتخاب جنس بر اساس مدل شیر و سیال انجام شود.",
         "Select material according to valve model and process medium.",
@@ -874,6 +878,10 @@
           {
             "label": "راهنمای اختصاصی تعویض Valve Seat و Swivel Plate",
             "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=37"
+          },
+          {
+            "label": "منبع عکس قطعه آب‌بند نشیمن Type 2000 DN13",
+            "url": "https://www.engineeringbee.com/burkert-dn13-769"
           }
         ]
       ]
