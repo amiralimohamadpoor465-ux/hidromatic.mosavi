@@ -357,3 +357,11 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 .hero .hero-grid-banner-only{display:block;min-height:0;padding-top:18px;padding-bottom:0}
 .hero .hero-grid-banner-only .hero-copy{width:100%;max-width:none;display:flex;align-items:center;justify-content:center}
 .hero .hero-grid-banner-only .hero-note{margin:0 auto;max-width:max-content}
+
+/* Keep the direct call and WhatsApp actions visible above the feature banner */
+.hero .hero-grid-banner-only .hero-copy{flex-wrap:wrap;gap:14px}
+.hero .hero-quick-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.hero .hero-quick-actions .btn{min-width:112px;padding:10px 20px;border-radius:999px;font-weight:800;text-align:center}
+.hero .hero-quick-actions .hero-call-action{background:linear-gradient(135deg,#e7bd78,#c58c42);color:#102a50}
+.hero .hero-quick-actions .hero-whatsapp-action{background:#168b68;color:#fff}
+@media(max-width:520px){.hero .hero-grid-banner-only .hero-copy{flex-direction:column;gap:12px}.hero .hero-quick-actions{width:100%}.hero .hero-quick-actions .btn{flex:1}}
