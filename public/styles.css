@@ -283,3 +283,27 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 @media(max-width:760px){.hm-feature-banner{grid-template-columns:1fr;min-height:0;padding:32px 25px 62px;gap:0}.hm-feature-content{max-width:none}.hm-feature-content h2{font-size:clamp(34px,9vw,48px)}.hm-feature-content p{font-size:12px}.hm-feature-art{min-height:230px;margin-top:4px}.hm-art-ring{width:210px}.hm-art-ring.ring-b{width:255px}.hm-art-core{width:150px;height:150px}.hm-art-mark{font-size:40px}.hm-feature-foot{right:25px;bottom:20px;gap:8px;font-size:9px}}
 @media(max-width:430px){.hm-feature-banner{padding:28px 20px 62px;border-radius:22px}.hm-feature-actions{display:grid;grid-template-columns:1fr}.hm-feature-actions a{width:100%}.hm-feature-art{min-height:205px}.hm-art-ring{width:180px}.hm-art-ring.ring-b{width:220px}.hm-feature-foot{right:20px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.hm-feature-banner *{animation:none!important;transition:none!important}.hm-feature-banner:not(.is-visible) .hm-feature-content{opacity:1;transform:none}}
+
+
+/* Refined placement and composition: feature banner sits inside hero, after direct enquiry */
+.hero .hm-feature-banner{width:min(1180px,calc(100% - 48px));margin:clamp(30px,4vw,48px) auto 0;grid-template-columns:1fr .9fr;min-height:340px;padding:clamp(28px,4vw,52px);border-radius:26px}
+.hero .hm-feature-banner:before{inset:9px;border-radius:19px}
+.hero .hm-feature-content{max-width:620px}
+.hero .hm-feature-content h2{margin-top:0;font-size:clamp(32px,4.4vw,54px)}
+.hero .hm-feature-content p{font-size:13px;max-width:540px}
+.hero .hm-feature-art{min-height:260px}
+.hero .hm-art-core{width:166px;height:166px}
+.hero .hm-art-ring{width:min(25vw,260px)}
+.hero .hm-art-ring.ring-b{width:min(30vw,310px)}
+.hero .hero-bottom{margin-top:28px}
+@media(max-width:760px){
+ .hero .hm-feature-banner{width:calc(100% - 32px);grid-template-columns:1fr;margin-top:28px;padding:28px 22px 58px}
+ .hero .hm-feature-art{min-height:205px}
+ .hero .hm-art-ring{width:190px}
+ .hero .hm-art-ring.ring-b{width:230px}
+ .hero .hero-bottom{margin-top:24px}
+}
+@media(max-width:430px){
+ .hero .hm-feature-banner{width:calc(100% - 24px);padding:25px 18px 58px}
+ .hero .hm-feature-content h2{font-size:34px}
+}
