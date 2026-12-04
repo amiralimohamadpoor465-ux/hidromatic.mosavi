@@ -3612,8 +3612,8 @@
       "sourceUrl": "https://torkhydraulics.com/fa/product/%d8%b4%db%8c%d8%b1-%d9%82%d8%b7%d8%b9-%d9%88-%d9%88%d8%b5%d9%84-%d9%85%d8%a7%d9%86%d9%88%d9%85%d8%aa%d8%b1/",
       "sourcePdfs": [],
       "hidden": false,
-      "fa": "شیر زیرگیج (شیر قطع و وصل مانومتر) SOV1490",
-      "en": "شیر زیرگیج (شیر قطع و وصل مانومتر) SOV1490",
+      "fa": "شیر قطع و وصل مانومتر SOV1400",
+      "en": "Pressure Gauge Shut-off Valve SOV1400",
       "faD": "برای انتخاب دقیق، کد مدل و مشخصات فنی را با نقشه مدار و شرایط کاری تطبیق دهید.",
       "enD": "Confirm the model code and technical specifications against the circuit and operating conditions.",
       "faS": "Model: SOV1400; Type: Shut-off Valve; Operation Type: Manual or Automatic; Connection Size: 1/4\", 1/2\", or as required; Max Pressure: 350 bar; Temperature Range: 20°C to +80°C; Material: Steel, Stainless Steel (optional); Seal Material: Nitrile Rubber; Flow Rate: Low to Medium",
@@ -6167,7 +6167,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-hlsv-06-225-00.jpg",
       "hidden": false
     },
     {
@@ -6178,7 +6178,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-lcv.jpg",
       "hidden": false
     },
     {
@@ -6189,7 +6189,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-lcv06-01-00.jpg",
       "hidden": false
     },
     {
@@ -6200,7 +6200,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-lr32-02-00.jpg",
       "hidden": false
     },
     {
@@ -6211,7 +6211,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-ltc12-00-00.jpg",
       "hidden": false
     },
     {
@@ -6222,7 +6222,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-sf-sf06-01-00.jpg",
       "hidden": false
     },
     {
@@ -6233,7 +6233,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Hydraulic Fittings and Accessories",
-      "img": "",
+      "img": "assets/products/imp-yf-10-01-00.jpg",
       "hidden": false
     },
     {
@@ -6244,7 +6244,7 @@
       "enDesc": "",
       "group": "اتصالات و لوازم هیدرولیک",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-a-08-2-6g.jpg",
       "hidden": false
     },
     {
@@ -6266,7 +6266,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-product-11.jpg",
       "hidden": false
     },
     {
@@ -6277,7 +6277,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-hed10a.jpg",
       "hidden": false
     },
     {
@@ -6288,7 +6288,7 @@
       "enDesc": "",
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-product-13.jpg",
       "hidden": false
     },
     {
@@ -6299,7 +6299,7 @@
       "enDesc": "",
       "group": "قطعات جک و سیلندر",
       "groupEn": "Cylinder and Jack Parts",
-      "img": "",
+      "img": "assets/products/imp-product-6.jpg",
       "hidden": false
     },
     {
@@ -6310,7 +6310,7 @@
       "enDesc": "",
       "group": "قطعات جک و سیلندر",
       "groupEn": "Cylinder and Jack Parts",
-      "img": "",
+      "img": "assets/products/imp-product-10.jpg",
       "hidden": false
     },
     {
@@ -6321,7 +6321,7 @@
       "enDesc": "",
       "group": "قطعات جک و سیلندر",
       "groupEn": "Cylinder and Jack Parts",
-      "img": "",
+      "img": "assets/products/imp-product-5.jpg",
       "hidden": false
     },
     {
@@ -6343,7 +6343,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-r10l-aa-rupture-valve.jpg",
       "hidden": false
     },
     {
@@ -6354,7 +6354,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-kv2-p.jpg",
       "hidden": false
     },
     {
@@ -6365,7 +6365,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-4wra-series-proportional-directional-control-valves.jpg",
       "hidden": false
     },
     {
@@ -6376,7 +6376,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-sov1490.jpg",
       "hidden": false
     },
     {
@@ -6387,7 +6387,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-tv.jpg",
       "hidden": false
     },
     {
@@ -6398,7 +6398,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-4we.jpg",
       "hidden": false
     },
     {
@@ -6409,7 +6409,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-dbd.jpg",
       "hidden": false
     },
     {
@@ -6420,7 +6420,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-mrv.jpg",
       "hidden": false
     },
     {
@@ -6442,7 +6442,7 @@
       "enDesc": "",
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-product-12.jpg",
       "hidden": false
     },
     {
@@ -6453,7 +6453,7 @@
       "enDesc": "",
       "group": "قطعات جک و سیلندر",
       "groupEn": "Cylinder and Jack Parts",
-      "img": "",
+      "img": "assets/products/imp-product-7.jpg",
       "hidden": false
     },
     {
@@ -6464,7 +6464,7 @@
       "enDesc": "",
       "group": "قطعات جک و سیلندر",
       "groupEn": "Cylinder and Jack Parts",
-      "img": "",
+      "img": "assets/products/imp-product-9.jpg",
       "hidden": false
     },
     {
@@ -6475,7 +6475,7 @@
       "enDesc": "",
       "group": "قطعات جک و سیلندر",
       "groupEn": "Cylinder and Jack Parts",
-      "img": "",
+      "img": "assets/products/imp-product-8.jpg",
       "hidden": false
     },
     {
@@ -6486,7 +6486,7 @@
       "enDesc": "",
       "group": "شیرها و کنترل جریان",
       "groupEn": "Valves and Flow Control",
-      "img": "",
+      "img": "assets/products/imp-th63.jpg",
       "hidden": false
     },
     {
@@ -6497,7 +6497,7 @@
       "enDesc": "",
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-60.jpg",
       "hidden": false
     },
     {
@@ -6508,7 +6508,7 @@
       "enDesc": "",
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-product.jpg",
       "hidden": false
     },
     {
@@ -6519,7 +6519,7 @@
       "enDesc": "",
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-th1.jpg",
       "hidden": false
     },
     {
@@ -6530,7 +6530,7 @@
       "enDesc": "",
       "group": "پاور یونیت و مدیریت روغن",
       "groupEn": "Power Units and Oil Management",
-      "img": "",
+      "img": "assets/products/imp-ng-06-subplate-with-relief-valve.jpg",
       "hidden": false
     }
   ],
