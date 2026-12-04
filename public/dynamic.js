@@ -36,14 +36,19 @@ if(!document.querySelector('#hmFloatingWhatsApp')){
  floating.innerHTML='<span class="hm-wa-icon" aria-hidden="true">◉</span><span>واتساپ · ۰۹۱۵۳۱۷۶۷۵۵</span>';
  document.body.appendChild(floating);
 }
-/* banners (edit the 4 existing slides in place so the slider keeps working) */
+/* Four image-only homepage banners, managed from the admin panel */
 const slides=[...document.querySelectorAll('.slide')];
-(S.banners||[]).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
- if(b.img)s.querySelector('img').src='/'+b.img;
- const h=s.querySelector('h2'),p=s.querySelector('p'),a=s.querySelector('a.btn');
- if(b.faT){h.dataset.fa=E(b.faT);h.dataset.en=E(b.enT||b.faT)}
- if(b.faD){p.dataset.fa=E(b.faD);p.dataset.en=E(b.enD||b.faD)}
- if(a){if(b.faB){a.dataset.fa=E(b.faB);a.dataset.en=E(b.enB||b.faB)}if(b.link)a.setAttribute('href',b.link)}});
+(S.banners||[]).slice(0,4).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
+ const img=s.querySelector('img');
+ if(b.img&&img)img.src=/^https?:\\/\\//i.test(b.img)?b.img:'/'+b.img;
+ if(img)img.alt='';
+ const overlay=s.querySelector('.slide-text');if(overlay)overlay.hidden=true;
+ const link=b.link||'#catalog';
+ s.style.cursor='pointer';s.setAttribute('role','link');s.setAttribute('tabindex','0');s.setAttribute('aria-label','مشاهده دسته محصولات');
+ const go=()=>{if(/^https?:\\/\\//i.test(link))window.location.href=link;else window.location.hash=link.replace(/^#/,'')};
+ s.addEventListener('click',e=>{if(e.target.closest('button'))return;go()});
+ s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
 /* categories: hide/rename base ones, add new ones */
 cats.length=0;
 const CO=S.co||{};
