@@ -670,19 +670,23 @@
       [
         "اکچویتور پنوماتیک انگل ولو Type 2100",
         "Type 2100 Pneumatic Actuator",
-        "https://www.burkert.com/var/buerkert/storage/images/6/0/9/5/505906-32-eng-INT/056c873c1513-2100_027_A_thread_montage.png",
-        "اکچویتور ELEMENT برای شیر زاویه‌ای Type 2100 به‌عنوان یک مجموعه مستقل قابل شناسایی است. این قطعه را باید بر اساس قطر محرک، فشار هوای فرمان، نوع عملکرد و اتصال به بدنه انتخاب کرد.",
-        "The ELEMENT actuator used with Type 2100 angle-seat valves can be specified as a separate assembly. Select by actuator size, pilot-air pressure, control function and body interface.",
+        "https://ots-store.com/media/image/category/2379/lg/buerkert-typ-2100-pneumatisch-betaetigtes-2-2-wege-schraegsitzventil-element-fuer-dezentrale-automatisierung.jpg",
+        "تصویر واقعی مجموعه شیر زاویه‌ای Bürkert Type 2100 با اکچویتور ELEMENT نصب‌شده است؛ تصویر فقط اکچویتور جداگانه نیست. صفحه رسمی Bürkert برای Type 2100، اکچویتورهای سازگار و مجموعه‌های یدکی SET5 و SET6 را فهرست می‌کند. انتخاب نسخه باید با شماره آرتیکل و سریال انجام شود.",
+        "Genuine image of a Bürkert Type 2100 angle-seat valve with its ELEMENT actuator installed; it is not a standalone actuator photo. Bürkert's official Type 2100 page lists compatible actuators and SET5/SET6 spare sets. Verify version by article and serial number.",
         "مرجع: Bürkert Type 2100؛ فشار و دمای مجاز تابع ترکیب کامل شیر و شماره فنی است.",
         "Reference: Bürkert Type 2100; allowable pressure and temperature depend on the complete valve configuration and article number.",
         [
           {
-            "label": "دیتاشیت اختصاصی اکچویتور/شیر Type 2100",
+            "label": "صفحه رسمی Bürkert Type 2100 و لوازم یدکی",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/187068"
+          },
+          {
+            "label": "دیتاشیت رسمی Type 2100",
             "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
           },
           {
-            "label": "صفحه رسمی محصول Type 2100",
-            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/20092026"
+            "label": "دیتاشیت رسمی متعلقات اکچویتورهای Type 2XXX",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
           }
         ]
       ],
@@ -690,41 +694,45 @@
         "کیت آب‌بندی اکچویتور SET5 (اورینگ، پکینگ و آب‌بندها)",
         "SET5 Actuator Seal Kit (O-rings, Packing & Seals)",
         "https://www.burkert.com/var/buerkert/storage/images/4/4/2/4/7784244-14-eng-INT/36fa4c89434b-SET5_001_A.png",
-        "SET5 کیت سرویس آب‌بندی اکچویتور است و بر اساس سایز محرک می‌تواند شامل اورینگ‌ها، آب‌بند پیستون، وایپر/اسکرپر، رینگ‌های V شکل و سایر قطعات مصرفی آب‌بندی باشد. این کیت با قطعات تکی یکسان نیست و نباید به‌جای شماره فنی قطعه منفرد سفارش داده شود. Bürkert برای SET5 نسخه‌ها و شماره سفارش‌های متفاوت دارد.",
-        "SET5 is the actuator sealing service kit. Depending on actuator size and version, it can include O-rings, piston seal, wiper/scraper, V-rings and other sealing wear parts. This kit is a complete service set, not an individual spare part. Bürkert specifies different versions and order numbers.",
+        "تصویر واقعی و اختصاصی کیت SET5 از Bürkert است و قطعات آب‌بندی داخل بسته‌بندی و چیدمان قطعات را نشان می‌دهد. طبق راهنمای رسمی، SET5 مجموعه آب‌بندها و قطعات سایشی اکچویتور است؛ ترکیب دقیق و شماره سفارش به سایز و نسخه اکچویتور وابسته است.",
+        "Genuine Bürkert SET5 product image showing the sealing components. The official service manual defines SET5 as the actuator seal and wearing-parts set; exact contents and order number depend on actuator size and version.",
         "مرجع: Bürkert SET5؛ شماره سفارش وابسته به نوع محرک، قطر و نسخه شیر است. برای تطبیق از شماره آرتیکل/سریال استفاده شود.",
         "Reference: Bürkert SET5; order number depends on actuator type, diameter and valve version. Match by article/serial number.",
         [
           {
-            "label": "صفحه رسمی SET5 و مشخصات نسخه‌ها",
-            "url": "https://www.burkert.com/en/products/20000094"
+            "label": "صفحه رسمی SET5 – مجموعه آب‌بندی اکچویتور",
+            "url": "https://www.burkert.com/en/products/233591"
           },
           {
-            "label": "دستورالعمل رسمی تعویض مجموعه آب‌بندی اکچویتور",
-            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf?id=MAN0000000000000001000080125MLT#page=10"
+            "label": "صفحه رسمی Type SET5 و دستورالعمل‌های تعویض",
+            "url": "https://www.burkert.com/en/type/SET5"
           },
           {
-            "label": "فهرست رسمی قطعات موردنیاز و آب‌بندهای SET5",
-            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=10"
+            "label": "راهنمای رسمی سرویس Type 2000 – تعریف SET5",
+            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf?id=MAN0000000000000001000080125MLT#page=32"
           }
         ]
       ],
       [
         "کیت مجموعه نشیمن SET6 (دیسک متحرک، پین و آب‌بند)",
         "SET6 Valve Seat Kit (Swivel Plate, Pin & Seal)",
-        "https://cdn11.bigcommerce.com/s-8r7qx8yjia/images/stencil/1280x1280/products/31314/128587/20170608_084151434_iOS__08187.1591815114.jpg?c=1",
-        "SET6 مجموعه قطعات انتهای ساقه در بخش شیر است و طبق مستند رسمی Bürkert شامل صفحه/دیسک متحرک (Swivel Plate)، پین اتصال و آب‌بند مربوط است. این مدخل فقط کیت کامل SET6 را معرفی می‌کند؛ سیت/آب‌بند نشیمن به‌صورت مدخل مستقل پایین‌تر آمده است. جنس و اندازه قطعات باید با DN، جنس بدنه و شماره آرتیکل تطبیق داده شود.",
-        "SET6 is the valve-end replacement set. Bürkert documentation identifies the swivel plate, connecting pin and associated seal as its contents. This entry represents the complete SET6 kit; the seat seal is listed separately below. Match material and size to DN, body material and article number.",
+        "https://www.burkert.in/var/buerkert/storage/images/6/9/2/4/7784296-14-eng-INT/fb5fe2a325fd-SET6_001_A.png",
+        "تصویر واقعی و اختصاصی مجموعه SET6 از منبع تصویری Bürkert است: صفحه متحرک/دیسک، پین اتصال و قطعات آب‌بندی مجموعه دیده می‌شوند. طبق راهنمای رسمی Type 2000، Valve Set شامل swivel plate، pin و graphite seal است. SET6 را با کیت آب‌بندی اکچویتور SET5 اشتباه نگیرید.",
+        "Genuine Bürkert SET6 product image. The set contains the swivel plate, connecting pin and associated seal. Bürkert's Type 2000 service instructions define the valve set as swivel plate, pin and graphite seal. Do not confuse SET6 with the actuator seal kit SET5.",
         "مرجع: Bürkert SET6؛ اجزای کیت و شماره سفارش بر اساس DN، جنس بدنه و نوع آب‌بند متفاوت است.",
         "Reference: Bürkert SET6; kit components and order number vary by DN, body material and seal type.",
         [
           {
-            "label": "صفحه رسمی SET6 و تصویر مجموعه قطعات",
+            "label": "صفحه رسمی محصول SET6 و مشخصات قطعه",
             "url": "https://www.burkert.com/en/products/160737"
           },
           {
-            "label": "دستورالعمل رسمی SET6 و اجزای Valve Set",
+            "label": "راهنمای رسمی سرویس Type 2000 – تعریف و محل SET6",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf?id=MAN0000000000000001000080125MLT#page=32"
+          },
+          {
+            "label": "صفحه رسمی Type 2100 – مجموعه‌های SET5 و SET6",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/187068"
           }
         ]
       ],
@@ -777,19 +785,19 @@
       [
         "فنر برگشت اکچویتور Type 2000",
         "Type 2000 Actuator Return Spring",
-        "https://www.landefeld.de/shop/media/buerkert/produkte/set3_001_a.jpg",
-        "تصویر، عکس واقعی مجموعه قطعات یدکی Bürkert است که چند فنر برگشت در آن به‌صورت جداگانه دیده می‌شوند؛ این تصویر فنر تکی با شماره سفارش مشخص نیست. برای سفارش فنر تکی، سایز اکچویتور و شماره آرتیکل باید تطبیق داده شود.",
-        "This is a genuine photograph of a Bürkert spare-parts assortment in which several return springs are visible separately; it is not a single spring with a specific order number. Match actuator size and article number before ordering.",
+        "https://image.makewebcdn.com/makeweb/m_1920x0/yzgyRbwXM/Data_sheet/BURKERT_VALVES_2000_4.png",
+        "این تصویر نقشه/مقطع فنی شیر Type 2000 است و محل فنر داخلی اکچویتور را نشان می‌دهد؛ عکس محصول مستقل فنر نیست. آن را عمداً به‌عنوان نقشه فنی معرفی کرده‌ایم تا عکس مجموعه قطعات یا تصویر نامرتبط به‌جای فنر تکی نمایش داده نشود.",
+        "This is a technical cutaway drawing of the Type 2000 valve showing the internal actuator spring location; it is not a standalone spring product photograph. It is explicitly identified as a technical drawing rather than a misleading photo.",
         "مرجع: Type 2000؛ جنس فنر طبق مستندات سازنده استنلس استیل 1.4310؛ مشخصات دقیق تابع سایز و عملکرد است.",
         "Reference: Type 2000; manufacturer documentation specifies stainless steel 1.4310; exact specification depends on size and function.",
         [
           {
-            "label": "راهنمای سرویس رسمی Type 2000 – مجموعه فنر و محرک",
-            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf?id=MAN0000000000000001000080125MLT#page=6"
+            "label": "دیتاشیت Type 2000 – جدول مواد و اجزای مقطع",
+            "url": "https://www.burkert-valves.com/datasheets/2000-spec-sheet.pdf#page=7"
           },
           {
-            "label": "دیتاشیت رسمی Type 2000",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "راهنمای رسمی سرویس Type 2000 – فنر و اجزای اکچویتور",
+            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf?id=MAN0000000000000001000080125MLT#page=6"
           }
         ]
       ],
@@ -860,12 +868,12 @@
         "Select material according to valve model and process medium.",
         [
           {
-            "label": "صفحه رسمی SET6 و مجموعه قطعات نشیمن",
+            "label": "صفحه رسمی Bürkert SET6",
             "url": "https://www.burkert.com/en/products/160737"
           },
           {
-            "label": "راهنمای رسمی سرویس Type 2000 – Valve Set",
-            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf?id=MAN0000000000000001000080125MLT#page=32"
+            "label": "راهنمای رسمی Type 2000 INOX – نمایش جداگانه seat seal و اجزای آن",
+            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-manual-eu-en.pdf?id=MAN0000000000000001000355327END#page=17"
           }
         ]
       ]
