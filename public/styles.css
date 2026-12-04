@@ -351,3 +351,9 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
  .hero .hm-feature-foot{right:17px;font-size:8px;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.hero .hm-feature-banner:after,.hero .hm-feature-kicker i,.hero .hm-banner-hm{animation:none!important}}
+
+
+/* Keep only the direct-enquiry strip above the feature banner */
+.hero .hero-grid-banner-only{display:block;min-height:0;padding-top:18px;padding-bottom:0}
+.hero .hero-grid-banner-only .hero-copy{width:100%;max-width:none;display:flex;align-items:center;justify-content:center}
+.hero .hero-grid-banner-only .hero-note{margin:0 auto;max-width:max-content}
