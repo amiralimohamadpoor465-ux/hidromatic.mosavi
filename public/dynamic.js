@@ -42,7 +42,7 @@ const slides=[...document.querySelectorAll('.slide')];
  const img=s.querySelector('img');
  if(b.img&&img)img.src=/^https?:\\/\\//i.test(b.img)?b.img:'/'+b.img;
  if(img)img.alt='';
- const overlay=s.querySelector('.slide-text');if(overlay)overlay.hidden=true;
+ const overlay=s.querySelector('.slide-text');if(overlay)overlay.style.display='none';
  const link=b.link||'#catalog';
  s.style.cursor='pointer';s.setAttribute('role','link');s.setAttribute('tabindex','0');s.setAttribute('aria-label','مشاهده دسته محصولات');
  const go=()=>{if(/^https?:\\/\\//i.test(link))window.location.href=link;else window.location.hash=link.replace(/^#/,'')};
