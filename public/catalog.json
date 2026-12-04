@@ -649,15 +649,11 @@
         "Reference: Bürkert Type 2000; PA or PPS in specified configurations; dimensions and force depend on size and model.",
         [
           {
-            "label": "صفحه رسمی اکچویتور Type 2000",
-            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/214655"
-          },
-          {
-            "label": "دیتاشیت رسمی Type 2000",
+            "label": "دیتاشیت اختصاصی اکچویتور/شیر Type 2000",
             "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
           },
           {
-            "label": "صفحه رسمی عکس محصول Bürkert",
+            "label": "صفحه رسمی محصول و مشخصات Type 2000",
             "url": "https://www.burkert.com/en/type/2000"
           }
         ]
@@ -672,16 +668,12 @@
         "Reference: Bürkert Type 2100; allowable pressure and temperature depend on the complete valve configuration and article number.",
         [
           {
-            "label": "صفحه رسمی اکچویتور Type 2100",
-            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/20092026"
-          },
-          {
-            "label": "دیتاشیت رسمی Type 2100",
+            "label": "دیتاشیت اختصاصی اکچویتور/شیر Type 2100",
             "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
           },
           {
-            "label": "صفحه رسمی عکس محصول Bürkert",
-            "url": "https://www.burkert.com/en/type/2100"
+            "label": "صفحه رسمی محصول Type 2100",
+            "url": "https://www.burkert.com/en/products/process-and-control-valves/shut-off-valves-on-off/angle-seat-valves/pneumatic/20092026"
           }
         ]
       ],
@@ -695,16 +687,12 @@
         "Part reference: SET5; verify actuator size and valve serial/article number before ordering.",
         [
           {
-            "label": "Bürkert Type 2000 – اطلاعات SET5 و قطعات",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
-          },
-          {
-            "label": "Bürkert Type 2100 – مجموعه قطعات یدکی",
-            "url": "https://www.burkert.com/en/content/download/201298/file/MA2100-Replacement-EU-ML.pdf"
-          },
-          {
-            "label": "صفحه رسمی عکس محصول Bürkert",
+            "label": "صفحه رسمی قطعه SET5 – کیت پکینگ و آب‌بندی",
             "url": "https://www.burkert.com/en/products/20000094"
+          },
+          {
+            "label": "دستورالعمل رسمی تعویض Seal Set و پکینگ",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=15"
           }
         ]
       ],
@@ -718,16 +706,12 @@
         "Part reference: SET6; seal material and dimensions must match the body and process medium.",
         [
           {
-            "label": "Type 2000 – نقشه مقطع و اجزای داخلی",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
-          },
-          {
-            "label": "Type 2100 – دستورالعمل مجموعه Valve Set",
-            "url": "https://www.burkert.com/en/content/download/201298/file/MA2100-Replacement-EU-ML.pdf"
-          },
-          {
-            "label": "صفحه رسمی عکس محصول Bürkert",
+            "label": "صفحه رسمی قطعه SET6 – مجموعه سیت/دیسک",
             "url": "https://www.burkert.com/en/products/160737"
+          },
+          {
+            "label": "دستورالعمل رسمی تعویض Valve Set و اجزای نشیمن",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=37"
           }
         ]
       ],
@@ -741,20 +725,20 @@
         "References: Type 8691 and Type 8697; compatibility with actuator size and series is required.",
         [
           {
-            "label": "Type 2100 – بخش رسمی متعلقات و Control Head 8691",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
+            "label": "دیتاشیت اختصاصی Control Head Type 8691",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds8691-standard-eu-en.pdf?id=DTS0000000000000001000108578EN-"
           },
           {
-            "label": "Type 2000 – بخش رسمی نشانگر موقعیت 8697",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "دیتاشیت اختصاصی واحد کنترل Type 8697",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds8697-standard-eu-en.pdf"
           },
           {
-            "label": "کاتالوگ متعلقات اکچویتور Type 2XXX",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
-          },
-          {
-            "label": "صفحه رسمی عکس محصول Bürkert",
+            "label": "صفحه رسمی کنترل‌هد Type 8691",
             "url": "https://www.burkert.com/en/type/8691"
+          },
+          {
+            "label": "صفحه رسمی واحد کنترل Type 8697",
+            "url": "https://www.burkert.com/en/type/8697"
           }
         ]
       ],
@@ -768,15 +752,11 @@
         "References: Type 8691/8697; verify output, sensor type and ingress protection for the selected version.",
         [
           {
-            "label": "Bürkert Type 2XXX – کاتالوگ رسمی متعلقات",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2xxx-accessories-eu-en.pdf"
+            "label": "دیتاشیت اختصاصی فیدبک موقعیت Type 1060",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds1060-standard-eu-en.pdf?id=DTS0000000000000001000282018ENC"
           },
           {
-            "label": "دیتاشیت Type 2100 – متعلقات موقعیت",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2100-standard-eu-en.pdf?id=DTS0000000000000001000496323ENR"
-          },
-          {
-            "label": "صفحه رسمی عکس محصول Bürkert",
+            "label": "صفحه رسمی Type 1060",
             "url": "https://www.burkert.com/en/type/1060"
           }
         ]
@@ -791,12 +771,12 @@
         "Type 2000; dimensions and preload depend on actuator size.",
         [
           {
-            "label": "دیتاشیت رسمی و نقشه مقطع",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "راهنمای سرویس رسمی اکچویتور Type 2000 – فنر و مجموعه محرک",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=6"
           },
           {
-            "label": "دستورالعمل سرویس",
-            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf"
+            "label": "دیتاشیت فنی Type 2000 برای تطبیق سایز محرک",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
           }
         ]
       ],
@@ -810,12 +790,12 @@
         "Length and thread depend on valve size and version.",
         [
           {
-            "label": "دیتاشیت رسمی – مشخصات ساقه",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "راهنمای رسمی بازکردن و تعویض ساقه Type 2000",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=16"
           },
           {
-            "label": "راهنمای تعویض قطعات",
-            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-replacement-eu-en.pdf2"
+            "label": "دیتاشیت Type 2000 – ساختار ساقه و محرک",
+            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
           }
         ]
       ],
@@ -829,12 +809,12 @@
         "Match packing type and dimensions to actuator size.",
         [
           {
-            "label": "دیتاشیت رسمی – Packing gland",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "صفحه رسمی SET5 – پکینگ ساقه",
+            "url": "https://www.burkert.com/en/products/20000094"
           },
           {
-            "label": "دستورالعمل رسمی تعویض Seal Set",
-            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf"
+            "label": "راهنمای اختصاصی تعویض Packing Gland",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=15"
           }
         ]
       ],
@@ -848,12 +828,12 @@
         "Seal material may be NBR/FKM by configuration; dimensions depend on actuator size.",
         [
           {
-            "label": "دستورالعمل رسمی سرویس – O-ring و Piston Seal",
-            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf"
+            "label": "راهنمای سرویس Type 2000 – اورینگ و آب‌بند پیستون",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=17"
           },
           {
-            "label": "دیتاشیت رسمی Type 2000",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "صفحه رسمی خانواده Type 2000",
+            "url": "https://www.burkert.com/en/type/2000"
           }
         ]
       ],
@@ -867,12 +847,12 @@
         "Select material according to valve model and process medium.",
         [
           {
-            "label": "دیتاشیت رسمی – Seat seal materials",
-            "url": "https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY"
+            "label": "صفحه رسمی SET6 – آب‌بند نشیمن و مجموعه دیسک",
+            "url": "https://www.burkert.com/en/products/160737"
           },
           {
-            "label": "راهنمای رسمی Valve Set و اجزای نشیمن",
-            "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-manual-eu-en.pdf?id=MAN0000000000000001000355327END"
+            "label": "راهنمای اختصاصی تعویض Valve Seat و Swivel Plate",
+            "url": "https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf#page=37"
           }
         ]
       ]
