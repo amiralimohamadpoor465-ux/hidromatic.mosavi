@@ -50,7 +50,9 @@ if(!document.querySelector('#hmFloatingWhatsApp')){
 const slides=[...document.querySelectorAll('.slide')];
 const bannerNames=['واحدهای مراقبت هوا','جک‌ها و سیلندرهای پنوماتیک','شیرهای پنوماتیک','پاورپک و تجهیزات هیدرولیک'];
 const bannerLinks=['#group-air','#group-cylinders','#group-valves','#hydraulic-equipment'];
+const previousBannerLinks=['#group-air','#group-cylinders','#catalog','#catalog'];
 (S.banners||[]).slice(0,4).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
+ if(!b.link||b.link===previousBannerLinks[i])b.link=bannerLinks[i];
  const img=s.querySelector('img');
  if(b.img&&img)img.src=/^https?:\/\//i.test(b.img)?b.img:'/'+b.img;
  if(img)img.alt='';
