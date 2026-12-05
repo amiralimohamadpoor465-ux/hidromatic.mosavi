@@ -1,6 +1,16 @@
 /* Loads admin-managed data (status, prices, images, banners, jack details) on top of app.js */
 (async function(){
-let S;try{const r=await fetch('/api/site');if(!r.ok)return;S=await r.json()}catch(e){return}
+let S;
+try{const r=await fetch('/api/site',{cache:'no-store'});if(r.ok)S=await r.json()}catch(e){}
+if(!S){
+ try{
+  const r=await fetch('/catalog.json');if(!r.ok)throw new Error('catalog unavailable');
+  const C=await r.json();
+  S={cx:C.map(c=>({id:c.id,fa:c.fa,en:c.en,faDesc:c.faDesc,enDesc:c.enDesc,img:c.cover?'assets/products/'+c.cover:'',group:c.group||(c.id==='hydraulic'?'تجهیزات هیدرولیک':'تجهیزات پنوماتیک'),groupEn:c.groupEn||(c.id==='hydraulic'?'Hydraulic Equipment':'Pneumatic Equipment'),hidden:false})),
+     ex:C.flatMap(c=>(c.items||[]).map((it,i)=>({key:c.id+'-'+i,cat:c.id,fa:it[0],en:it[1],img:it[2]?(String(it[2]).startsWith('http')?it[2]:'assets/products/'+it[2]):'',faD:it[3],enD:it[4],faS:it[5],enS:it[6]}))),
+     ov:{},det:{},co:{},banners:[],settings:{phone:'09153176755',whatsapp:'989153176755'},catalogs:[]};
+ }catch(e){console.error('Site catalogue fallback failed',e);return}
+}
 try{const cr=await fetch('/tork-catalog.json');if(cr.ok){const C=await cr.json();const sourceSections=new Map((C.cx||[]).map(x=>[x.id,x.section||x.group||'اتصالات و لوازم هیدرولیک']));S.cx=[...(S.cx||[]),...(C.cx||[]).filter(x=>!(S.cx||[]).some(y=>y.id===x.id))].map(x=>{const section=sourceSections.get(x.id)||x.section;if(x.group==='تجهیزات هیدرولیک'||sourceSections.has(x.id))return {...x,group:'تجهیزات هیدرولیک',groupEn:'Hydraulic Equipment',section:section||'اتصالات و لوازم هیدرولیک',hidden:x.hidden===true};return x});S.ex=[...(S.ex||[]),...(C.ex||[]).filter(x=>!(S.ex||[]).some(y=>y.key===x.key))];S.det={...(C.det||{}),...(S.det||{})};S.catalogs=[...(S.catalogs||[]),...(C.catalogs||[])]}}catch(e){console.warn('Tork catalogue is not available yet',e)}
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EN_TERMS=[
@@ -38,16 +48,15 @@ if(!document.querySelector('#hmFloatingWhatsApp')){
 }
 /* Four image-only homepage banners, managed from the admin panel */
 const slides=[...document.querySelectorAll('.slide')];
+const bannerNames=['واحدهای مراقبت هوا','جک‌ها و سیلندرهای پنوماتیک','شیرهای پنوماتیک','پاورپک و تجهیزات هیدرولیک'];
+const bannerLinks=['#group-air','#group-cylinders','#group-valves','#hydraulic-equipment'];
 (S.banners||[]).slice(0,4).forEach((b,i)=>{const s=slides[i];if(!s||!b)return;
  const img=s.querySelector('img');
  if(b.img&&img)img.src=/^https?:\/\//i.test(b.img)?b.img:'/'+b.img;
  if(img)img.alt='';
- const overlay=s.querySelector('.slide-text');if(overlay)overlay.style.display='none';
- const link=b.link||'#catalog';
- s.style.cursor='pointer';s.setAttribute('role','link');s.setAttribute('tabindex','0');s.setAttribute('aria-label','مشاهده دسته محصولات');
- const go=()=>{if(/^https?:\/\//i.test(link))window.location.href=link;else window.location.hash=link.replace(/^#/,'')};
- s.addEventListener('click',e=>{if(e.target.closest('button'))return;go()});
- s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+ const overlay=s.querySelector('.slide-text');if(overlay)overlay.remove();
+ const link=b.link||bannerLinks[i];
+ s.href=link;s.style.cursor='pointer';s.setAttribute('aria-label',bannerNames[i]);
 });
 /* categories: hide/rename base ones, add new ones */
 cats.length=0;
