@@ -372,3 +372,12 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 .slider .slide img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#07182c!important}
 .slider .slide-text,.slider .sl-nav,.slider .dots,.slider button{display:none!important}
 @media(max-width:700px){.slider{height:clamp(170px,56vw,340px)!important}.slider .slide img{object-fit:contain!important}}
+
+
+/* Reliable site-wide scroll reveals: avoid entrance keyframes overriding reveal state. */
+.reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.72,.25,1);will-change:opacity,transform}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.reveal.product-card{animation:none!important}
+.reveal.product-card.is-visible:hover{transform:translate3d(0,-6px,0)}
+.category-card.reveal{transition-delay:var(--reveal-delay,0ms)}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.is-visible,.reveal.product-card,.reveal.product-card.is-visible:hover{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;will-change:auto}}
