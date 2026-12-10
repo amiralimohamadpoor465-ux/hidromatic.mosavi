@@ -64,7 +64,7 @@ const previousBannerLinks=['#group-air','#group-cylinders','#catalog','#catalog'
 cats.length=0;
 const CO=S.co||{};
 for(let i=cats.length-1;i>=0;i--){const c=cats[i],o=CO[c.id];if(!o)continue;if(o.hidden){cats.splice(i,1);continue}if(o.fa)c.fa=E(o.fa);if(o.en)c.en=E(o.en);if(o.faDesc)c.faDesc=E(o.faDesc);if(o.enDesc)c.enDesc=E(o.enDesc);if(o.img)c.cover=IMG(o.img)}
-(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:toPersian(x.fa||x.id,x.fa||x.id),en:toEnglish(x.en||x.fa||x.id,'Hydraulic equipment'),faDesc:toPersian(x.faDesc,x.faDesc),enDesc:E(x.enDesc||x.faDesc),group:E(x.group||''),groupEn:toEnglish(x.groupEn||x.group,'Hydraulic Equipment'),cover:x.img?(x.img.startsWith('http')?x.img:IMG(x.img)) :'hydraulic.jpg',items:[]})});
+(S.cx||[]).forEach(x=>{if(x.hidden||cats.some(c=>c.id===x.id))return;cats.push({id:x.id,fa:toPersian(x.fa||x.id,x.fa||x.id),en:toEnglish(x.en||x.fa||x.id,'Hydraulic equipment'),faDesc:toPersian(x.faDesc,x.faDesc),enDesc:E(x.enDesc||x.faDesc),group:E(x.group||''),groupEn:toEnglish(x.groupEn||x.group,'Hydraulic Equipment'),cover:x.img?(x.img.startsWith('http')?x.img:IMG(x.img)) :'hydraulic.jpg',section:x.section||'',sortOrder:Number.isFinite(Number(x.sortOrder))?Number(x.sortOrder):undefined,items:[]})});
 /* items */
 const find=k=>{for(const c of cats){const it=c.items.find(x=>x[1]===k);if(it)return[c,it]}return[]};
 Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
@@ -77,7 +77,8 @@ Object.entries(S.ov||{}).forEach(([k,o])=>{const [c,it]=find(k);if(!it)return;
 for(let i=cats.length-1;i>=0;i--)if(!cats[i].items.length)cats.splice(i,1);
 const pneumaticOrder=['cylinders','air','valves','fittings','tubes','couplings','accessories'];
 const hydraulicOrder=['شیرها و کنترل جریان','اتصالات و لوازم هیدرولیک','پاور یونیت و مدیریت روغن','قطعات جک و سیلندر'];
-cats.sort((a,b)=>{const ap=a.group==='تجهیزات پنوماتیک'?0:1,bp=b.group==='تجهیزات پنوماتیک'?0:1;if(ap!==bp)return ap-bp;if(!ap)return pneumaticOrder.indexOf(a.id)-pneumaticOrder.indexOf(b.id);const as=hydraulicOrder.indexOf(a.section||''),bs=hydraulicOrder.indexOf(b.section||'');if(as!==bs)return (as<0?99:as)-(bs<0?99:bs);return String(a.fa).localeCompare(String(b.fa),'fa')});
+const orderOf=c=>Number.isFinite(Number(c.sortOrder))?Number(c.sortOrder):(c.group==='تجهیزات پنوماتیک'?(pneumaticOrder.includes(c.id)?pneumaticOrder.indexOf(c.id)*10:900):(hydraulicOrder.includes(c.section||'')?hydraulicOrder.indexOf(c.section)*100:500));
+cats.sort((a,b)=>{const rank=x=>x.group==='تجهیزات پنوماتیک'?0:x.group==='تجهیزات هیدرولیک'?1:2;return rank(a)-rank(b)||orderOf(a)-orderOf(b)||String(a.fa).localeCompare(String(b.fa),'fa')});
 const keyOf=it=>it.key||it[1];
 const badge=k=>{const m=meta[k];if(!m||!m.status)return'';const en=lang==='en';return`<span class="hm-st hm-${m.status}">${ST[m.status][en?1:0]}</span>`};
 const price=k=>{const m=meta[k];if(!m)return'';let h='';if(m.status==='sale'&&m.salePrice)h=(m.price?`<s>${E(m.price)}</s> `:'')+`<b>${E(m.salePrice)}</b>`;else if(m.price)h=`<b>${E(m.price)}</b>`;return h?`<div class="hm-pr">${h}</div>`:''};
