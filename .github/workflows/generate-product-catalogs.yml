@@ -61,5 +61,6 @@ jobs:
             echo "Product PDFs and images are already up to date."
           else
             git commit -m "ساخت کاتالوگ PDF اختصاصی برای تمام محصولات هیدروماتیک موسوی"
+            git pull --rebase origin main
             git push origin main
           fi
