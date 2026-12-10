@@ -26,7 +26,7 @@ const toPersian=(value,fallback)=>{let s=String(value||'');for(const [en,fa] of 
 const modelOf=x=>{const m=String(x.fa||'').match(/[A-Z0-9][A-Z0-9/-]{1,}/g);return m?m.slice(0,2).join(' '):'';
 };
 
-const IMG=p=>'../../'+p; /* P + '../../img/ID' -> /img/ID */
+const IMG=p=>/^https?:\/\//i.test(String(p||''))?String(p):'../../'+p; /* P + '../../img/ID' -> /img/ID */
 const ST={instock:['موجود در انبار','In stock'],sale:['حراج','On sale']};
 const meta={}; /* key -> {status,price,salePrice} */
 /* settings */
