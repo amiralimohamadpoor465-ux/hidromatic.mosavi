@@ -37,7 +37,16 @@ function imgWire(box,o,redraw){box.querySelector('.fi').onchange=async e=>{const
 const F=(o,k,l,t,ph)=>`<label>${l}</label>${t?`<textarea data-k="${k}" placeholder="${E(ph||'')}">${E(Array.isArray(o[k])?o[k].join('\n'):o[k])}</textarea>`:`<input data-k="${k}" value="${E(o[k])}" placeholder="${E(ph||'')}">`}`;
 function wire(box,o){box.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{const k=el.dataset.k;o[k]=Array.isArray(o[k])?el.value.split('\n').map(x=>x.trim()).filter(Boolean):el.value;dirty=true})}
 /* ---- products ---- */
-function allCats(){return SITE.cx.map(c=>({id:c.id,fa:c.fa||c.id,items:[],group:c.group||'تجهیزات هیدرولیک',groupEn:c.groupEn||'Hydraulic Equipment',cx:c}))}
+function categoryOrder(c){
+ if(Number.isFinite(Number(c.sortOrder)))return Number(c.sortOrder);
+ const p=['cylinders','air','valves','fittings','tubes','couplings','accessories'];
+ const h=['شیرها و کنترل جریان','اتصالات و لوازم هیدرولیک','پاور یونیت و مدیریت روغن','قطعات جک و سیلندر'];
+ if(c.group==='تجهیزات پنوماتیک')return p.includes(c.id)?p.indexOf(c.id)*10:900;
+ if(c.group==='تجهیزات هیدرولیک')return h.includes(c.section)?h.indexOf(c.section)*100:500;
+ return 9999;
+}
+function groupOrder(g){return g==='تجهیزات پنوماتیک'?0:g==='تجهیزات هیدرولیک'?1:2}
+function allCats(){return SITE.cx.map(c=>({id:c.id,fa:c.fa||c.id,items:[],group:c.group||'تجهیزات هیدرولیک',groupEn:c.groupEn||'Hydraulic Equipment',section:c.section||'',sortOrder:c.sortOrder,cx:c}))}
 function categoryOptions(selected){const groups=new Map();allCats().filter(c=>!isHid(c)).forEach(c=>{const g=c.group||'سایر تجهیزات';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(c)});return [...groups].map(([g,items])=>'<optgroup label="'+E(g)+'">'+items.map(c=>'<option value="'+E(c.id)+'" '+(c.id===selected?'selected':'')+'>'+E((c.base&&(SITE.co[c.id]||{}).fa)||c.fa)+'</option>').join('')+'</optgroup>').join('')}
 const isHid=c=>c.base?!!(SITE.co[c.id]||{}).hidden:!!c.cx.hidden;
 function items(){const c=allCats().find(x=>x.id===cat)||allCats()[0];const base=c.items.map(it=>({key:it[1],base:it,ex:false}));const ex=SITE.ex.filter(x=>x.cat===cat).map(x=>({key:x.key,ex:x}));return base.concat(ex)}
@@ -62,13 +71,28 @@ imgWire(box,o,()=>edit());pdfWire(box,o,()=>edit());
 if(!x.ex)$('#hdbtn').onclick=()=>{if(confirm('این محصول از سایت حذف شود؟')){o.hidden=true;dirty=true;cur=null;prods();toast('حذف شد؛ ذخیره و انتشار را بزنید')}};
 if(x.ex)$('#dl').onclick=()=>{if(confirm('این محصول از سایت مخفی شود؟')){x.ex.hidden=true;dirty=true;cur=null;prods()}};box.scrollIntoView({behavior:'smooth'})}
 /* ---- categories ---- */
-function catTab(){const L=allCats(),act=L.filter(c=>!isHid(c)),del=L.filter(isHid),nm=c=>E((c.base&&(SITE.co[c.id]||{}).fa)||c.fa);$('#pn').innerHTML=`<div class="card"><b>دسته‌بندی‌های سایت</b>${act.map(c=>`<div class="li"><span>${nm(c)} <small>— ${E(c.group||'بدون گروه مادر')}</small></span><span><button class="btn p" data-ce="${c.id}">ویرایش</button> <button class="btn" data-cp="${c.id}">زیرگروه‌ها</button> <button class="btn r" data-cd="${c.id}">حذف دسته</button></span></div>`).join('')}<div class="row"><button class="btn g" id="nc">+ دسته جدید</button></div></div>${del.length?`<div class="card"><b>دسته‌های حذف‌شده</b><br><small>این‌ها روی سایت نیستند. با «بازگردانی» دوباره نمایش داده می‌شوند.</small>${del.map(c=>`<div class="li"><span>${nm(c)}</span><span><button class="btn g" data-cr="${c.id}">بازگردانی</button></span></div>`).join('')}</div>`:''}<div id="ed"></div>`;
-const get=id=>L.find(c=>c.id===id);
-document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{cat=b.dataset.cp;tab='p';cur=null;panel()});
-document.querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>catEdit(get(b.dataset.ce)));
-document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>catDel(get(b.dataset.cd)));
-document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{const c=get(b.dataset.cr);if(c.base){SITE.co[c.id]=SITE.co[c.id]||{};SITE.co[c.id].hidden=false}else c.cx.hidden=false;dirty=true;catTab();toast('بازگردانی شد؛ ذخیره و انتشار را بزنید')});
-$('#nc').onclick=()=>{const x={id:'c'+Math.random().toString(36).slice(2,8),fa:'دسته جدید',en:'',faDesc:'',enDesc:'',group:'تجهیزات جدید',groupEn:'New Equipment',img:'',hidden:false};SITE.cx.push(x);dirty=true;catTab();catEdit({id:x.id,fa:x.fa,items:[],cx:x})}}
+function catTab(){
+ const L=allCats(),act=L.filter(c=>!isHid(c)).sort((a,b)=>groupOrder(a.group)-groupOrder(b.group)||categoryOrder(a)-categoryOrder(b)||a.fa.localeCompare(b.fa,'fa')),del=L.filter(isHid),nm=c=>E((c.base&&(SITE.co[c.id]||{}).fa)||c.fa);
+ const groups=[...new Set(act.map(c=>c.group||'سایر تجهیزات'))];
+ $('#pn').innerHTML=groups.map(g=>'<div class="card"><b>'+E(g)+'</b><small>ترتیب نمایش این دسته‌ها از همین‌جا قابل تغییر است.</small>'+act.filter(c=>(c.group||'سایر تجهیزات')===g).map(c=>'<div class="li"><span>'+nm(c)+' <small>— '+E(c.section||'')+'</small></span><span><button class="btn" data-up="'+E(c.id)+'" title="انتقال به بالا">↑</button> <button class="btn" data-down="'+E(c.id)+'" title="انتقال به پایین">↓</button> <button class="btn p" data-ce="'+E(c.id)+'">ویرایش</button> <button class="btn" data-cp="'+E(c.id)+'">زیرگروه‌ها</button> <button class="btn r" data-cd="'+E(c.id)+'">حذف دسته</button></span></div>').join('')+'</div>').join('')+'<div class="row"><button class="btn g" id="nc">+ دسته جدید</button></div>'+ (del.length?'<div class="card"><b>دسته‌های حذف‌شده</b><br><small>این‌ها روی سایت نیستند. با «بازگردانی» دوباره نمایش داده می‌شوند.</small>'+del.map(c=>'<div class="li"><span>'+nm(c)+'</span><span><button class="btn g" data-cr="'+E(c.id)+'">بازگردانی</button></span></div>').join('')+'</div>':'')+'<div id="ed"></div>';
+ const get=id=>L.find(c=>c.id===id);
+ const move=(id,delta)=>{
+  const current=get(id);if(!current)return;
+  const siblings=act.filter(c=>(c.group||'سایر تجهیزات')===(current.group||'سایر تجهیزات'));
+  const idx=siblings.findIndex(c=>c.id===id),next=idx+delta;
+  if(next<0||next>=siblings.length)return;
+  const ordered=siblings.slice();[ordered[idx],ordered[next]]=[ordered[next],ordered[idx]];
+  ordered.forEach((c,i)=>{c.cx.sortOrder=(i+1)*10});
+  dirty=true;catTab();toast('اولویت دسته‌ها تغییر کرد؛ برای ثبت نهایی «ذخیره و انتشار» را بزنید');
+ };
+ document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>move(b.dataset.up,-1));
+ document.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>move(b.dataset.down,1));
+ document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{cat=b.dataset.cp;tab='p';cur=null;panel()});
+ document.querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>catEdit(get(b.dataset.ce)));
+ document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>catDel(get(b.dataset.cd)));
+ document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{const c=get(b.dataset.cr);if(c.base){SITE.co[c.id]=SITE.co[c.id]||{};SITE.co[c.id].hidden=false}else c.cx.hidden=false;dirty=true;catTab();toast('بازگردانی شد؛ ذخیره و انتشار را بزنید')});
+ $('#nc').onclick=()=>{const x={id:'c'+Math.random().toString(36).slice(2,8),fa:'دسته جدید',en:'',faDesc:'',enDesc:'',group:'تجهیزات جدید',groupEn:'New Equipment',img:'',hidden:false,sortOrder:9999};SITE.cx.push(x);dirty=true;catTab();catEdit({id:x.id,fa:x.fa,items:[],cx:x})};
+}
 function catDel(c){const n=(c.base&&(SITE.co[c.id]||{}).fa)||c.fa;if(!confirm('دسته «'+n+'» از سایت حذف شود؟'))return;
 if(c.base){SITE.co[c.id]=SITE.co[c.id]||{};SITE.co[c.id].hidden=true}else{c.cx.hidden=true}
 if(cat===c.id)cat=CAT.find(z=>!(SITE.co[z.id]||{}).hidden&&z.id!==c.id)?.id||CAT[0].id;dirty=true;catTab();toast('دسته حذف شد؛ ذخیره و انتشار را بزنید')}
