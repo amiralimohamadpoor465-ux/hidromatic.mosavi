@@ -80,6 +80,8 @@ const hydraulicOrder=['شیرها و کنترل جریان','اتصالات و �
 const orderOf=c=>Number.isFinite(Number(c.sortOrder))?Number(c.sortOrder):(c.group==='تجهیزات پنوماتیک'?(pneumaticOrder.includes(c.id)?pneumaticOrder.indexOf(c.id)*10:900):(hydraulicOrder.includes(c.section||'')?hydraulicOrder.indexOf(c.section)*100:500));
 cats.sort((a,b)=>{const rank=x=>x.group==='تجهیزات پنوماتیک'?0:x.group==='تجهیزات هیدرولیک'?1:2;return rank(a)-rank(b)||orderOf(a)-orderOf(b)||String(a.fa).localeCompare(String(b.fa),'fa')});
 const keyOf=it=>it.key||it[1];
+/* Apply administrator-defined product priority without changing the product/category inventory. */
+cats.forEach(c=>c.items.sort((a,b)=>{const ao=Number((meta[keyOf(a)]||{}).sortOrder),bo=Number((meta[keyOf(b)]||{}).sortOrder);const av=Number.isFinite(ao)&&ao>=0?ao:Number.MAX_SAFE_INTEGER,bv=Number.isFinite(bo)&&bo>=0?bo:Number.MAX_SAFE_INTEGER;return av-bv}));
 const badge=k=>{const m=meta[k];if(!m||!m.status)return'';const en=lang==='en';return`<span class="hm-st hm-${m.status}">${ST[m.status][en?1:0]}</span>`};
 const price=k=>{const m=meta[k];if(!m)return'';let h='';if(m.status==='sale'&&m.salePrice)h=(m.price?`<s>${E(m.price)}</s> `:'')+`<b>${E(m.salePrice)}</b>`;else if(m.price)h=`<b>${E(m.price)}</b>`;return h?`<div class="hm-pr">${h}</div>`:''};
 /* wrap render */
