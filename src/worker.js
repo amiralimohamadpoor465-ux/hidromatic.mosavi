@@ -95,6 +95,7 @@ function clean(s){
   salePrice:str(x?.salePrice,40),
   img:img(x?.img),
   pdf:pdfp(x?.pdf),
+  catalogPdf:pdfp(x?.catalogPdf),
   hidden:!!x?.hidden,
   fa:str(x?.fa,120),
   en:str(x?.en,120),
