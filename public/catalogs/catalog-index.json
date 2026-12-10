@@ -1,6 +1,6 @@
 {
   "brand": "هیدروماتیک موسوی",
-  "generatedAt": "2026-12-10T20:37:49.099Z",
+  "generatedAt": "2026-12-10T20:41:03.362Z",
   "total": 235,
   "hydraulic": 162,
   "products": [
@@ -93,28 +93,28 @@
       "title": "شیر یک‌طرفه پنوماتیک",
       "category": "شیرهای پنوماتیک",
       "pdf": "/catalogs/products/valves-7.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "valves-8",
       "title": "شیر وکیوم پنوماتیک",
       "category": "شیرهای پنوماتیک",
       "pdf": "/catalogs/products/valves-8.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "valves-9",
       "title": "شیر ۲/۲ راهه بخار استیل",
       "category": "شیرهای پنوماتیک",
       "pdf": "/catalogs/products/valves-9.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "valves-10",
       "title": "شیر پروانه‌ای پنوماتیک",
       "category": "شیرهای پنوماتیک",
       "pdf": "/catalogs/products/valves-10.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "valves-11",
@@ -352,21 +352,21 @@
       "title": "چشمی جک پنوماتیک",
       "category": "لوازم جانبی",
       "pdf": "/catalogs/products/accessories-4.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "accessories-5",
       "title": "دوشاخه ساده جک پنوماتیک",
       "category": "لوازم جانبی",
       "pdf": "/catalogs/products/accessories-5.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "accessories-6",
       "title": "دوشاخه کلیپسی جک پنوماتیک",
       "category": "لوازم جانبی",
       "pdf": "/catalogs/products/accessories-6.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "accessories-7",
@@ -380,42 +380,42 @@
       "title": "اکچویتور پنوماتیک انگل ولو Type 2000",
       "category": "انگل ولو، اکچویتورها و قطعات",
       "pdf": "/catalogs/products/angle-actuators-0.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "angle-actuators-1",
       "title": "اکچویتور پنوماتیک انگل ولو Type 2100",
       "category": "انگل ولو، اکچویتورها و قطعات",
       "pdf": "/catalogs/products/angle-actuators-1.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "angle-actuators-2",
       "title": "کیت آب‌بندی اکچویتور SET5 (اورینگ، پکینگ و آب‌بندها)",
       "category": "انگل ولو، اکچویتورها و قطعات",
       "pdf": "/catalogs/products/angle-actuators-2.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "angle-actuators-3",
       "title": "کیت مجموعه نشیمن SET6 (دیسک متحرک، پین و آب‌بند)",
       "category": "انگل ولو، اکچویتورها و قطعات",
       "pdf": "/catalogs/products/angle-actuators-3.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "angle-actuators-4",
       "title": "هد کنترلی و شیر پایلوت اکچویتور",
       "category": "انگل ولو، اکچویتورها و قطعات",
       "pdf": "/catalogs/products/angle-actuators-4.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "angle-actuators-5",
       "title": "نشانگر موقعیت و فیدبک الکتریکی",
       "category": "انگل ولو، اکچویتورها و قطعات",
       "pdf": "/catalogs/products/angle-actuators-5.pdf",
-      "hasImage": false
+      "hasImage": true
     },
     {
       "key": "angle-actuators-6",
