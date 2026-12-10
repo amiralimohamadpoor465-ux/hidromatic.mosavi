@@ -1,0 +1,65 @@
+name: Build local Hidromatic Mosavi product PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/catalog.json
+      - public/tork-catalog.json
+      - src/seed.js
+      - scripts/generate-product-catalogs.mjs
+      - .github/workflows/generate-product-catalogs.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hm-local-product-catalogs
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Persian font and Chromium PDF engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          npm install --no-save puppeteer
+      - name: Generate a local HM PDF for every product
+        run: node scripts/generate-product-catalogs.mjs
+      - name: Verify local files and catalogue coverage
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import seed from './src/seed.js';
+          const cats=JSON.parse(fs.readFileSync('public/catalog.json','utf8'));
+          const tork=JSON.parse(fs.readFileSync('public/tork-catalog.json','utf8'));
+          const index=JSON.parse(fs.readFileSync('public/catalogs/catalog-index.json','utf8'));
+          const expected=cats.reduce((n,c)=>n+(c.items||[]).length,0)+(seed.ex||[]).length+(tork.ex||[]).length;
+          if(index.total!==expected)throw new Error('PDF index count mismatch: '+index.total+'/'+expected);
+          if((tork.ex||[]).length!==162)throw new Error('Hydraulic catalogue must contain 162 products.');
+          for(const p of index.products){
+            const f=path.join('public',p.pdf.replace(/^\//,''));
+            if(!fs.existsSync(f))throw new Error('Missing product PDF: '+f);
+            const b=fs.readFileSync(f);
+            if(b.length<1000||b.subarray(0,5).toString()!=='%PDF-')throw new Error('Invalid PDF: '+f);
+          }
+          for(const c of cats)for(const it of c.items||[])if(/^https?:/i.test(it[2]||''))throw new Error('External image URL remains in public/catalog.json: '+it[0]);
+          console.log('Verified '+index.total+' locally hosted product PDFs and local legacy product images.');
+          NODE
+      - name: Commit generated PDFs and localized product images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/catalog.json public/catalogs/products public/catalogs/catalog-index.json
+          if git diff --cached --quiet; then
+            echo "Product PDFs and images are already up to date."
+          else
+            git commit -m "ساخت کاتالوگ PDF اختصاصی برای تمام محصولات هیدروماتیک موسوی"
+            git push origin main
+          fi

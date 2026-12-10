@@ -85,7 +85,7 @@ cats.forEach(c=>c.items.sort((a,b)=>{const ao=Number((meta[keyOf(a)]||{}).sortOr
 const badge=k=>{const m=meta[k];if(!m||!m.status)return'';const en=lang==='en';return`<span class="hm-st hm-${m.status}">${ST[m.status][en?1:0]}</span>`};
 const price=k=>{const m=meta[k];if(!m)return'';let h='';if(m.status==='sale'&&m.salePrice)h=(m.price?`<s>${E(m.price)}</s> `:'')+`<b>${E(m.salePrice)}</b>`;else if(m.price)h=`<b>${E(m.price)}</b>`;return h?`<div class="hm-pr">${h}</div>`:''};
 /* wrap render */
-const _rc=renderCatalog;renderCatalog=function(){_rc();document.querySelectorAll('.product-card').forEach(card=>{const c=cats.find(x=>x.id===card.dataset.c),it=c&&c.items[+card.dataset.j];if(!it)return;const k=keyOf(it);const x=(S.ex||[]).find(z=>z.key===k);const im=card.querySelector('.product-image-wrap img');if(im&&x&&x.img&&/^https:\/\//i.test(x.img)&&x.cat!=='angle-actuators')im.src='/img/catalog/'+encodeURIComponent(k);
+const _rc=renderCatalog;renderCatalog=function(){_rc();document.querySelectorAll('.product-card').forEach(card=>{const c=cats.find(x=>x.id===card.dataset.c),it=c&&c.items[+card.dataset.j];if(!it)return;const k=keyOf(it);const pdfSlug=String(k).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');const pdfAnchor=card.querySelector('.product-more');if(pdfAnchor&&!card.querySelector('.hm-product-catalog-pdf'))pdfAnchor.insertAdjacentHTML('afterend','<a class="product-quote hm-product-catalog-pdf" href="/catalogs/products/'+E(pdfSlug)+'.pdf" target="_blank" rel="noopener"><span>'+(lang==='en'?'Product catalogue PDF':'کاتالوگ اختصاصی PDF')+'</span><b>↓</b></a>');const x=(S.ex||[]).find(z=>z.key===k);const im=card.querySelector('.product-image-wrap img');if(im&&x&&x.img&&/^https:\/\//i.test(x.img)&&x.cat!=='angle-actuators')im.src='/img/catalog/'+encodeURIComponent(k);
  const w=card.querySelector('.product-image-wrap');if(w&&!w.querySelector('.hm-st'))w.insertAdjacentHTML('afterbegin',badge(k));
  const t=card.querySelector('.product-title');if(t&&!card.querySelector('.hm-pr'))t.insertAdjacentHTML('afterend',price(k));
  const call=card.querySelector('a.product-call');if(call)call.href='tel:'+ph;const invoiceBtn=card.querySelector('a.hm-invoice');if(invoiceBtn){invoiceBtn.href=waHref?waHref+'?text='+encodeURIComponent((lang==='en'?'Please issue an official invoice for our company for ':'لطفاً برای شرکت ما فاکتور رسمی بابت محصول ')+it[lang==='en'?1:0]):'#contact';invoiceBtn.target=waHref?'_blank':'_self';invoiceBtn.rel='noopener';}const waBtn=card.querySelector('a.product-whatsapp');if(waBtn){if(waHref)waBtn.href=waHref+'?text='+encodeURIComponent((lang==='en'?'Hello, I would like to enquire about ':'سلام، برای استعلام قیمت و موجودی ')+it[lang==='en'?1:0]);else{waBtn.setAttribute('aria-disabled','true');waBtn.title='شماره واتساپ را در پنل مدیریت ثبت کنید';}}
@@ -98,83 +98,13 @@ const _oi=openItem;openItem=function(cid,j){_oi(cid,j);const c=cats.find(x=>x.id
   T.forEach(t=>{h+=`<h4>${lang==='en'?toEnglish(t.t,'Technical table'):E(t.t)}</h4><div class="hm-tw"><table><tr><th>${lang==='en'?'Diameter':'قطر'}</th><th>${lang==='en'?'Strokes (mm)':'کورس‌ها (mm)'}</th></tr>${t.r.map(r=>`<tr><td>${E(lang==='en'?toEnglish(r[0],'Model'):r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</table></div>`});
   if(d.nt)h+=`<p class="hm-note">${E(dt(d.nt))}</p>`}
  
- if(x){const sourceLinks=[...(Array.isArray(x.sourcePdfs)?x.sourcePdfs:[]).map(v=>typeof v==='string'?{url:v,label:'PDF'}:v),...(x.sourceUrl?[{url:x.sourceUrl,label:lang==='en'?'Official manufacturer product page':'صفحه رسمی همین محصول در سایت سازنده'}]:[])].filter(v=>v&&v.url&&(v.url.startsWith('https://')||v.url.startsWith('http://')));if(sourceLinks.length)h+=`<section class="hm-pneu-modal-docs"><h4>${lang==='en'?'Product-specific manufacturer documents':'کاتالوگ و مدارک اختصاصی همین محصول'}</h4><ul>${sourceLinks.map(v=>'<li><a href="'+E(v.url)+'" target="_blank" rel="noopener">'+E(v.label||'Manufacturer document')+'</a></li>').join('')}</ul></section>`;}
+ const pdfSlug=String(k).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+ h+='<p><a class="product-quote hm-product-catalog-pdf" href="/catalogs/products/'+E(pdfSlug)+'.pdf" target="_blank" rel="noopener"><span>'+(lang==='en'?'Download Hidromatic Mosavi product catalogue (PDF)':'دانلود کاتالوگ اختصاصی هیدروماتیک موسوی (PDF)')+'</span><b>PDF ↓</b></a></p>';
+
  const head=badge(k)+price(k),q=box.querySelector('.product-quote');const title=box.querySelector('h3');if(head&&title)title.insertAdjacentHTML('afterend',head);const pm=meta[k];if(pm&&pm.pdf)h+=`<p><a href="/${E(pm.pdf)}" target="_blank" rel="noopener">${lang==='en'?'Download datasheet (PDF)':'دانلود دیتاشیت (PDF)'}</a></p>`;
  if(h&&q)q.insertAdjacentHTML('beforebegin',h);if(q){q.remove();const actions=document.createElement('div');actions.className='hm-contact-options';actions.innerHTML='<a class="product-quote product-whatsapp" href="'+(waHref?waHref+'?text='+encodeURIComponent((lang==='en'?'Hello, I would like to enquire about ':'سلام، برای استعلام قیمت و موجودی ')+it[lang==='en'?1:0]):'#')+'" target="_blank" rel="noopener"><span>'+(lang==='en'?'Enquire on WhatsApp':'استعلام از طریق واتساپ')+'</span><b>↗</b></a><a class="product-quote product-call" href="tel:'+ph+'"><span>'+(lang==='en'?'Call 09153176755':'تماس با ۰۹۱۵۳۱۷۶۷۵۵')+'</span><b>☎</b></a><a class="product-quote hm-invoice" href="'+(waHref?waHref+'?text='+encodeURIComponent((lang==='en'?'Please issue an official invoice for our company for ':'لطفاً برای شرکت ما فاکتور رسمی بابت محصول ')+it[lang==='en'?1:0]):'#contact')+'" target="'+(waHref?'_blank':'_self')+'" rel="noopener"><span>'+(lang==='en'?'Official company invoice available':'فاکتور رسمی برای شرکت‌ها ارائه می‌شود')+'</span><b>✓</b></a>';q?.parentNode?.insertBefore(actions,q);if(!waHref){const w=actions.querySelector('.product-whatsapp');w.setAttribute('aria-disabled','true');w.title='شماره واتساپ را در پنل مدیریت ثبت کنید'}box.appendChild(actions)}};
 const st=document.createElement('style');st.textContent='.hm-st{position:absolute;top:10px;inset-inline-start:10px;z-index:2;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff}.hm-instock{background:#12805c}.hm-sale{background:#d62839}.product-image-wrap{position:relative}#modalBody .hm-st{position:static;display:inline-block;margin:4px 0}.hm-pr{margin:4px 0;font-size:14px}.hm-pr s{color:#8392a4;margin-inline-end:6px}.hm-pr b{color:#d62839}.hm-tw{overflow-x:auto}.hm-tw table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}.hm-tw td,.hm-tw th{border:1px solid #e4eaf0;padding:4px 6px}.hm-main-catalog-title{font-size:clamp(22px,3vw,30px);font-weight:900;color:#102a50;margin:12px 0 20px}.hm-contact-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.hm-contact-options .product-quote{margin:0}#waContact[aria-disabled=true],.product-whatsapp[aria-disabled=true]{opacity:.48;pointer-events:none;cursor:not-allowed}.product-whatsapp{background:#e8f7ef!important;color:#12643f!important;border-color:#bfe8d0!important}.product-call{background:#eef4fb!important;color:#173b60!important;border-color:#d3e1ef!important}@media(max-width:520px){.hm-contact-options{grid-template-columns:1fr}}.hm-note{background:#fff4e0;color:#5a3600;border-radius:10px;padding:8px 12px;font-size:13px}.family-card .subcategory-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.family-card .subcategory-links button{border:1px solid #dce5ee;background:#f7fafc;color:#173b60;border-radius:18px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}.catalog-family{margin:28px 0}.catalog-family-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #dbe5ef;padding:8px 2px;margin-bottom:12px}.catalog-family-head h2{font-size:clamp(18px,2vw,24px);margin:0;color:#102a50}.catalog-family-head span{font-size:12px;color:#718096;white-space:nowrap}.catalog-family .catalog-category{margin-top:14px}';st.textContent += '.hm-hydraulic-library{margin-top:30px}.hm-hyd-group{border:1px solid #dce5ee;border-radius:12px;background:#fff;margin:9px 0;overflow:hidden}.hm-hyd-group>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;color:#173b60;list-style:none}.hm-hyd-group>summary::-webkit-details-marker{display:none}.hm-hyd-group>summary span{font-size:12px;color:#718096;white-space:nowrap}.hm-hyd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0 12px 12px}.hm-hyd-doc{border:1px solid #e4eaf0;border-radius:10px;padding:12px;min-width:0}.hm-hyd-meta{font-size:12px;color:#64748b;margin:5px 0}.hm-hyd-fit{display:block;color:#8a5b19;font-size:11px;margin:5px 0}.hm-hyd-source-note,.hm-hyd-empty{font-size:12px;line-height:1.8;color:#68788c;padding:8px 12px;background:#f4f8fb;border-radius:9px}.hm-hydraulic-library .catalog-category-head{margin-bottom:8px}';document.head.appendChild(st);
 render();
-/* Official pneumatic catalogue references, grouped alongside the product catalogue. */
-try {
-  const pr = await fetch('/pneumatic-catalogs.json');
-  if (pr.ok) {
-    const PC = await pr.json();
-    const host = document.querySelector('#catalogSections');
-    if (host && Array.isArray(PC.categories)) {
-      const cards = PC.categories.map(cat => {
-        const docs = (cat.docs || []).map(d => {
-          const kind = d.type === 'pdf' ? 'PDF' : 'کاتالوگ آنلاین';
-          const scope = d.scope === 'family' ? 'مرجع خانواده؛ برای تطبیق دقیق، کد مدل را بررسی کنید' : 'فهرست رسمی سازنده';
-          return '<article class="catalog-page hm-hyd-doc hm-pneu-doc"><span class="product-title">' + E(d.title) + '</span><p class="hm-hyd-meta">' + E(d.brand) + (d.edition ? ' · ' + E(d.edition) : '') + '</p><small class="hm-hyd-fit">' + scope + '</small><a class="product-more" href="' + E(d.url) + '" target="_blank" rel="noopener noreferrer">' + (d.type === 'pdf' ? 'بازکردن فایل PDF' : 'مشاهده کاتالوگ سازنده') + ' ↗</a></article>';
-        }).join('');
-        return '<details class="hm-hyd-group"><summary><strong>' + E(cat.fa) + '</strong><span>' + (cat.docs || []).length + ' مرجع</span></summary><div class="hm-hyd-grid">' + docs + '</div></details>';
-      }).join('');
-      const sec = document.createElement('section');
-      sec.className = 'catalog-category hm-hydraulic-library hm-pneumatic-library';
-      sec.innerHTML = '<div class="catalog-category-head"><div><h3>کتابخانه کاتالوگ‌های پنوماتیک</h3><p>منابع رسمی سازندگان برای هفت گروه محصول پنوماتیک؛ لینک PDF یا کاتالوگ آنلاین در گروه مربوط قرار گرفته است.</p></div></div><p class="hm-hyd-source-note">' + E(PC.sourceNote || '') + ' · <a href="' + E(PC.sourceLibrary) + '" target="_blank" rel="noopener noreferrer">فهرست اصلی منابع</a></p>' + cards;
-      host.insertBefore(sec, host.firstChild && host.querySelector('.hm-hydraulic-library') ? host.querySelector('.hm-hydraulic-library') : null);
-      const byId = Object.fromEntries(PC.categories.map(c => [c.id, c]));
-      document.querySelectorAll('.product-card').forEach(card => {
-        const cat = byId[card.dataset.c];
-        const first = cat && (cat.docs || []).find(d => d.scope === 'family' && d.brand !== 'Elite');
-        const elite = cat && (cat.docs || []).find(d => d.brand === 'Elite');
-        const anchor = card.querySelector('.product-more');
-        if (elite && anchor && !card.querySelector('.hm-elite-page-link')) {
-          anchor.insertAdjacentHTML('afterend', '<a class="product-quote hm-elite-page-link" href="' + E(elite.url) + '" target="_blank" rel="noopener noreferrer"><span>کاتالوگ الیت · صفحه مرتبط این گروه</span><b>PDF ↗</b></a>');
-        }
-        if (first && anchor && !card.querySelector('.hm-family-doc-link')) {
-          anchor.insertAdjacentHTML('afterend', '<a class="product-quote hm-family-doc-link" href="' + E(first.url) + '" target="_blank" rel="noopener noreferrer"><span>مرجع فنی تکمیلی این خانواده</span><b>↗</b></a>');
-        }
-      });
-      const baseOpen = openItem;
-      openItem = function(cid, j) {
-        baseOpen(cid, j);
-        const cat = byId[cid];
-        const box = document.querySelector('#modalBody>div');
-        if (!cat || !box) return;
-        const links = (cat.docs || []).map(d => '<li><a href="' + E(d.url) + '" target="_blank" rel="noopener noreferrer">' + E(d.title) + ' — ' + E(d.brand) + '</a></li>').join('');
-        const note = '<p class="hm-hyd-fit">این اسناد مرجع خانواده محصول‌اند؛ برای تأیید سایز، فشار، کورس، ولتاژ و کد سفارش، دیتاشیت همان شماره فنی ملاک است.</p>';
-        box.insertAdjacentHTML('beforeend', '<section class="hm-pneu-modal-docs"><h4>کاتالوگ‌ها و منابع فنی مرتبط</h4>' + note + '<ul>' + links + '</ul></section>');
-      };
-    }
-  }
-} catch (e) { console.warn('Pneumatic catalogue references could not be loaded', e); }
 
-/* Category-specific hydraulic reference library. */
-
-try {
-  const cr = await fetch('/hydraulic-catalogs.json');
-  if (cr.ok) {
-    const HC = await cr.json();
-    const host = document.querySelector('#catalogSections');
-    if (host && Array.isArray(HC.categories)) {
-      const en = lang === 'en';
-      const cards = HC.categories.map(cat => {
-        const docs = (cat.docs || []).map(d => {
-          const note = d.match === 'needs-model'
-            ? (en ? 'General source library — exact model match required' : 'کتابخانه عمومی؛ تطبیق مدل لازم است')
-            : (en ? 'Family reference — verify exact model' : 'مرجع خانواده؛ مدل دقیق باید تطبیق داده شود');
-          return '<article class="catalog-page hm-hyd-doc"><span class="product-title">' + E(d.title) + '</span><p class="hm-hyd-meta">' + E(d.brand) + (d.edition ? ' · ' + E(d.edition) : '') + '</p><small class="hm-hyd-fit">' + note + '</small><a class="product-more" href="' + E(d.url) + '" target="_blank" rel="noopener noreferrer">' + (en ? 'Open source PDF / catalogue' : 'بازکردن کاتالوگ از منبع') + '</a></article>';
-        }).join('');
-        const empty = en
-          ? '<p class="hm-hyd-empty">No model-specific document has been verified for this group yet. Use the source library and confirm the manufacturer and part number before assigning a datasheet.</p>'
-          : '<p class="hm-hyd-empty">برای این گروه هنوز سند مستقلِ قابل انتساب به مدل مشخص تأیید نشده است. پیش از الصاق دیتاشیت، سازنده و شماره فنی محصول باید مشخص شود.</p>';
-        return '<details class="hm-hyd-group"><summary><strong>' + E(cat.fa) + '</strong><span>' + (cat.docs || []).length + (en ? ' references' : ' مرجع') + '</span></summary><div class="hm-hyd-grid">' + (docs || empty) + '</div></details>';
-      }).join('');
-      const sec = document.createElement('section');
-      sec.className = 'catalog-category hm-hydraulic-library';
-      sec.innerHTML = '<div class="catalog-category-head"><div><h3>' + (en ? 'Hydraulic catalogues — Hidromatic Mosavi' : 'کتابخانه کاتالوگ‌های هیدرولیک هیدروماتیک موسوی') + '</h3><p>' + (en ? '34 separate hydraulic groups · source documents retain their manufacturers and publishers' : '۳۴ بخش مستقل هیدرولیک · نام سازنده و ناشر اصلی هر سند حفظ شده است') + '</p></div></div><p class="hm-hyd-source-note">' + E(HC.sourceNote || '') + ' · ' + (en ? 'Checked: ' : 'بازبینی پیوندها: ') + E(HC.verifiedAt || '') + ' · <a href="' + E(HC.sourceLibrary) + '" target="_blank" rel="noopener noreferrer">' + (en ? 'Full source library' : 'کتابخانه کامل منابع') + '</a></p>' + cards;
-      host.appendChild(sec);
-    }
-  }
-} catch (e) { console.warn('Hydraulic catalogue references could not be loaded', e); }
-})();;
+// External supplier-library links are intentionally not shown in the storefront.
+// Product-specific Hidromatic Mosavi PDF files are served locally from /catalogs/products/.
