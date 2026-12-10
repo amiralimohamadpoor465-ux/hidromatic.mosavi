@@ -7,7 +7,7 @@ if(!S){
   const r=await fetch('/catalog.json');if(!r.ok)throw new Error('catalog unavailable');
   const C=await r.json();
   S={cx:C.map(c=>({id:c.id,fa:c.fa,en:c.en,faDesc:c.faDesc,enDesc:c.enDesc,img:c.cover?(String(c.cover).startsWith('http')?c.cover:'assets/products/'+c.cover):'',group:c.group||(c.id==='hydraulic'?'تجهیزات هیدرولیک':'تجهیزات پنوماتیک'),groupEn:c.groupEn||(c.id==='hydraulic'?'Hydraulic Equipment':'Pneumatic Equipment'),hidden:false})),
-     ex:C.flatMap(c=>(c.items||[]).map((it,i)=>({key:c.id+'-'+i,cat:c.id,fa:it[0],en:it[1],img:it[2]?(String(it[2]).startsWith('http')?it[2]:'assets/products/'+it[2]):'',faD:it[3],enD:it[4],faS:it[5],enS:it[6]}))),
+     ex:C.flatMap(c=>(c.items||[]).map((it,i)=>({key:c.id+'-'+i,cat:c.id,fa:it[0],en:it[1],img:it[2]?(String(it[2]).startsWith('http')?it[2]:'assets/products/'+it[2]):'',faD:it[3],enD:it[4],faS:it[5],enS:it[6],sourcePdfs:Array.isArray(it[7])?it[7]:[]}))),
      ov:{},det:{},co:{},banners:[],settings:{phone:'09153176755',whatsapp:'989153176755'},catalogs:[]};
  }catch(e){console.error('Site catalogue fallback failed',e);return}
 }
