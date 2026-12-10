@@ -141,7 +141,9 @@ function clean(s){
   img:img(x?.img),
   hidden:!!x?.hidden,
   group:str(x?.group,80),
-  groupEn:str(x?.groupEn,80)
+  groupEn:str(x?.groupEn,80),
+  section:str(x?.section,80),
+  sortOrder:Number.isFinite(Number(x?.sortOrder))?Math.max(0,Math.min(9999,Math.floor(Number(x.sortOrder)))):undefined
  });
 
  // حداکثر ۱۰۰ دسته جدید
