@@ -122,7 +122,7 @@ async function createAnglePartImages(){
   await sharp(drawing).extract({left,top,width,height}).resize({width:900,height:650,fit:'contain',background:'#ffffff'}).png().toFile(path.join(ASSETS,out));
   cat.items[i][2]=out;
  }
- await fs.writeFile(file,JSON.stringify(cats,null,2)+'\\n');
+ await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
  console.log('Added '+missing.length+' distinct official Bürkert Type 2000 component illustration crops for angle-valve spare parts.');
  return cats;
 }
