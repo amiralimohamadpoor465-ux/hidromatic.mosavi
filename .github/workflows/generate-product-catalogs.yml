@@ -49,7 +49,7 @@ jobs:
             const b=fs.readFileSync(f);
             if(b.length<1000||b.subarray(0,5).toString()!=='%PDF-')throw new Error('Invalid PDF: '+f);
           }
-          for(const c of cats)for(const it of c.items||[]){if(/^https?:/i.test(it[2]||''))throw new Error('External image URL remains in public/catalog.json: '+it[0]);if(it[2]){const imagePath=path.join('public','assets','products',String(it[2]).replace(/^assets\\/products\\//,''));if(!fs.existsSync(imagePath))throw new Error('Missing local product image: '+imagePath);}}
+          for(const c of cats)for(const it of c.items||[]){if(/^https?:/i.test(it[2]||''))throw new Error('External image URL remains in public/catalog.json: '+it[0]);if(it[2]){const imagePath=path.join('public','assets','products',String(it[2]).replace('assets/products/',''));if(!fs.existsSync(imagePath))throw new Error('Missing local product image: '+imagePath);}}
           console.log('Verified '+index.total+' locally hosted product PDFs and local legacy product images.');
           NODE
       - name: Commit generated PDFs and localized product images
