@@ -644,9 +644,9 @@
     "id": "angle-actuators",
     "fa": "انگل ولو، اکچویتورها و قطعات",
     "en": "Angle Seat Valves, Actuators & Parts",
-    "faDesc": "شیرهای انگل‌ولو Type 2000 و Type 2100، اکچویتورها، قطعات داخلی و آب‌بندی، مجموعه‌های SET5 و SET6 و تجهیزات کنترلی؛ عکس فقط در صورت وجود تصویر معتبر درج می‌شود.",
-    "enDesc": "Type 2000 and Type 2100 angle-seat valves, actuators, internal and sealing parts, SET5/SET6 kits and control accessories; photos are shown only when verified.",
-    "cover": "valves.jpg",
+    "faDesc": "انگل ولو پنوماتیک و اکچویتورهای سری Type 2000 و Type 2100 به‌همراه کیت‌های آب‌بندی و قطعات داخلی. تصویر دسته‌بندی، عکس واقعی شیر زاویه‌ای Type 2000 است. مشخصات و تطبیق قطعات یدکی باید بر اساس نسخه و شماره آرتیکل بررسی شود.",
+    "enDesc": "Pneumatic angle-seat valves and actuators from Type 2000 and Type 2100, with sealing kits and internal components. Category image shows the genuine Type 2000 valve. Spare-part compatibility must be checked against the exact version and article number.",
+    "cover": "https://www.burkert.com/var/buerkert/storage/images/0/6/0/9/13089060-10-eng-INT/3a55b72019e0-2000_151_A_angle_seat_thread_cast_valve.png",
     "items": [
       [
         "اکچویتور پنوماتیک انگل ولو Type 2000",
@@ -862,8 +862,8 @@
         "سیت / آب‌بند نشیمن Type 2000",
         "Type 2000 Valve Seat Seal",
         "",
-        "عکس محصول واقعی آب‌بند نشیمن Type 2000 است. جنس و قطر آب‌بند باید با DN، جنس بدنه و سیال فرایندی تطبیق داده شود؛ این قطعه با مجموعه کامل SET6 یکی نیست.",
-        "A genuine product photograph of a Type 2000 valve seat seal. Match seal material and diameter to DN, body material and process medium; this component is not the complete SET6 kit.",
+        "آب‌بند نشیمن (Seat Seal) در محل تماس صفحه متحرک با نشیمن بدنه قرار می‌گیرد و مسیر سیال را می‌بندد. طبق دیتاشیت رسمی Type 2000، جنس‌های قابل استفاده بسته به پیکربندی شامل PTFE و گزینه‌های PEEK، NBR یا FKM است. تصویر مستقل قطعه تکی هنوز تأیید نشده است.",
+        "The seat seal closes the fluid path where the swivel plate meets the valve seat. The Type 2000 datasheet lists PTFE and, depending on configuration, PEEK, NBR or FKM options. A standalone part image has not yet been verified.",
         "انتخاب جنس بر اساس مدل شیر و سیال انجام شود.",
         "Select material according to valve model and process medium.",
         [
