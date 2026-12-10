@@ -23,7 +23,7 @@ async function localizeLegacyImages(){
   for(let i=0;i<(cat.items||[]).length;i++){
    const item=cat.items[i],src=String(item[2]||'');
    if(!/^https?:\/\//i.test(src))continue;
-   const response=await fetch(src,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'image/avif,image/webp,image/png,image/jpeg,*/*'},signal:AbortSignal.timeout(45000)});
+   const response=await fetch(src,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'image/avif,image/webp,image/png,image/jpeg,*/*','referer':new URL(src).origin+'/'},signal:AbortSignal.timeout(45000)});
    if(!response.ok)throw new Error('Could not download product image '+cat.id+'-'+i+': HTTP '+response.status+' '+src);
    const type=response.headers.get('content-type')||'';
    if(!/^image\//i.test(type))throw new Error('Product image URL did not return an image: '+src+' ('+type+')');
@@ -46,7 +46,7 @@ function imageData(file){
 async function getImageData(ref){
  if(!ref)return '';
  if(/^https?:\/\//i.test(ref)){
-  const r=await fetch(ref,{headers:{'user-agent':'Mozilla/5.0','accept':'image/*'},signal:AbortSignal.timeout(30000)});
+  const r=await fetch(ref,{headers:{'user-agent':'Mozilla/5.0','accept':'image/*','referer':new URL(ref).origin+'/'},signal:AbortSignal.timeout(30000)});
   if(!r.ok)return '';
   const b=Buffer.from(await r.arrayBuffer()),type=r.headers.get('content-type')||'image/jpeg';
   if(b.length<700||!/^image\//i.test(type))return '';
