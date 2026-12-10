@@ -27,8 +27,8 @@ jobs:
       - name: Install Persian font and Chromium PDF engine
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-core
-          npm install --no-save puppeteer
+          sudo apt-get install -y fonts-noto-core poppler-utils
+          npm install --no-save puppeteer sharp
       - name: Generate a local HM PDF for every product
         run: node scripts/generate-product-catalogs.mjs
       - name: Verify local files and catalogue coverage

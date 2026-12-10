@@ -2,6 +2,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
 import puppeteer from 'puppeteer';
 import seed from '../src/seed.js';
 
@@ -81,7 +83,52 @@ function makeHtml(p){
  '<div class="english"><strong>English summary</strong><br>'+esc(enDesc)+'<br>'+enSpecs.map(esc).join(' · ')+'</div>'+
  '<footer><span>هیدروماتیک موسوی | تجهیزات پنوماتیک و هیدرولیک</span><span>تماس و واتساپ: ۰۹۱۵۳۱۷۶۷۵۵</span></footer></body></html>';
 }
+
+async function createAnglePartImages(){
+ const file=path.join(PUBLIC,'catalog.json');
+ const cats=JSON.parse(await fs.readFile(file,'utf8'));
+ const cat=cats.find(x=>x.id==='angle-actuators');
+ if(!cat)throw new Error('angle-actuators category missing');
+ const missing=[6,7,8,9,10,11,12,13,14,15,16,17,18].filter(i=>!cat.items[i][2]);
+ if(!missing.length)return cats;
+ const source='/tmp/hm-burkert-type2000-replacement.pdf';
+ const page='/tmp/hm-burkert-type2000-exploded';
+ const url='https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-replacement-eu-en.pdf2';
+ const res=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
+ if(!res.ok)throw new Error('Could not download official Bürkert Type 2000 replacement drawing: HTTP '+res.status);
+ const bytes=Buffer.from(await res.arrayBuffer());
+ if(bytes.length<100000||bytes.subarray(0,5).toString()!=='%PDF-')throw new Error('Official Type 2000 replacement drawing is not a valid PDF');
+ await fs.writeFile(source,bytes);
+ execFileSync('pdftoppm',['-f','4','-l','4','-singlefile','-png','-r','144',source,page]);
+ const drawing=page+'.png';
+ const meta=await sharp(drawing).metadata();
+ const W=meta.width,H=meta.height;
+ // These are distinct close-ups of the individual component positions in Bürkert's official exploded/sectional drawing.
+ const crops={
+  6:[0.245,0.40,0.20,0.22], 7:[0.245,0.12,0.20,0.45],
+  8:[0.245,0.38,0.20,0.25], 9:[0.245,0.27,0.20,0.20],
+  10:[0.225,0.53,0.24,0.18],11:[0.245,0.05,0.20,0.16],
+  12:[0.22,0.16,0.25,0.35],13:[0.245,0.25,0.20,0.20],
+  14:[0.245,0.36,0.20,0.25],15:[0.245,0.40,0.20,0.18],
+  16:[0.245,0.52,0.20,0.18],17:[0.21,0.53,0.27,0.19],
+  18:[0.245,0.50,0.20,0.19]
+ };
+ await fs.mkdir(ASSETS,{recursive:true});
+ for(const i of missing){
+  const [x,y,w,h]=crops[i];
+  const left=Math.max(0,Math.floor(W*x)),top=Math.max(0,Math.floor(H*y));
+  const width=Math.min(W-left,Math.floor(W*w)),height=Math.min(H-top,Math.floor(H*h));
+  const out='hm-angle-actuators-'+i+'-burkert-exploded.png';
+  await sharp(drawing).extract({left,top,width,height}).resize({width:900,height:650,fit:'contain',background:'#ffffff'}).png().toFile(path.join(ASSETS,out));
+  cat.items[i][2]=out;
+ }
+ await fs.writeFile(file,JSON.stringify(cats,null,2)+'\\n');
+ console.log('Added '+missing.length+' distinct official Bürkert Type 2000 component illustration crops for angle-valve spare parts.');
+ return cats;
+}
+
 async function main(){
+ await createAnglePartImages();
  const legacyCats=await localizeLegacyImages();
  const tork=JSON.parse(await fs.readFile(path.join(PUBLIC,'tork-catalog.json'),'utf8'));
  const products=[];
