@@ -108,3 +108,4 @@ render();
 
 // External supplier-library links are intentionally not shown in the storefront.
 // Product-specific Hidromatic Mosavi PDF files are served locally from /catalogs/products/.
+})();
