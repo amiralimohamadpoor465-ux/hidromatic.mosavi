@@ -96,6 +96,7 @@ function clean(s){
   img:img(x?.img),
   pdf:pdfp(x?.pdf),
   catalogPdf:pdfp(x?.catalogPdf),
+  sortOrder:Number.isFinite(Number(x?.sortOrder))?Math.max(0,Math.min(999999,Math.floor(Number(x.sortOrder)))):undefined,
   hidden:!!x?.hidden,
   fa:str(x?.fa,120),
   en:str(x?.en,120),
