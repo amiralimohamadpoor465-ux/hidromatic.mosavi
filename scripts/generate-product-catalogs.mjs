@@ -124,7 +124,7 @@ async function createAnglePartImages(){
  for(let i=6;i<=18;i++){
   if(cat.items?.[i])cat.items[i][2]='';
  }
- await fs.writeFile(file,JSON.stringify(cats,null,2)+'\\n');
+ await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
  console.log('Suppressed misleading exploded-drawing crops for 13 angle-valve internal parts; PDFs will state that no verified standalone photo is available.');
  return cats;
 }
