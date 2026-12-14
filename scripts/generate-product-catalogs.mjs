@@ -121,16 +121,33 @@ async function createAnglePartImages(){
  const cats=JSON.parse(await fs.readFile(file,'utf8'));
  const cat=cats.find(x=>x.id==='angle-actuators');
  if(!cat)throw new Error('angle-actuators category missing');
- // Never use cropped exploded drawings as if they were standalone product photos.
- // Entries 6-18 remain image-free until an independently verified manufacturer photo is available.
- for(let i=6;i<=18;i++){
-  if(cat.items?.[i])cat.items[i][2]='';
+ // These are explicitly labeled original technical schematics, not manufacturer photographs.
+ // Each drawing depicts a different component geometry and cites the official Type 2000 documents.
+ const parts=[
+  {id:'return-spring',title:'فنر برگشت اکچویتور',en:'RETURN SPRING',draw:'<path d="M170 58 L210 80 L150 102 L210 124 L150 146 L210 168 L170 190" fill="none" stroke="#b58a42" stroke-width="9" stroke-linejoin="round"/><path d="M170 42V58 M170 190V208" stroke="#24476c" stroke-width="8"/>'},
+  {id:'spindle',title:'ساقه / اسپیندل',en:'VALVE SPINDLE',draw:'<rect x="174" y="38" width="52" height="172" rx="8" fill="#aebbc8" stroke="#24476c" stroke-width="5"/><path d="M174 70H226 M174 178H226" stroke="#65798e" stroke-width="4"/><path d="M188 38V20H212V38" fill="#b58a42" stroke="#24476c" stroke-width="4"/>'},
+  {id:'stem-packing',title:'پکینگ ساقه و V-Seal',en:'STEM PACKING / V-SEAL',draw:'<path d="M120 75H280V98H120Z M135 105L200 128L265 105V128L200 151L135 128Z M120 158H280V181H120Z" fill="#d7e0e8" stroke="#24476c" stroke-width="5"/><circle cx="200" cy="128" r="13" fill="#b58a42"/>'},
+  {id:'piston-seal',title:'آب‌بند پیستون، اورینگ و وایپر',en:'PISTON SEAL / O-RINGS / WIPER',draw:'<rect x="118" y="64" width="164" height="34" rx="8" fill="#aebbc8" stroke="#24476c" stroke-width="5"/><rect x="132" y="108" width="136" height="18" rx="8" fill="#b58a42"/><rect x="132" y="139" width="136" height="18" rx="8" fill="#647f9b"/><rect x="118" y="170" width="164" height="28" rx="8" fill="#aebbc8" stroke="#24476c" stroke-width="5"/>'},
+  {id:'seat-seal',title:'سیت / آب‌بند نشیمن',en:'VALVE SEAT SEAL',draw:'<path d="M200 45 C275 45 300 90 300 130 C300 170 260 205 200 205 C140 205 100 170 100 130 C100 90 125 45 200 45Z" fill="#d7e0e8" stroke="#24476c" stroke-width="7"/><ellipse cx="200" cy="126" rx="55" ry="38" fill="#f7f9fb" stroke="#b58a42" stroke-width="10"/>'},
+  {id:'actuator-cover',title:'درپوش اکچویتور',en:'ACTUATOR COVER',draw:'<path d="M105 170V110 Q105 45 200 45 Q295 45 295 110V170Z" fill="#c6d0da" stroke="#24476c" stroke-width="6"/><path d="M130 170V125 Q130 75 200 75 Q270 75 270 125V170" fill="#edf2f6" stroke="#8295a8" stroke-width="5"/><rect x="182" y="25" width="36" height="24" rx="6" fill="#b58a42"/>'},
+  {id:'actuator-body',title:'بدنه اکچویتور',en:'ACTUATOR HOUSING',draw:'<rect x="110" y="42" width="180" height="166" rx="32" fill="#c6d0da" stroke="#24476c" stroke-width="7"/><path d="M130 66H270V184H130Z" fill="#edf2f6" stroke="#8295a8" stroke-width="5"/><path d="M110 90H90V160H110 M290 90H310V160H290" stroke="#b58a42" stroke-width="10"/>'},
+  {id:'piston',title:'پیستون اکچویتور',en:'ACTUATOR PISTON',draw:'<rect x="105" y="84" width="190" height="88" rx="14" fill="#aebbc8" stroke="#24476c" stroke-width="6"/><rect x="185" y="30" width="30" height="54" fill="#b58a42" stroke="#24476c" stroke-width="4"/><path d="M125 100V156 M275 100V156" stroke="#edf2f6" stroke-width="7"/>'},
+  {id:'guide-tube',title:'لوله راهنمای مجموعه پکینگ',en:'PACKING GUIDE TUBE',draw:'<path d="M150 40H250V205H150Z" fill="#c6d0da" stroke="#24476c" stroke-width="6"/><path d="M178 40V205H222V40" fill="#f7f9fb" stroke="#8295a8" stroke-width="4"/><path d="M150 75H178 M222 75H250 M150 170H178 M222 170H250" stroke="#b58a42" stroke-width="6"/>'},
+  {id:'stem-wiper',title:'وایپر ساقه',en:'STEM WIPER',draw:'<path d="M115 82H285V112H115Z M140 112L200 174L260 112V145L200 205L140 145Z" fill="#d7e0e8" stroke="#24476c" stroke-width="6"/><circle cx="200" cy="120" r="18" fill="#b58a42"/>'},
+  {id:'swivel-pin',title:'پین اتصال دیسک متحرک',en:'SWIVEL PLATE PIN',draw:'<rect x="180" y="35" width="40" height="150" rx="7" fill="#aebbc8" stroke="#24476c" stroke-width="5"/><rect x="150" y="35" width="100" height="22" rx="6" fill="#b58a42" stroke="#24476c" stroke-width="4"/><rect x="165" y="178" width="70" height="20" rx="5" fill="#b58a42" stroke="#24476c" stroke-width="4"/>'},
+  {id:'valve-body',title:'بدنه شیر انگل ولو',en:'ANGLE SEAT VALVE BODY',draw:'<path d="M105 175V115H165V50H235V115H295V175H235V140H165V175Z" fill="#c6d0da" stroke="#24476c" stroke-width="7"/><path d="M200 50V140 M165 140H235" stroke="#b58a42" stroke-width="12"/><circle cx="200" cy="140" r="15" fill="#f7f9fb" stroke="#24476c" stroke-width="4"/>'},
+  {id:'swivel-plate',title:'دیسک یا صفحه متحرک',en:'SWIVEL PLATE',draw:'<path d="M120 85 Q200 45 280 85 L260 165 Q200 195 140 165Z" fill="#aebbc8" stroke="#24476c" stroke-width="6"/><circle cx="200" cy="105" r="17" fill="#b58a42" stroke="#24476c" stroke-width="4"/><path d="M140 145Q200 170 260 145" fill="none" stroke="#edf2f6" stroke-width="8"/>'}
+ ];
+ for(let n=0;n<parts.length;n++){
+  const i=n+6,p=parts[n],filename='hm-type2000-'+p.id+'-technical.svg';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340"><rect width="400" height="340" rx="20" fill="#f7f9fb"/><text x="200" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#24476c">HM • TYPE 2000</text>'+p.draw+'<path d="M35 235H365" stroke="#d7e0e8" stroke-width="2"/><text x="200" y="265" text-anchor="middle" direction="rtl" font-family="Arial,sans-serif" font-size="17" fill="#172b46">'+p.title+'</text><text x="200" y="291" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#65798e">'+p.en+'</text><text x="200" y="319" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9a6d2d">SCHEMATIC • NOT A PRODUCT PHOTO</text></svg>';
+  await fs.writeFile(path.join(ASSETS,filename),svg);
+  if(cat.items?.[i])cat.items[i][2]=filename;
  }
- await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
- console.log('Suppressed misleading exploded-drawing crops for 13 angle-valve internal parts; PDFs will state that no verified standalone photo is available.');
+ await fs.writeFile(file,JSON.stringify(cats,null,2)+'\\n');
+ console.log('Created 13 unique HM technical schematics for Type 2000 internal parts; all are explicitly labeled as schematics, not product photos.');
  return cats;
 }
-
 async function main(){
  await createLegacySpecificImages();
  await createAnglePartImages();

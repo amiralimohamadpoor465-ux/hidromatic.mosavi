@@ -65,7 +65,7 @@ jobs:
           const allImageHashes=new Set();
           for(const c of cats)for(let i=0;i<(c.items||[]).length;i++){
             const it=c.items[i];
-            const noVerifiedPhoto=c.id==='angle-actuators'&&i>=6&&i<=18;
+            const noVerifiedPhoto=false;
             if(!it[2]){
               if(noVerifiedPhoto)continue;
               throw new Error('Product has no image: '+it[0]);
@@ -86,12 +86,12 @@ jobs:
             if(hydraulicHashes.has(hash))throw new Error('Repeated hydraulic product image: '+p.key);
             hydraulicHashes.add(hash);
           }
-          const allowedNoPhoto=index.products.filter(p=>/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key));
-          if(index.products.some(p=>!p.hasImage&&!/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key)))throw new Error('A product outside the documented angle-valve internal parts has no verified photo.');
-          if(allowedNoPhoto.length!==13)throw new Error('Expected exactly 13 angle-valve internal parts without independently verified standalone photos; found '+allowedNoPhoto.length);
-          if(allImageHashes.size!==59)throw new Error('Expected 59 distinct legacy product images plus 13 explicitly image-free angle-valve parts; found '+allImageHashes.size);
+          const allowedNoPhoto=index.products.filter(p=>/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key)&&!p.hasImage);
+          if(index.products.some(p=>!p.hasImage))throw new Error('A product PDF is missing its product image or labeled technical schematic.');
+          if(allowedNoPhoto.length!==0)throw new Error('All 13 Type 2000 internal parts must have their own labeled technical schematic.');
+          if(allImageHashes.size!==72)throw new Error('Expected 72 distinct legacy product images/schematics; found '+allImageHashes.size);
           if(hydraulicHashes.size!==162)throw new Error('Expected 162 distinct hydraulic product images; found '+hydraulicHashes.size);
-          console.log('Verified '+index.total+' local HM PDFs, 59 distinct legacy product images, 13 explicitly photo-unavailable angle-valve parts and 162 distinct hydraulic product images.');
+          console.log('Verified '+index.total+' local HM PDFs, 72 distinct legacy product images/schematics and 162 distinct hydraulic product images.');
           NODE
       - name: Commit generated PDFs and localized product images
         run: |
