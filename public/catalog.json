@@ -651,7 +651,7 @@
       [
         "شیر انگل‌ولو پنوماتیک Type 2000",
         "Type 2000 Pneumatic Angle Seat Valve",
-        "https://www.burkert.com/var/buerkert/storage/images/0/6/0/9/13089060-10-eng-INT/3a55b72019e0-2000_151_A_angle_seat_thread_cast_valve.png",
+        "hm-angle-actuators-0-f6710e2.png",
         "شیر انگل‌ولو پنوماتیک دو راهه سری CLASSIC مدل Type 2000 از دو بخش اصلی بدنه شیر و اکچویتور پیستونی پنوماتیک تشکیل شده است. تصویر رسمی سازنده، مجموعه کامل شیر را نشان می‌دهد؛ این مدخل عکس اکچویتورِ جداشده نیست.",
         "The Type 2000 CLASSIC pneumatic 2/2-way angle-seat valve consists of a valve body and a pneumatic piston actuator. The official manufacturer image shows the complete valve assembly, not a detached actuator.",
         "مرجع: Bürkert Type 2000؛ جنس بدنه محرک PA یا PPS بر اساس نسخه؛ سایزهای محرک و فشار مجاز تابع پیکربندی است.",
@@ -686,7 +686,7 @@
       [
         "شیر انگل‌ولو پنوماتیک Type 2100",
         "Type 2100 Pneumatic Angle Seat Valve",
-        "https://www.burkert.com/var/buerkert/storage/images/4/1/1/6/506114-36-eng-INT/393833cae61f-2100_023_A_clamp_montage.png",
+        "hm-angle-actuators-1-d2e602b.png",
         "شیر انگل‌ولو پنوماتیک دو راهه سری ELEMENT مدل Type 2100 برای اتوماسیون فرایندی طراحی شده است. تصویر رسمی Bürkert، مجموعه کامل شیر و عملگر را نمایش می‌دهد.",
         "The Type 2100 ELEMENT pneumatic 2/2-way angle-seat valve is designed for process automation. The official Bürkert image shows the complete valve and actuator assembly.",
         "مرجع: Bürkert Type 2100؛ فشار و دمای مجاز تابع ترکیب کامل شیر و شماره فنی است.",
@@ -811,7 +811,7 @@
       [
         "هد کنترلی و شیر پایلوت اکچویتور",
         "Control Head & Pilot Valve",
-        "https://www.burkert.com/var/buerkert/storage/images/8/8/2/6/2916288-24-eng-INT/75b28981392f-8691_015_A_ControlHead_ELEMENT.png",
+        "hm-angle-actuators-4-337a927.png",
         "هد کنترلی روی اکچویتور نصب می‌شود و می‌تواند شیر پایلوت، نشانگر LED و حسگر موقعیت را در یک مجموعه داشته باشد. Bürkert Type 8691 برای خانواده 21XX و Type 8697 برای محرک‌های CLASSIC از مراجع رسمی این گروه هستند.",
         "A control head mounts on the actuator and can combine a pilot valve, LED indication and position sensing. Bürkert Type 8691 for 21XX and Type 8697 for CLASSIC actuators are official references.",
         "مرجع: Type 8691 و Type 8697؛ سازگاری با قطر و سری اکچویتور الزامی است.",
@@ -858,7 +858,7 @@
       [
         "نشانگر موقعیت و فیدبک الکتریکی",
         "Electrical Position Indicator & Feedback",
-        "https://www.burkert.com/var/buerkert/storage/images/4/1/6/9/2819614-34-eng-INT/e33ecda125cc-1060_002_A_optical_electrical_Feedback_20xx_Accessories.png",
+        "hm-angle-actuators-5-eb46d80.png",
         "نشانگر موقعیت، وضعیت باز یا بسته بودن شیر را به‌صورت بصری یا با سیگنال الکتریکی اعلام می‌کند. در مجموعه‌های Bürkert از سری‌های 8691 و 8697 استفاده می‌شود؛ انتخاب باید با نوع اکچویتور و سیستم کنترل سازگار باشد.",
         "A position indicator reports whether the valve is open or closed visually or through an electrical signal. Bürkert 8691 and 8697 families are references; match them to the actuator and control system.",
         "مرجع: Type 8691/8697؛ خروجی، نوع حسگر و درجه حفاظت بر اساس نسخه انتخابی بررسی شود.",
