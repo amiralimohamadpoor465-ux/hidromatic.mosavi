@@ -5,6 +5,10 @@ on:
     paths:
       - public/catalog.json
       - public/tork-catalog.json
+      - public/index.html
+      - public/styles.css
+      - public/app.js
+      - public/dynamic.js
       - src/seed.js
       - scripts/generate-product-catalogs.mjs
       - .github/workflows/generate-product-catalogs.yml
@@ -49,8 +53,30 @@ jobs:
             const b=fs.readFileSync(f);
             if(b.length<1000||b.subarray(0,5).toString()!=='%PDF-')throw new Error('Invalid PDF: '+f);
           }
-          for(const c of cats)for(const it of c.items||[]){if(/^https?:/i.test(it[2]||''))throw new Error('External image URL remains in public/catalog.json: '+it[0]);if(it[2]){const imagePath=path.join('public','assets','products',String(it[2]).replace('assets/products/',''));if(!fs.existsSync(imagePath))throw new Error('Missing local product image: '+imagePath);}}
-          console.log('Verified '+index.total+' locally hosted product PDFs and local legacy product images.');
+          const crypto=await import('node:crypto');
+          const allImageHashes=new Set();
+          for(const c of cats)for(const it of c.items||[]){
+            if(!it[2])throw new Error('Product has no image: '+it[0]);
+            if(/^https?:/i.test(it[2]))throw new Error('External image URL remains in public/catalog.json: '+it[0]);
+            const imagePath=path.join('public','assets','products',String(it[2]).replace('assets/products/',''));
+            if(!fs.existsSync(imagePath))throw new Error('Missing local product image: '+imagePath);
+            const hash=crypto.createHash('sha256').update(fs.readFileSync(imagePath)).digest('hex');
+            if(allImageHashes.has(hash))throw new Error('Repeated legacy product image: '+it[0]);
+            allImageHashes.add(hash);
+          }
+          const hydraulicHashes=new Set();
+          for(const p of tork.ex||[]){
+            if(!p.img)throw new Error('Hydraulic product has no image: '+p.key);
+            const imagePath=path.join('public',p.img.replace(/^\\//,''));
+            if(!fs.existsSync(imagePath))throw new Error('Missing hydraulic product image: '+imagePath);
+            const hash=crypto.createHash('sha256').update(fs.readFileSync(imagePath)).digest('hex');
+            if(hydraulicHashes.has(hash))throw new Error('Repeated hydraulic product image: '+p.key);
+            hydraulicHashes.add(hash);
+          }
+          if(index.products.some(p=>!p.hasImage))throw new Error('At least one HM PDF has no product image.');
+          if(allImageHashes.size!==72)throw new Error('Expected 72 distinct legacy product images; found '+allImageHashes.size);
+          if(hydraulicHashes.size!==162)throw new Error('Expected 162 distinct hydraulic product images; found '+hydraulicHashes.size);
+          console.log('Verified '+index.total+' local HM PDFs, 72 distinct legacy product images and 162 distinct hydraulic product images.');
           NODE
       - name: Commit generated PDFs and localized product images
         run: |

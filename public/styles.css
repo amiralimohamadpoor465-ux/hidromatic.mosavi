@@ -409,3 +409,40 @@ html[dir="ltr"] .catalog-category-head>div{grid-template-columns:auto 1fr}html[d
 /* HM-branded printable product catalogue; browser print can save as PDF */
 .hm-print-head{display:none}.hm-print-button{cursor:pointer;font-family:inherit}
 @media print{body.hm-print-catalog *{visibility:hidden!important}body.hm-print-catalog #modal,body.hm-print-catalog #modal *{visibility:visible!important}body.hm-print-catalog #modal{position:absolute!important;inset:0!important;display:block!important;overflow:visible!important;background:#fff!important;padding:0!important}body.hm-print-catalog #modal .modal-bg,body.hm-print-catalog #modal .modal-x,body.hm-print-catalog #modal .product-quote{display:none!important}body.hm-print-catalog #modal .modal-box{position:static!important;max-width:none!important;width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:18mm!important}body.hm-print-catalog .hm-print-head{display:flex!important;justify-content:space-between!important;align-items:center!important;border-bottom:2px solid #173e70!important;padding:0 0 10px!important;margin:0 0 18px!important;color:#173e70!important}body.hm-print-catalog .hm-print-head strong{font-size:22px!important}body.hm-print-catalog .hm-print-head span{font-size:12px!important}body.hm-print-catalog #modalBody>img{max-width:46%!important;max-height:95mm!important;object-fit:contain!important}body.hm-print-catalog #modalBody table{width:100%!important;border-collapse:collapse!important}body.hm-print-catalog #modalBody th,body.hm-print-catalog #modalBody td{border:1px solid #ccd6e2!important;padding:6px!important}body.hm-print-catalog #modalBody h3{color:#173e70!important}body.hm-print-catalog #modalBody p,body.hm-print-catalog #modalBody li{line-height:1.9!important}body.hm-print-catalog{background:#fff!important}}
+
+
+/* Homepage: reveal the four admin-managed banners only after their final images are ready. */
+#slider.slider{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s ease}
+#slider.slider.hm-banners-ready{opacity:1;visibility:visible}
+#slider .slide{transition:opacity .9s cubic-bezier(.22,.7,.25,1),visibility .9s ease}
+#slider .slide img{transform:scale(1.015);transition:transform 5.4s cubic-bezier(.18,.62,.28,1)}
+#slider .slide.on img{transform:scale(1.065)}
+@media(prefers-reduced-motion:reduce){#slider.slider,#slider .slide,#slider .slide img{transition:none!important}#slider .slide img,#slider .slide.on img{transform:none!important}}
+
+/* Cleaner product photography, balanced cards and consistent HM catalogue actions. */
+.catalog-page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:18px;align-items:stretch}
+.catalog-page.product-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e1e8ef;border-radius:17px;background:#fff;box-shadow:0 7px 22px rgba(17,44,72,.055);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.catalog-page.product-card:hover{transform:translateY(-5px);border-color:#b9cddd;box-shadow:0 15px 32px rgba(17,44,72,.11)}
+.product-image-wrap{height:auto!important;aspect-ratio:4/3;min-height:180px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#f7fafc,#edf3f7)!important}
+.product-image-wrap img{width:100%;height:100%;object-fit:contain!important;padding:14px;mix-blend-mode:multiply}
+.product-title{display:block;padding:13px 15px 0;color:#153a60;font-weight:850;font-size:14px;line-height:1.9}
+.product-copy-label,.product-desc,.product-spec,.product-more,.hm-contact-options,.hm-product-catalog-pdf{margin-inline:14px!important}
+.product-desc,.product-spec{line-height:1.95!important}
+.product-more{margin-top:auto!important}
+.hm-product-catalog-pdf{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #d6e5f1;border-radius:10px;background:#f3f8fc;color:#17466e;text-decoration:none;font-size:12px;font-weight:800}
+.hm-product-catalog-pdf:hover{background:#e8f2f9;border-color:#a9c7dc}
+.hm-contact-options{margin-bottom:14px!important}
+.hm-local-catalog-library{display:block}
+.hm-catalog-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.42fr) auto;gap:10px;align-items:center;margin:14px 0}
+.hm-catalog-tools input,.hm-catalog-tools select{width:100%;min-width:0;height:44px;padding:0 13px;border:1px solid #dce5ed;border-radius:11px;background:#fff;color:#183a5b;font:inherit;font-size:13px}
+.hm-catalog-count{font-size:12px;color:#6b7d8f;white-space:nowrap}
+.hm-catalog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:11px}
+.hm-catalog-item{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;border:1px solid #e1e8ef;border-radius:13px;background:#fff;box-shadow:0 4px 14px rgba(17,44,72,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.hm-catalog-item:hover{transform:translateY(-3px);border-color:#b6cddd;box-shadow:0 9px 22px rgba(17,44,72,.08)}
+.hm-catalog-item strong{color:#173b60;font-size:13px;line-height:1.8}
+.hm-catalog-item small{color:#78889a;font-size:11px}
+.hm-catalog-item a{display:flex;justify-content:space-between;align-items:center;margin-top:5px;padding:8px 10px;border-radius:9px;background:#edf5fa;color:#17476d;text-decoration:none;font-size:12px;font-weight:800}
+.hm-catalog-more{display:block;margin:16px auto 0;padding:10px 22px;border:1px solid #cbdce8;border-radius:11px;background:#fff;color:#17476d;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.hm-catalog-more[hidden]{display:none}
+@media(max-width:700px){.hm-catalog-tools{grid-template-columns:1fr}.hm-catalog-count{white-space:normal}.catalog-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image-wrap{min-height:130px}.product-image-wrap img{padding:9px}.product-title{font-size:12px;padding:9px 10px 0}.product-copy-label,.product-desc,.product-spec,.product-more,.hm-contact-options,.hm-product-catalog-pdf{margin-inline:9px!important}.hm-contact-options{margin-bottom:10px!important}}
+@media(max-width:380px){.catalog-page-grid{grid-template-columns:1fr}}
