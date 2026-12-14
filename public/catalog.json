@@ -119,11 +119,11 @@
       [
         "شیر کشویی پنوماتیک",
         "Pneumatic Sliding Gate Valve",
-        "valves.jpg",
-        "شیر کشویی برای قطع و وصل مسیر جریان به‌کار می‌رود. انتخاب مدل باید بر اساس نوع سیال، فشار، دما و نوع اتصال انجام شود.",
-        "A sliding gate valve isolates flow. Select the model according to media, pressure, temperature and connection type.",
-        "مشخصات فشار، دما، سایز و جنس بدنه وابسته به مدل سازنده است؛ پیش از سفارش استعلام شود.",
-        "Pressure, temperature, size and body material depend on the manufacturer model; confirm before ordering.",
+        "hm-pneumatic-slide-valve-airtac-hsv.png",
+        "شیر کشویی دستی سری HSV برای قطع و وصل و هدایت جریان هوای فشرده در مدارهای پنوماتیک به‌کار می‌رود. با جابه‌جایی کشویی، مسیرهای ورودی، خروجی و تخلیه تغییر می‌کنند و این سری در شش سایز اتصالی عرضه شده است.",
+        "The AirTAC HSV hand slide valve is a manually operated 3/2-way valve for switching compressed-air flow. Sliding the valve changes the inlet, outlet and exhaust paths. The series is available in six port sizes.",
+        "عملکرد: دستی مستقیم، ۳/۲ راهه؛ فشار کاری: ۰ تا ۱ مگاپاسکال؛ فشار تست: ۱.۵ مگاپاسکال؛ دمای کاری: ۲۰- تا ۷۰ درجه سانتی‌گراد؛ جنس بدنه: آلیاژ آلومینیوم؛ هوای ورودی: فیلتر ۴۰ میکرون؛ سایز پورت: ۱/۸ تا ۱ اینچ؛ سطح عبور: ۲۳ تا ۳۹۲ میلی‌متر مربع، بسته به سایز.",
+        "Actuation: manual direct acting, 3/2-way; working pressure: 0–1.0 MPa; proof pressure: 1.5 MPa; temperature: -20 to 70 °C; body: aluminum alloy; inlet air filtration: 40 μm; port sizes: 1/8 to 1 inch; effective area: 23 to 392 mm² depending on size.",
         [
           {
             "label": "STANELLE SMFS-EP – کاتالوگ رسمی شیر کشویی پنوماتیک PDF",
