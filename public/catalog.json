@@ -119,11 +119,11 @@
       [
         "شیر کشویی پنوماتیک",
         "Pneumatic Sliding Gate Valve",
-        "hm-pneumatic-slide-valve-airtac-hsv.png",
-        "شیر کشویی دستی سری HSV برای قطع و وصل و هدایت جریان هوای فشرده در مدارهای پنوماتیک به‌کار می‌رود. با جابه‌جایی کشویی، مسیرهای ورودی، خروجی و تخلیه تغییر می‌کنند و این سری در شش سایز اتصالی عرضه شده است.",
-        "The AirTAC HSV hand slide valve is a manually operated 3/2-way valve for switching compressed-air flow. Sliding the valve changes the inlet, outlet and exhaust paths. The series is available in six port sizes.",
-        "عملکرد: دستی مستقیم، ۳/۲ راهه؛ فشار کاری: ۰ تا ۱ مگاپاسکال؛ فشار تست: ۱.۵ مگاپاسکال؛ دمای کاری: ۲۰- تا ۷۰ درجه سانتی‌گراد؛ جنس بدنه: آلیاژ آلومینیوم؛ هوای ورودی: فیلتر ۴۰ میکرون؛ سایز پورت: ۱/۸ تا ۱ اینچ؛ سطح عبور: ۲۳ تا ۳۹۲ میلی‌متر مربع، بسته به سایز.",
-        "Actuation: manual direct acting, 3/2-way; working pressure: 0–1.0 MPa; proof pressure: 1.5 MPa; temperature: -20 to 70 °C; body: aluminum alloy; inlet air filtration: 40 μm; port sizes: 1/8 to 1 inch; effective area: 23 to 392 mm² depending on size.",
+        "hm-pneumatic-slide-gate-stanelle-smfs-ep.png",
+        "شیر کشویی تخت پنوماتیکی سری SMFS-EP برای قطع، تخلیه و تنظیم جریان مواد پودری و دانه‌ای در خروجی سیلو و مخزن طراحی شده است. این مجموعه با سیلندر پنوماتیک، صفحه کشویی هدایت‌شده و آب‌بندی قابل تنظیم عرضه می‌شود و برای مواد با اندازه دانه تا ۸ میلی‌متر معرفی شده است.",
+        "The SMFS-EP pneumatically actuated flat slide gate is designed for shut-off, discharge and flow regulation at silo and vessel outlets handling dusty or granular bulk materials. It uses a pneumatic cylinder, guided slide plate and adjustable sealing, for material grain sizes up to 8 mm.",
+        "سایز اسمی: ۲۰۰×۲۰۰، ۳۰۰×۳۰۰، ۴۰۰×۴۰۰ و ۵۰۰×۵۰۰ میلی‌متر؛ وزن تقریبی: ۴۸، ۵۵، ۶۵ و ۹۵ کیلوگرم؛ تعداد سیلندر: یک عدد برای سه سایز اول و دو عدد برای ۵۰۰×۵۰۰؛ لیمیت‌سوئیچ: Reed؛ سرعت بسته‌شدن: حدود ۱۰۰ میلی‌متر بر ثانیه؛ جنس صفحه کشویی: استنلس استیل 1.4301؛ مناسب مواد دانه‌ای تا ۸ میلی‌متر.",
+        "Nominal sizes: 200×200, 300×300, 400×400 and 500×500 mm; approximate weights: 48, 55, 65 and 95 kg; cylinder count: one on the first three sizes and two on 500×500; limit switch: Reed; closing speed: approx. 100 mm/s; slide plate: stainless steel 1.4301; suitable for bulk material grain sizes up to 8 mm.",
         [
           {
             "label": "STANELLE SMFS-EP – کاتالوگ رسمی شیر کشویی پنوماتیک PDF",
