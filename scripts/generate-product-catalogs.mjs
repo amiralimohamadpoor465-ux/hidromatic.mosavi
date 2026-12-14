@@ -84,6 +84,36 @@ function makeHtml(p){
  '<div class="hm-origin">این کاتالوگ با گردآوری اطلاعات فنی موجود و صفحه‌آرایی اختصاصی هیدروماتیک موسوی تهیه شده است. پیش از سفارش، مشخصات نهایی با مدل و پلاک تجهیز تطبیق داده شود.</div><footer><span>هیدروماتیک موسوی | کاتالوگ فنی اختصاصی HM</span><span>تماس و واتساپ: ۰۹۱۵۳۱۷۶۷۵۵</span></footer></body></html>';
 }
 
+async function createLegacySpecificImages(){
+ const file=path.join(PUBLIC,'catalog.json');
+ const cats=JSON.parse(await fs.readFile(file,'utf8'));
+ const valves=cats.find(x=>x.id==='valves');
+ if(!valves||!valves.items?.[6])throw new Error('Pneumatic slide-valve product record is missing');
+ const source='/tmp/hm-airtac-hsv-official.pdf';
+ const page='/tmp/hm-airtac-hsv-official';
+ const url='https://as-th.airtac.com/upload/HSV-202212190208403686.PDF';
+ const res=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
+ if(!res.ok)throw new Error('Could not download official AirTAC HSV hand-slide-valve catalogue: HTTP '+res.status);
+ const bytes=Buffer.from(await res.arrayBuffer());
+ if(bytes.length<50000||bytes.subarray(0,5).toString()!=='%PDF-')throw new Error('Official AirTAC HSV document is not a valid PDF');
+ await fs.writeFile(source,bytes);
+ execFileSync('pdftoppm',['-f','1','-l','1','-singlefile','-png','-r','144',source,page]);
+ const drawing=page+'.png',meta=await sharp(drawing).metadata();
+ const left=Math.floor(meta.width*.045),top=Math.floor(meta.height*.095);
+ const width=Math.min(meta.width-left,Math.floor(meta.width*.34)),height=Math.min(meta.height-top,Math.floor(meta.height*.125));
+ const out='hm-pneumatic-slide-valve-airtac-hsv.png';
+ await sharp(drawing).extract({left,top,width,height}).resize({width:1200,height:520,fit:'contain',background:'#ffffff'}).png().toFile(path.join(ASSETS,out));
+ const item=valves.items[6];
+ item[2]=out;
+ item[3]='شیر کشویی دستی سری HSV برای قطع و وصل و هدایت جریان هوای فشرده در مدارهای پنوماتیک به‌کار می‌رود. با جابه‌جایی کشویی، مسیرهای ورودی، خروجی و تخلیه تغییر می‌کنند و این سری در شش سایز اتصالی عرضه شده است.';
+ item[4]='The AirTAC HSV hand slide valve is a manually operated 3/2-way valve for switching compressed-air flow. Sliding the valve changes the inlet, outlet and exhaust paths. The series is available in six port sizes.';
+ item[5]='عملکرد: دستی مستقیم، ۳/۲ راهه؛ فشار کاری: ۰ تا ۱ مگاپاسکال؛ فشار تست: ۱.۵ مگاپاسکال؛ دمای کاری: ۲۰- تا ۷۰ درجه سانتی‌گراد؛ جنس بدنه: آلیاژ آلومینیوم؛ هوای ورودی: فیلتر ۴۰ میکرون؛ سایز پورت: ۱/۸ تا ۱ اینچ؛ سطح عبور: ۲۳ تا ۳۹۲ میلی‌متر مربع، بسته به سایز.';
+ item[6]='Actuation: manual direct acting, 3/2-way; working pressure: 0–1.0 MPa; proof pressure: 1.5 MPa; temperature: -20 to 70 °C; body: aluminum alloy; inlet air filtration: 40 μm; port sizes: 1/8 to 1 inch; effective area: 23 to 392 mm² depending on size.';
+ await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
+ console.log('Replaced the generic slide-valve image with the actual AirTAC HSV product photos and added specifications from its official catalogue.');
+ return cats;
+}
+
 async function createAnglePartImages(){
  const file=path.join(PUBLIC,'catalog.json');
  const cats=JSON.parse(await fs.readFile(file,'utf8'));
@@ -128,6 +158,7 @@ async function createAnglePartImages(){
 }
 
 async function main(){
+ await createLegacySpecificImages();
  await createAnglePartImages();
  const legacyCats=await localizeLegacyImages();
  const tork=JSON.parse(await fs.readFile(path.join(PUBLIC,'tork-catalog.json'),'utf8'));
