@@ -649,11 +649,11 @@
     "cover": "https://www.burkert.com/var/buerkert/storage/images/0/6/0/9/13089060-10-eng-INT/3a55b72019e0-2000_151_A_angle_seat_thread_cast_valve.png",
     "items": [
       [
-        "اکچویتور پنوماتیک انگل ولو Type 2000",
-        "Type 2000 Pneumatic Actuator",
-        "hm-angle-actuators-0-f6710e2.png",
-        "مجموعه اکچویتور Type 2000 شامل محفظه/بدنه محرک، درپوش، پیستون، فنر برگشت و ساقه انتقال حرکت است. این مدخل، مجموعه کامل محرک را معرفی می‌کند؛ قطعات آب‌بندی و اجزای نشیمن در مدخل‌های مستقل SET5 و SET6 و زیرگروه‌های مربوط توضیح داده شده‌اند. پیش از سفارش، سایز محرک و شماره آرتیکل بررسی شود.",
-        "The Type 2000 actuator assembly comprises the actuator housing, cover, piston, return spring and drive spindle. This entry describes the complete actuator; sealing and valve-seat components are covered separately under SET5 and SET6. Verify actuator size and article number before ordering.",
+        "شیر انگل‌ولو پنوماتیک Type 2000",
+        "Type 2000 Pneumatic Angle Seat Valve",
+        "https://www.burkert.com/var/buerkert/storage/images/0/6/0/9/13089060-10-eng-INT/3a55b72019e0-2000_151_A_angle_seat_thread_cast_valve.png",
+        "شیر انگل‌ولو پنوماتیک دو راهه سری CLASSIC مدل Type 2000 از دو بخش اصلی بدنه شیر و اکچویتور پیستونی پنوماتیک تشکیل شده است. تصویر رسمی سازنده، مجموعه کامل شیر را نشان می‌دهد؛ این مدخل عکس اکچویتورِ جداشده نیست.",
+        "The Type 2000 CLASSIC pneumatic 2/2-way angle-seat valve consists of a valve body and a pneumatic piston actuator. The official manufacturer image shows the complete valve assembly, not a detached actuator.",
         "مرجع: Bürkert Type 2000؛ جنس بدنه محرک PA یا PPS بر اساس نسخه؛ سایزهای محرک و فشار مجاز تابع پیکربندی است.",
         "Reference: Bürkert Type 2000; actuator housing in PA or PPS depending on version; actuator size and allowable pressure depend on configuration.",
         [
@@ -684,11 +684,11 @@
         ]
       ],
       [
-        "اکچویتور پنوماتیک انگل ولو Type 2100",
-        "Type 2100 Pneumatic Actuator",
-        "hm-angle-actuators-1-aee7192.png",
-        "تصویر واقعی مجموعه شیر زاویه‌ای Bürkert Type 2100 با اکچویتور ELEMENT نصب‌شده است؛ تصویر فقط اکچویتور جداگانه نیست. صفحه رسمی Bürkert برای Type 2100، اکچویتورهای سازگار و مجموعه‌های یدکی SET5 و SET6 را فهرست می‌کند. انتخاب نسخه باید با شماره آرتیکل و سریال انجام شود.",
-        "Genuine image of a Bürkert Type 2100 angle-seat valve with its ELEMENT actuator installed; it is not a standalone actuator photo. Bürkert's official Type 2100 page lists compatible actuators and SET5/SET6 spare sets. Verify version by article and serial number.",
+        "شیر انگل‌ولو پنوماتیک Type 2100",
+        "Type 2100 Pneumatic Angle Seat Valve",
+        "https://www.burkert.com/var/buerkert/storage/images/4/1/1/6/506114-36-eng-INT/393833cae61f-2100_023_A_clamp_montage.png",
+        "شیر انگل‌ولو پنوماتیک دو راهه سری ELEMENT مدل Type 2100 برای اتوماسیون فرایندی طراحی شده است. تصویر رسمی Bürkert، مجموعه کامل شیر و عملگر را نمایش می‌دهد.",
+        "The Type 2100 ELEMENT pneumatic 2/2-way angle-seat valve is designed for process automation. The official Bürkert image shows the complete valve and actuator assembly.",
         "مرجع: Bürkert Type 2100؛ فشار و دمای مجاز تابع ترکیب کامل شیر و شماره فنی است.",
         "Reference: Bürkert Type 2100; allowable pressure and temperature depend on the complete valve configuration and article number.",
         [
@@ -811,7 +811,7 @@
       [
         "هد کنترلی و شیر پایلوت اکچویتور",
         "Control Head & Pilot Valve",
-        "hm-angle-actuators-4-0c368e8.png",
+        "https://www.burkert.com/var/buerkert/storage/images/8/8/2/6/2916288-24-eng-INT/75b28981392f-8691_015_A_ControlHead_ELEMENT.png",
         "هد کنترلی روی اکچویتور نصب می‌شود و می‌تواند شیر پایلوت، نشانگر LED و حسگر موقعیت را در یک مجموعه داشته باشد. Bürkert Type 8691 برای خانواده 21XX و Type 8697 برای محرک‌های CLASSIC از مراجع رسمی این گروه هستند.",
         "A control head mounts on the actuator and can combine a pilot valve, LED indication and position sensing. Bürkert Type 8691 for 21XX and Type 8697 for CLASSIC actuators are official references.",
         "مرجع: Type 8691 و Type 8697؛ سازگاری با قطر و سری اکچویتور الزامی است.",
@@ -858,7 +858,7 @@
       [
         "نشانگر موقعیت و فیدبک الکتریکی",
         "Electrical Position Indicator & Feedback",
-        "hm-angle-actuators-5-061a341.png",
+        "https://www.burkert.com/var/buerkert/storage/images/4/1/6/9/2819614-34-eng-INT/e33ecda125cc-1060_002_A_optical_electrical_Feedback_20xx_Accessories.png",
         "نشانگر موقعیت، وضعیت باز یا بسته بودن شیر را به‌صورت بصری یا با سیگنال الکتریکی اعلام می‌کند. در مجموعه‌های Bürkert از سری‌های 8691 و 8697 استفاده می‌شود؛ انتخاب باید با نوع اکچویتور و سیستم کنترل سازگار باشد.",
         "A position indicator reports whether the valve is open or closed visually or through an electrical signal. Bürkert 8691 and 8697 families are references; match them to the actuator and control system.",
         "مرجع: Type 8691/8697؛ خروجی، نوع حسگر و درجه حفاظت بر اساس نسخه انتخابی بررسی شود.",
@@ -897,9 +897,9 @@
       [
         "فنر برگشت اکچویتور Type 2000",
         "Type 2000 Actuator Return Spring",
-        "hm-angle-actuators-6-burkert-exploded.png",
-        "این تصویر نقشه/مقطع فنی شیر Type 2000 است و محل فنر داخلی اکچویتور را نشان می‌دهد؛ عکس محصول مستقل فنر نیست. آن را عمداً به‌عنوان نقشه فنی معرفی کرده‌ایم تا عکس مجموعه قطعات یا تصویر نامرتبط به‌جای فنر تکی نمایش داده نشود.",
-        "This is a technical cutaway drawing of the Type 2000 valve showing the internal actuator spring location; it is not a standalone spring product photograph. It is explicitly identified as a technical drawing rather than a misleading photo.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "مرجع: Type 2000؛ جنس فنر طبق مستندات سازنده استنلس استیل 1.4310؛ مشخصات دقیق تابع سایز و عملکرد است.",
         "Reference: Type 2000; manufacturer documentation specifies stainless steel 1.4310; exact specification depends on size and function.",
         [
@@ -936,9 +936,9 @@
       [
         "ساقه / اسپیندل Type 2000",
         "Type 2000 Valve Spindle",
-        "hm-angle-actuators-7-burkert-exploded.png",
-        "عکس واقعی یک شیر کامل Bürkert Type 2000 است که ساقه فلزی در آن قابل مشاهده است؛ عکس قطعه جداشده نیست. برای جلوگیری از نمایش تصویر ساختگی یا نامرتبط، این محدودیت صریح است. ابعاد و جنس ساقه باید با سایز شیر و شماره آرتیکل تطبیق داده شود.",
-        "A genuine photograph of a complete Bürkert Type 2000 valve with the metal spindle visible; it is not an isolated spindle photograph. This limitation is stated clearly. Match spindle dimensions and material to valve size and article number.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "طول و رزوه وابسته به سایز و نسخه شیر است.",
         "Length and thread depend on valve size and version.",
         [
@@ -971,9 +971,9 @@
       [
         "پکینگ ساقه و V-Seal",
         "Angle Valve Stem Packing / V-Seal",
-        "hm-angle-actuators-8-burkert-exploded.png",
-        "عکس واقعی بسته‌بندی قطعه آب‌بندی Bürkert است، نه عکس یک رینگ V منفرد. این مدخل مربوط به پکینگ ساقه است؛ تصویر فقط نمونه واقعی بسته‌بندی/قطعه آب‌بندی را نشان می‌دهد. برای سفارش، شماره قطعه و سایز باید از روی پلاک شیر تطبیق داده شود.",
-        "A genuine photograph of Bürkert seal packaging, not an isolated V-ring. This entry refers to stem packing; the image shows a real seal package/component reference. Verify the part number and size from the valve nameplate before ordering.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "نوع و ابعاد پکینگ باید با سایز اکچویتور تطبیق داده شود.",
         "Match packing type and dimensions to actuator size.",
         [
@@ -1010,9 +1010,9 @@
       [
         "آب‌بند پیستون، اورینگ و وایپر اکچویتور Type 2000",
         "Type 2000 Actuator Piston Seal, O-rings & Wiper",
-        "hm-angle-actuators-9-burkert-exploded.png",
-        "این مدخل اجزای آب‌بندی داخل اکچویتور را پوشش می‌دهد: آب‌بند پیستون، اورینگ‌ها و وایپر/اسکرپر. این قطعات در سرویس‌منوال با شماره‌های قطعه جداگانه فهرست شده‌اند، اما اندازه و تعدادشان به سایز و نسخه اکچویتور وابسته است. تصویر موجود عکس کیت تعمیر شامل چند قطعه آب‌بندی است، نه عکس جداگانه هر اورینگ.",
-        "This entry covers actuator internal seals: piston seal, O-rings and wiper/scraper. The service manual lists these as individual components, but their dimensions and quantities depend on actuator size and version. The image shows a repair kit containing several sealing parts, not a separate photograph of each O-ring.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "جنس آب‌بند طبق نسخه NBR/FKM و ابعاد طبق سایز اکچویتور است.",
         "Seal material may be NBR/FKM by configuration; dimensions depend on actuator size.",
         [
@@ -1049,9 +1049,9 @@
       [
         "سیت / آب‌بند نشیمن Type 2000",
         "Type 2000 Valve Seat Seal",
-        "hm-angle-actuators-10-burkert-exploded.png",
-        "آب‌بند نشیمن (Seat Seal) در محل تماس صفحه متحرک با نشیمن بدنه قرار می‌گیرد و مسیر سیال را می‌بندد. طبق دیتاشیت رسمی Type 2000، جنس‌های قابل استفاده بسته به پیکربندی شامل PTFE و گزینه‌های PEEK، NBR یا FKM است. تصویر مستقل قطعه تکی هنوز تأیید نشده است.",
-        "The seat seal closes the fluid path where the swivel plate meets the valve seat. The Type 2000 datasheet lists PTFE and, depending on configuration, PEEK, NBR or FKM options. A standalone part image has not yet been verified.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "انتخاب جنس بر اساس مدل شیر و سیال انجام شود.",
         "Select material according to valve model and process medium.",
         [
@@ -1088,9 +1088,9 @@
       [
         "درپوش اکچویتور Type 2000",
         "Type 2000 Actuator Cover",
-        "hm-angle-actuators-11-burkert-exploded.png",
-        "درپوش بالایی اکچویتور Type 2000؛ قطعه‌ای مستقل از بدنه محرک. عکس مستقل و تأییدشده در منبع رسمی بررسی‌شده در دسترس نبود؛ بنابراین عکس جایگزین نشده است.",
-        "Upper actuator cover for Type 2000; separate from the actuator housing. No independently verified official part photo was available, so no substitute image is shown.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۱ در نقشه مقطع: درپوش شفاف؛ نسخه و ابعاد با سایز اکچویتور تطبیق داده شود.",
         "Callout 1: transparent cover; verify version and dimensions against actuator size.",
         [
@@ -1127,9 +1127,9 @@
       [
         "بدنه اکچویتور Type 2000",
         "Type 2000 Actuator Housing",
-        "hm-angle-actuators-12-burkert-exploded.png",
-        "محفظه اصلی محرک پنوماتیکی. جنس بدنه در نسخه‌های مختلف PA یا PPS است. عکس مستقل و تأییدشده درج نشده؛ نقشه و جدول مواد سازنده مرجع بررسی است.",
-        "Main pneumatic actuator housing. Depending on version, the housing is PA or PPS. No independently verified part photo is shown; use the manufacturer drawing and material table.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۳ در نقشه؛ جنس PA/PPS بسته به نسخه؛ انتخاب بر اساس سایز و شماره آرتیکل.",
         "Callout 3; PA/PPS depending on version; select by actuator size and article number.",
         [
@@ -1166,9 +1166,9 @@
       [
         "پیستون اکچویتور Type 2000",
         "Type 2000 Actuator Piston",
-        "hm-angle-actuators-13-burkert-exploded.png",
-        "پیستون داخلی اکچویتور که نیروی هوای فشرده را به حرکت خطی تبدیل می‌کند. با آب‌بند پیستون که مدخل جداگانه دارد یکی نیست. عکس مستقل معتبر موجود نبود.",
-        "Internal actuator piston converting compressed-air force into linear motion. Distinct from the separately listed piston seal. No independently verified product photo was available.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۲۲ در دستورالعمل سرویس؛ ابعاد و سازگاری وابسته به سایز اکچویتور.",
         "Part 22 in service instructions; dimensions and compatibility depend on actuator size.",
         [
@@ -1205,9 +1205,9 @@
       [
         "لوله راهنمای مجموعه پکینگ Type 2000",
         "Type 2000 Packing Guide Tube",
-        "hm-angle-actuators-14-burkert-exploded.png",
-        "لوله راهنمای مجموعه ساقه و پکینگ که قطعات آب‌بندی را در موقعیت خود نگه می‌دارد. با ساقه یا اسپیندل تفاوت دارد. عکس مستقل معتبر درج نشده است.",
-        "Guide tube for the spindle and packing assembly. Distinct from the spindle itself. No independently verified product photo is shown.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۷ در نقشه مقطع؛ جنس و ابعاد طبق نسخه شیر.",
         "Callout 7; material and dimensions depend on valve version.",
         [
@@ -1244,9 +1244,9 @@
       [
         "وایپر ساقه Type 2000",
         "Type 2000 Stem Wiper",
-        "hm-angle-actuators-15-burkert-exploded.png",
-        "وایپر یا اسکرپر برای پاک‌کردن آلودگی از سطح ساقه در حرکت رفت‌وبرگشت. با اورینگ پیستون و پکینگ V یک قطعه واحد نیست. عکس مستقل معتبر در دسترس نبود.",
-        "The wiper/scraper removes contamination from the moving spindle surface. It is not the piston O-ring or V-packing set. No independently verified product photo was available.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۸؛ جنس PTFE پرشده یا PEEK طبق نسخه و سایز محرک.",
         "Callout 8; filled PTFE or PEEK depending on version and actuator size.",
         [
@@ -1283,9 +1283,9 @@
       [
         "پین اتصال دیسک متحرک Type 2000",
         "Type 2000 Swivel Plate Pin",
-        "hm-angle-actuators-16-burkert-exploded.png",
-        "پین اتصال، دیسک متحرک را به مجموعه ساقه متصل می‌کند و جزو مجموعه شیر SET6 نیز هست. این مدخل قطعه تکی را معرفی می‌کند؛ SET6 مجموعه کامل جداگانه است.",
-        "The connecting pin joins the swivel plate to the spindle assembly and is included in SET6. This entry describes the individual part; SET6 remains a separate complete kit.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۱۱؛ استنلس استیل 1.4401/1.4404 طبق جدول مواد؛ ابعاد وابسته به مدل.",
         "Callout 11; stainless steel 1.4401/1.4404 per material table; dimensions are model-specific.",
         [
@@ -1322,9 +1322,9 @@
       [
         "بدنه شیر انگل ولو Type 2000",
         "Type 2000 Angle Seat Valve Body",
-        "hm-angle-actuators-17-burkert-exploded.png",
-        "بدنه اصلی شیر زاویه‌ای که مسیر سیال و نشیمن شیر را دربر می‌گیرد. با بدنه اکچویتور اشتباه نشود. عکس مستقل معتبر از قطعه خام درج نشده است.",
-        "Main angle-seat valve body containing the process passage and valve seat. Do not confuse it with actuator housing. No independently verified bare-body photo is shown.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۱۳؛ جنس‌های مستندشده شامل Gunmetal و استنلس استیل CF8/CF3M؛ انتخاب بر اساس مدل.",
         "Callout 13; documented materials include gunmetal and stainless steel CF8/CF3M; select by model.",
         [
@@ -1361,9 +1361,9 @@
       [
         "دیسک یا صفحه متحرک Type 2000",
         "Type 2000 Swivel Plate",
-        "hm-angle-actuators-18-burkert-exploded.png",
-        "صفحه متحرک متصل به ساقه که روی نشیمن شیر قرار می‌گیرد و مسیر عبور سیال را باز یا بسته می‌کند. به‌صورت تکی و داخل SET6 وجود دارد؛ با SET6 دوباره‌شماری نشود.",
-        "The spindle-connected swivel plate moves onto the valve seat to open or close flow. It is available individually and in SET6; do not count the kit as the same item.",
+        "",
+        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
+        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
         "قطعه شماره ۱۴؛ جنس طبق نسخه شیر؛ شماره سفارش تابع DN و جنس بدنه.",
         "Callout 14; material depends on valve version; order number depends on DN and body material.",
         [
