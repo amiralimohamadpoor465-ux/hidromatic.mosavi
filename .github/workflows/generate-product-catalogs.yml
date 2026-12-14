@@ -40,13 +40,21 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import path from 'node:path';
+          import { execFileSync } from 'node:child_process';
           import seed from './src/seed.js';
+          execFileSync('node',['--check','public/app.js']);
+          execFileSync('node',['--check','public/dynamic.js']);
+          if((fs.readFileSync('public/index.html','utf8').match(/class="slide"/g)||[]).length!==4)throw new Error('Homepage must have exactly four banners.');
+          if(!fs.readFileSync('public/index.html','utf8').includes('id="hmCatalogLibrary"'))throw new Error('Local HM catalogue library is missing.');
           const cats=JSON.parse(fs.readFileSync('public/catalog.json','utf8'));
           const tork=JSON.parse(fs.readFileSync('public/tork-catalog.json','utf8'));
           const index=JSON.parse(fs.readFileSync('public/catalogs/catalog-index.json','utf8'));
           const expected=cats.reduce((n,c)=>n+(c.items||[]).length,0)+(seed.ex||[]).length+(tork.ex||[]).length;
           if(index.total!==expected)throw new Error('PDF index count mismatch: '+index.total+'/'+expected);
           if((tork.ex||[]).length!==162)throw new Error('Hydraulic catalogue must contain 162 products.');
+          for(const c of cats)for(const it of c.items||[])if(!index.products.some(p=>p.category===c.fa&&p.title===it[0]))throw new Error('Missing local HM PDF index entry: '+c.id+' / '+it[0]);
+          for(const p of seed.ex||[])if(!index.products.some(x=>x.key===p.key))throw new Error('Missing HM PDF index entry for pneumatic product: '+p.key);
+          for(const p of tork.ex||[])if(!index.products.some(x=>x.key===p.key))throw new Error('Missing HM PDF index entry for hydraulic product: '+p.key);
           for(const p of index.products){
             const f=path.join('public',p.pdf.replace(/^\//,''));
             if(!fs.existsSync(f))throw new Error('Missing product PDF: '+f);
@@ -67,7 +75,7 @@ jobs:
           const hydraulicHashes=new Set();
           for(const p of tork.ex||[]){
             if(!p.img)throw new Error('Hydraulic product has no image: '+p.key);
-            const imagePath=path.join('public',p.img.replace(/^\\//,''));
+            const imagePath=path.join('public',p.img.replace(/^[/]+/,''));
             if(!fs.existsSync(imagePath))throw new Error('Missing hydraulic product image: '+imagePath);
             const hash=crypto.createHash('sha256').update(fs.readFileSync(imagePath)).digest('hex');
             if(hydraulicHashes.has(hash))throw new Error('Repeated hydraulic product image: '+p.key);
