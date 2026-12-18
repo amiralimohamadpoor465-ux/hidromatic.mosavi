@@ -9,7 +9,7 @@ import seed from '../src/seed.js';
 
 // Catalogue generation workflow is enabled; generated product images and PDFs are committed back to main.
 const ROOT=process.cwd();
-const PUBLIC=path.join(process.cwd(),'public');
+const PUBLIC=path.join(ROOT,'public');
 const ASSETS=path.join(PUBLIC,'assets','products');
 const OUT=path.join(PUBLIC,'catalogs','products');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
