@@ -30,3 +30,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classLis
 })();
 
 window.addEventListener('afterprint',()=>document.body.classList.remove('hm-print-catalog'));
+
+
+/* Never leave a broken-image icon on product cards or printed product details. */
+document.addEventListener('error',function(event){
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement))return;
+ if(!img.closest('.product-image-wrap')&&!img.closest('#modalBody'))return;
+ const fallback=document.createElement('div');
+ fallback.className='hm-product-image-fallback';
+ fallback.textContent='تصویر مستقل و تأییدشده برای این محصول در دسترس نیست؛ برای جلوگیری از نمایش عکس اشتباه، تصویر جایگزین نشان داده نمی‌شود.';
+ img.replaceWith(fallback);
+},true);
