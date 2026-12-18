@@ -127,7 +127,7 @@ async function normalizeAngleActuatorAssets(){
  // AVIF bytes stored with .png extensions. Re-encode them as real PNG files so
  // browsers and PDF viewers receive the format declared by the filename.
  for(let i=0;i<Math.min(6,cat.items?.length||0);i++){
-  const item=cat.items[i],ref=String(item[2]||'').replace(/^assets\\/products\\//,'').replace(/^\\/+/, '');
+  const item=cat.items[i],ref=path.basename(String(item[2]||''));
   if(!ref)continue;
   const full=path.join(ASSETS,path.basename(ref));
   const bytes=await fs.readFile(full);
@@ -151,7 +151,7 @@ async function normalizeAngleActuatorAssets(){
 }
 async function main(){
  await createLegacySpecificImages();
- await createAnglePartImages();
+ await normalizeAngleActuatorAssets();
  const legacyCats=await localizeLegacyImages();
  const tork=JSON.parse(await fs.readFile(path.join(PUBLIC,'tork-catalog.json'),'utf8'));
  const products=[];
