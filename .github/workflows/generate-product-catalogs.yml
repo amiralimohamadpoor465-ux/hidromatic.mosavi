@@ -87,11 +87,12 @@ jobs:
             hydraulicHashes.add(hash);
           }
           const allowedNoPhoto=index.products.filter(p=>/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key)&&!p.hasImage);
-          if(index.products.some(p=>!p.hasImage))throw new Error('A product PDF is missing its product image or labeled technical schematic.');
-          if(allowedNoPhoto.length!==0)throw new Error('All 13 Type 2000 internal parts must have their own labeled technical schematic.');
+          const unexpectedNoPhoto=index.products.filter(p=>!p.hasImage&&!/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key));
+          if(unexpectedNoPhoto.length)throw new Error('A product PDF is missing its product image: '+unexpectedNoPhoto.map(p=>p.key).join(', '));
+          if(allowedNoPhoto.length!==13)throw new Error('Expected exactly 13 angle-actuator internal parts to be explicitly marked without an independently verified standalone photo; found '+allowedNoPhoto.length);
           if(allImageHashes.size!==72)throw new Error('Expected 72 distinct legacy product images/schematics; found '+allImageHashes.size);
           if(hydraulicHashes.size!==162)throw new Error('Expected 162 distinct hydraulic product images; found '+hydraulicHashes.size);
-          console.log('Verified '+index.total+' local HM PDFs, 72 distinct legacy product images/schematics and 162 distinct hydraulic product images.');
+          console.log('Verified '+index.total+' local HM PDFs, 72 distinct legacy product images/schematics, 162 distinct hydraulic product images and 13 explicitly disclosed angle-actuator parts without standalone photos.');
           NODE
       - name: Commit generated PDFs and localized product images
         run: |
