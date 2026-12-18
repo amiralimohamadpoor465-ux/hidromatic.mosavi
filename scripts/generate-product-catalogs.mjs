@@ -7,7 +7,7 @@ import sharp from 'sharp';
 import puppeteer from 'puppeteer';
 import seed from '../src/seed.js';
 
-const ROOT=process.cwd();
+// Catalogue generation workflow is enabled; generated product images and PDFs are committed back to main.\nconst ROOT=process.cwd();
 const PUBLIC=path.join(ROOT,'public');
 const ASSETS=path.join(PUBLIC,'assets','products');
 const OUT=path.join(PUBLIC,'catalogs','products');
