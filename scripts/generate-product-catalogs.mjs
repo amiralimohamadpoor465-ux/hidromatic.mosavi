@@ -7,7 +7,8 @@ import sharp from 'sharp';
 import puppeteer from 'puppeteer';
 import seed from '../src/seed.js';
 
-// Catalogue generation workflow is enabled; generated product images and PDFs are committed back to main.\nconst ROOT=process.cwd();
+// Catalogue generation workflow is enabled; generated product images and PDFs are committed back to main.
+const ROOT=process.cwd();
 const PUBLIC=path.join(ROOT,'public');
 const ASSETS=path.join(PUBLIC,'assets','products');
 const OUT=path.join(PUBLIC,'catalogs','products');
@@ -145,7 +146,7 @@ async function normalizeAngleActuatorAssets(){
    item[4]='No independently verified standalone manufacturer photograph is available for this component. No fabricated image or unrelated crop from an assembly drawing is shown; verify the part by article and serial number.';
   }
  }
- await fs.writeFile(file,JSON.stringify(cats,null,2)+'\\n');
+ await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
  console.log('Normalized six angle-valve/actuator assembly images to real PNG files; withheld unverified standalone component photos instead of using incorrect crops.');
  return cats;
 }
