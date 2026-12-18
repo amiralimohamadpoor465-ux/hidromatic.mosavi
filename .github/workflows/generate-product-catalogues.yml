@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/generate-product-catalogues.yml'
       - 'scripts/generate-product-catalogs.mjs'
       - 'src/seed.js'
       - 'public/catalog.json'
