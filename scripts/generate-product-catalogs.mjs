@@ -117,51 +117,36 @@ async function createLegacySpecificImages(){
  return cats;
 }
 
-async function createAnglePartImages(){
+async function normalizeAngleActuatorAssets(){
  const file=path.join(PUBLIC,'catalog.json');
  const cats=JSON.parse(await fs.readFile(file,'utf8'));
  const cat=cats.find(x=>x.id==='angle-actuators');
  if(!cat)throw new Error('angle-actuators category missing');
  await fs.mkdir(ASSETS,{recursive:true});
- // Use the manufacturer's own Type 2000 sectional drawing. These are authentic
- // technical illustrations, not fabricated product photographs.
- const source='/tmp/hm-burkert-type2000-official.pdf';
- const prefix='/tmp/hm-burkert-type2000-page';
- const url='https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY';
- const res=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
- if(!res.ok)throw new Error('Could not download official Bürkert Type 2000 datasheet: HTTP '+res.status);
- const bytes=Buffer.from(await res.arrayBuffer());
- if(bytes.length<50000||bytes.subarray(0,5).toString()!=='%PDF-')throw new Error('Official Type 2000 source is not a valid PDF');
- await fs.writeFile(source,bytes);
- // Page 7 of the official datasheet contains the sectional drawing and numbered parts.
- execFileSync('pdftoppm',['-f','7','-l','7','-singlefile','-png','-r','180',source,prefix]);
- const page=prefix+'.png',meta=await sharp(page).metadata();
- const sx=meta.width/1024,sy=meta.height/1447;
- const parts=[
-  {i:6,title:'فنر برگشت اکچویتور Type 2000',cx:248,cy:615},
-  {i:7,title:'ساقه / اسپیندل Type 2000',cx:236,cy:858},
-  {i:8,title:'پکینگ ساقه و V-Seal',cx:240,cy:760},
-  {i:9,title:'آب‌بند پیستون، اورینگ و وایپر',cx:265,cy:660},
-  {i:10,title:'سیت / آب‌بند نشیمن Type 2000',cx:266,cy:915},
-  {i:11,title:'درپوش اکچویتور Type 2000',cx:245,cy:500},
-  {i:12,title:'بدنه اکچویتور Type 2000',cx:245,cy:605},
-  {i:13,title:'پیستون اکچویتور Type 2000',cx:248,cy:655},
-  {i:14,title:'لوله راهنمای مجموعه پکینگ',cx:238,cy:790},
-  {i:15,title:'وایپر ساقه Type 2000',cx:238,cy:835},
-  {i:16,title:'پین اتصال دیسک متحرک Type 2000',cx:255,cy:930},
-  {i:17,title:'بدنه شیر انگل ولو Type 2000',cx:265,cy:960},
-  {i:18,title:'دیسک یا صفحه متحرک Type 2000',cx:190,cy:940}
- ];
- for(const part of parts){
-  const side=280,left=Math.max(0,Math.min(meta.width-side*sx,Math.round((part.cx-side/2)*sx))),top=Math.max(0,Math.min(meta.height-side*sy,Math.round((part.cy-side/2)*sy)));
-  const w=Math.min(meta.width-left,Math.round(side*sx)),h=Math.min(meta.height-top,Math.round(side*sy));
-  const mark=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><circle cx="'+(part.cx*sx-left)+'" cy="'+(part.cy*sy-top)+'" r="'+(35*sx)+'" fill="none" stroke="#c62828" stroke-width="5"/><circle cx="'+(part.cx*sx-left)+'" cy="'+(part.cy*sy-top)+'" r="'+(5*sx)+'" fill="#c62828"/></svg>');
-  const filename='hm-type2000-part-'+part.i+'.png';
-  await sharp(page).extract({left,top,width:w,height:h}).composite([{input:mark}]).resize({width:900,height:900,fit:'contain',background:'#ffffff'}).png().toFile(path.join(ASSETS,filename));
-  if(cat.items?.[part.i])cat.items[part.i][2]=filename;
+ // The six assembly/accessory images already referenced by the product records are
+ // AVIF bytes stored with .png extensions. Re-encode them as real PNG files so
+ // browsers and PDF viewers receive the format declared by the filename.
+ for(let i=0;i<Math.min(6,cat.items?.length||0);i++){
+  const item=cat.items[i],ref=String(item[2]||'').replace(/^assets\\/products\\//,'').replace(/^\\/+/, '');
+  if(!ref)continue;
+  const full=path.join(ASSETS,path.basename(ref));
+  const bytes=await fs.readFile(full);
+  const png=await sharp(bytes).png().toBuffer();
+  await fs.writeFile(full,png);
+ }
+ // The remaining records are individual internal components. Manufacturer
+ // documents provide sectional/exploded drawings, not standalone product photos.
+ // Never crop arbitrary coordinates and present them as genuine component photos.
+ for(let i=6;i<(cat.items?.length||0);i++){
+  const item=cat.items[i];
+  item[2]='';
+  if(!String(item[3]||'').includes('عکس مستقل و قابل‌تأیید')){
+   item[3]='برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. تصویر ساختگی یا برش نامرتبط از نقشه مونتاژی نمایش داده نمی‌شود؛ تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.';
+   item[4]='No independently verified standalone manufacturer photograph is available for this component. No fabricated image or unrelated crop from an assembly drawing is shown; verify the part by article and serial number.';
+  }
  }
  await fs.writeFile(file,JSON.stringify(cats,null,2)+'\\n');
- console.log('Prepared 13 unique component views from the official Bürkert Type 2000 sectional drawing; they are identified as technical illustrations, not product photographs.');
+ console.log('Normalized six angle-valve/actuator assembly images to real PNG files; withheld unverified standalone component photos instead of using incorrect crops.');
  return cats;
 }
 async function main(){
