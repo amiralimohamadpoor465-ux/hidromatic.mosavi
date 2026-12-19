@@ -161,7 +161,7 @@ async function normalizeAngleActuatorAssets(){
   7:{marks:[[660,870,'2']],label:'SPINDLE 2',fa:'اسپیندل؛ شماره ۲ در نقشه انفجاری رسمی.'},
   8:{marks:[[360,850,'13'],[360,930,'13'],[180,920,'16']],label:'PACKING GLAND / V-SEALS',fa:'مجموعه پکینگ و V-Seal؛ اجزای مجموعه در نمای نزدیک رسمی مشخص شده‌اند.'},
   9:{marks:[[660,510,'22'],[660,540,'23'],[660,565,'21'],[660,590,'30'],[360,1020,'7']],label:'ACTUATOR SEAL SET',fa:'مجموعه آب‌بندها و اورینگ‌های اکچویتور؛ شامل آب‌بند پیستون و اجزای آب‌بندی نشان‌داده‌شده در راهنمای سرویس.'},
-  10:{marks:[[680,970,'5']],label:'VALVE GRAPHITE SEAL 5',fa:'آب‌بند گرافیتی مجموعه شیر؛ شماره ۵ در راهنمای سرویس رسمی. این قطعه با آب‌بند نشیمن PTFE/PEEK یکی نیست و پیش از سفارش باید با نسخه شیر تطبیق داده شود.'},
+  10:{marks:[],label:'SEAT SEAL 12',fa:'آب‌بند نشیمن شیر؛ شماره ۱۲ در نقشه مواد رسمی Bürkert Type 2000. جنس‌های معرفی‌شده شامل PTFE و گزینه‌های PEEK، NBR یا FKM است.'},
   11:{marks:[[660,284,'31']],label:'ACTUATOR COVER 31',fa:'درپوش اکچویتور؛ شماره ۳۱ در نقشه انفجاری رسمی.'},
   12:{marks:[[660,720,'12']],label:'ACTUATOR HOUSING 12',fa:'بدنه/پوسته اکچویتور؛ شماره ۱۲ در نقشه انفجاری رسمی.'},
   13:{marks:[[660,510,'22']],label:'PISTON 22',fa:'پیستون اکچویتور؛ شماره ۲۲ در نقشه انفجاری رسمی.'},
@@ -189,6 +189,26 @@ async function normalizeAngleActuatorAssets(){
   item[4]='Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.';
   item[8]='نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول).';
  }
+
+ // The seat seal is callout 12 in the official Type 2000 material drawing.
+ const dsUrl='https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf';
+ const dr=await fetch(dsUrl,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
+ if(!dr.ok)throw new Error('Could not download official Bürkert Type 2000 data sheet: HTTP '+dr.status);
+ const db=Buffer.from(await dr.arrayBuffer());
+ if(db.length<50000||db.subarray(0,5).toString()!=='%PDF-')throw new Error('Official Bürkert Type 2000 data sheet is not a valid PDF');
+ const dp='/tmp/hm-burkert-type-2000-materials';
+ await fs.writeFile('/tmp/hm-burkert-type-2000-datasheet.pdf',db);
+ execFileSync('pdftoppm',['-f','9','-l','9','-singlefile','-png','-r','160','/tmp/hm-burkert-type-2000-datasheet.pdf',dp]);
+ const dpage=dp+'.png',dm=await sharp(dpage).metadata(),dx=dm.width/1024,dy=dm.height/1447;
+ const dcx=Math.round(385*dx),dcy=Math.round(1007*dy),drad=Math.round(25*dx);
+ const dsvg='<svg xmlns="http://www.w3.org/2000/svg" width="'+dm.width+'" height="'+dm.height+'"><circle cx="'+dcx+'" cy="'+dcy+'" r="'+drad+'" fill="#d6a64a" fill-opacity=".20" stroke="#b17b20" stroke-width="'+Math.max(5,Math.round(4*dx))+'"/><rect x="'+Math.round(55*dx)+'" y="'+Math.round(1300*dy)+'" width="'+Math.round(914*dx)+'" height="'+Math.round(76*dy)+'" rx="'+Math.round(12*dx)+'" fill="#102b4e" fill-opacity=".96"/><text x="'+Math.round(512*dx)+'" y="'+Math.round(1348*dy)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.round(22*dx)+'" font-weight="700" fill="#ffffff">OFFICIAL TYPE 2000 • SEAT SEAL CALLOUT 12</text></svg>';
+ const seatImage='hm-angle-actuator-part-10-official-seat-seal.png';
+ await sharp(dpage).composite([{input:Buffer.from(dsvg)}]).png().toFile(path.join(ASSETS,seatImage));
+ cat.items[10][2]=seatImage;
+ cat.items[10][3]=parts[10].fa+' تصویر از نقشه مواد رسمی Bürkert Type 2000 استخراج شده و شماره ۱۲ مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.';
+ cat.items[10][4]='Official Bürkert Type 2000 material drawing with seat-seal callout 12 highlighted. This is a technical illustration, not a standalone product photograph.';
+ cat.items[10][8]='نقشه مواد رسمی Bürkert Type 2000؛ آب‌بند نشیمن شماره ۱۲ مشخص شده است (تصویر فنی، نه عکس مستقل محصول).';
+
  await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
  console.log('Created 13 separately labelled images from the official Bürkert Type 2000 service-manual exploded drawings.');
 }
