@@ -133,73 +133,64 @@ async function normalizeAngleActuatorAssets(){
  const file=path.join(PUBLIC,'catalog.json');
  const cats=JSON.parse(await fs.readFile(file,'utf8'));
  const cat=cats.find(x=>x.id==='angle-actuators');
- if(!cat)throw new Error('angle-actuators category missing');
+ if(!cat||cat.items?.length<19)throw new Error('The 19 angle-actuator product records are required');
  await fs.mkdir(ASSETS,{recursive:true});
- // Re-encode the six existing official manufacturer images as true PNG files.
- for(let i=0;i<Math.min(6,cat.items?.length||0);i++){
+ // Keep the six existing manufacturer images as PNGs.
+ for(let i=0;i<6;i++){
   const item=cat.items[i],ref=path.basename(String(item[2]||''));
   if(!ref)throw new Error('Missing official image for angle-actuator record '+i);
   const full=path.join(ASSETS,ref),bytes=await fs.readFile(full);
   await fs.writeFile(full,await sharp(bytes).png().toBuffer());
  }
- // Use the manufacturer's own Type 2000 material-section drawing for the 13
- // internal parts. Each card highlights its numbered callout and is explicitly
- // labelled as a technical drawing, never as a standalone product photograph.
- const url='https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY';
- const response=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
- if(!response.ok)throw new Error('Could not download official Bürkert Type 2000 datasheet: HTTP '+response.status);
- const pdf=Buffer.from(await response.arrayBuffer());
- if(pdf.length<50000||pdf.subarray(0,5).toString()!=='%PDF-')throw new Error('Official Bürkert Type 2000 datasheet is not a valid PDF');
- const source='/tmp/hm-burkert-type-2000-official.pdf',prefix='/tmp/hm-burkert-type-2000-page';
- await fs.writeFile(source,pdf);
- execFileSync('pdftoppm',['-f','11','-l','11','-singlefile','-png','-r','160',source,prefix]);
- const rendered=prefix+'.png',meta=await sharp(rendered).metadata();
- if(!meta.width||!meta.height)throw new Error('Could not rasterize official Type 2000 material drawing');
- const sx=meta.width/1024,sy=meta.height/1447;
- const callouts={
-  6:{n:6,x:527,y:528,label:'SPRING'},
-  7:{n:10,x:505,y:669,label:'SPINDLE'},
-  8:{n:5,x:527,y:505,label:'PACKING GLAND'},
-  9:{n:4,x:572,y:412,label:'PISTON SEAL'},
-  10:{n:12,x:509,y:727,label:'SEAT SEAL'},
-  11:{n:1,x:535,y:226,label:'ACTUATOR COVER'},
-  12:{n:3,x:591,y:398,label:'ACTUATOR'},
-  13:{n:4,x:572,y:412,label:'PISTON ASSEMBLY'},
-  14:{n:7,x:534,y:563,label:'GUIDE TUBE'},
-  15:{n:8,x:522,y:602,label:'STEM WIPER'},
-  16:{n:11,x:526,y:714,label:'CONNECTING PIN'},
-  17:{n:13,x:585,y:761,label:'VALVE BODY'},
-  18:{n:14,x:478,y:724,label:'SWIVEL PLATE'}
+ // Official Bürkert service manual: exploded Type 2000 actuator/valve drawings, page 8.
+ const manualUrl='https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf';
+ const mr=await fetch(manualUrl,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
+ if(!mr.ok)throw new Error('Could not download official Bürkert Type 2000 service manual: HTTP '+mr.status);
+ const mb=Buffer.from(await mr.arrayBuffer());
+ if(mb.length<50000||mb.subarray(0,5).toString()!=='%PDF-')throw new Error('Official Bürkert service manual is not a valid PDF');
+ const manual='/tmp/hm-burkert-type-2000-service.pdf',mp='/tmp/hm-burkert-type-2000-service-page';
+ await fs.writeFile(manual,mb);
+ execFileSync('pdftoppm',['-f','8','-l','8','-singlefile','-png','-r','160',manual,mp]);
+ const manualPage=mp+'.png',mm=await sharp(manualPage).metadata();
+ if(!mm.width||!mm.height)throw new Error('Could not render official Bürkert service drawing');
+ // Callout positions are measured against the rendered page. Each image highlights
+ // the actual numbered part in the manufacturer's exploded drawing.
+ const sx=mm.width/1024,sy=mm.height/1447;
+ const parts={
+  6:{marks:[[660,368,'28'],[660,394,'29']],label:'RETURN SPRINGS 28 / 29',fa:'فنرهای برگشت؛ شماره‌های ۲۸ و ۲۹ در نقشه انفجاری رسمی.'},
+  7:{marks:[[660,870,'2']],label:'SPINDLE 2',fa:'اسپیندل؛ شماره ۲ در نقشه انفجاری رسمی.'},
+  8:{marks:[[360,850,'13'],[360,930,'13'],[180,920,'16']],label:'PACKING GLAND / V-SEALS',fa:'مجموعه پکینگ و V-Seal؛ اجزای مجموعه در نمای نزدیک رسمی مشخص شده‌اند.'},
+  9:{marks:[[660,510,'22'],[660,540,'23'],[660,565,'21'],[660,590,'30'],[360,1020,'7']],label:'ACTUATOR SEAL SET',fa:'مجموعه آب‌بندها و اورینگ‌های اکچویتور؛ شامل آب‌بند پیستون و اجزای آب‌بندی نشان‌داده‌شده در راهنمای سرویس.'},
+  10:{marks:[[680,970,'5']],label:'VALVE GRAPHITE SEAL 5',fa:'آب‌بند گرافیتی مجموعه شیر؛ شماره ۵ در راهنمای سرویس رسمی. این قطعه با آب‌بند نشیمن PTFE/PEEK یکی نیست و پیش از سفارش باید با نسخه شیر تطبیق داده شود.'},
+  11:{marks:[[660,284,'31']],label:'ACTUATOR COVER 31',fa:'درپوش اکچویتور؛ شماره ۳۱ در نقشه انفجاری رسمی.'},
+  12:{marks:[[660,720,'12']],label:'ACTUATOR HOUSING 12',fa:'بدنه/پوسته اکچویتور؛ شماره ۱۲ در نقشه انفجاری رسمی.'},
+  13:{marks:[[660,510,'22']],label:'PISTON 22',fa:'پیستون اکچویتور؛ شماره ۲۲ در نقشه انفجاری رسمی.'},
+  14:{marks:[[660,825,'6/8']],label:'PACKING GLAND TUBE 8',fa:'لوله مجموعه پکینگ؛ شماره ۸ در نقشه انفجاری رسمی.'},
+  15:{marks:[[360,1020,'7']],label:'SCRAPER / WIPER 7',fa:'وایپر/اسکریپر؛ شماره ۷ در نمای نزدیک رسمی مجموعه پکینگ.'},
+  16:{marks:[[660,910,'4']],label:'CONNECTING PIN 4',fa:'پین اتصال؛ شماره ۴ در نقشه انفجاری رسمی.'},
+  17:{marks:[[660,1055,'1']],label:'VALVE BODY 1',fa:'بدنه شیر؛ شماره ۱ در نقشه انفجاری رسمی.'},
+  18:{marks:[[660,940,'3']],label:'SWIVEL PLATE 3',fa:'صفحه متحرک؛ شماره ۳ در نقشه انفجاری رسمی.'}
  };
- const disclosures={
-  6:'فنر برگشت؛ شماره ۶ در نقشه مقطع رسمی Bürkert Type 2000.',
-  7:'اسپیندل؛ شماره ۱۰ در نقشه مقطع رسمی Bürkert Type 2000.',
-  8:'مجموعه پکینگ و آب‌بندی ساقه؛ محل مجموعه در مقطع رسمی مشخص شده است.',
-  9:'آب‌بند پیستون؛ شماره ۴ در نقشه مقطع رسمی Bürkert Type 2000.',
-  10:'آب‌بند نشیمن؛ شماره ۱۲ در نقشه مقطع رسمی Bürkert Type 2000.',
-  11:'درپوش بالایی اکچویتور؛ شماره ۱ در نقشه مقطع رسمی Bürkert Type 2000.',
-  12:'مجموعه بدنه محرک پنوماتیک؛ شماره ۳ در نقشه مقطع رسمی Bürkert Type 2000.',
-  13:'نمای مقطع مجموعه پیستون و آب‌بند آن؛ برای سفارش، شماره آرتیکل و سریال باید تطبیق داده شود.',
-  14:'لوله راهنمای مجموعه پکینگ؛ شماره ۷ در نقشه مقطع رسمی Bürkert Type 2000.',
-  15:'وایپر ساقه؛ شماره ۸ در نقشه مقطع رسمی Bürkert Type 2000.',
-  16:'پین اتصال؛ شماره ۱۱ در نقشه مقطع رسمی Bürkert Type 2000.',
-  17:'بدنه شیر؛ شماره ۱۳ در نقشه مقطع رسمی Bürkert Type 2000.',
-  18:'دیسک یا صفحه متحرک؛ شماره ۱۴ در نقشه مقطع رسمی Bürkert Type 2000.'
- };
- for(let i=6;i<Math.min(19,cat.items.length);i++){
-  const item=cat.items[i],part=callouts[i];
-  if(!part)throw new Error('No verified technical drawing callout mapping for angle-actuator item '+i);
-  const cx=Math.round(part.x*sx),cy=Math.round(part.y*sy),r=Math.round(25*sx),stroke=Math.max(5,Math.round(4*sx));
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+meta.width+'" height="'+meta.height+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#d6a64a" fill-opacity=".16" stroke="#b17b20" stroke-width="'+stroke+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(7,Math.round(5*sx))+'" fill="#b17b20"/><rect x="'+Math.round(80*sx)+'" y="'+Math.round(1280*sy)+'" width="'+Math.round(860*sx)+'" height="'+Math.round(70*sy)+'" rx="'+Math.round(12*sx)+'" fill="#102b4e" fill-opacity=".94"/><text x="'+Math.round(510*sx)+'" y="'+Math.round(1327*sy)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.round(24*sx)+'" font-weight="700" fill="#ffffff">OFFICIAL TYPE 2000 SECTION • CALLOUT '+part.n+'</text></svg>';
-  const out='hm-angle-actuator-part-'+i+'-technical.png';
-  await sharp(rendered).composite([{input:Buffer.from(svg)}]).png().toFile(path.join(ASSETS,out));
+ for(let i=6;i<19;i++){
+  const p=parts[i];
+  if(!p)throw new Error('No official service-manual reference for angle-actuator product '+i);
+  const marks=p.marks.map(([x,y,n])=>{
+   const cx=Math.round(x*sx),cy=Math.round(y*sy),r=Math.round(23*sx),sw=Math.max(5,Math.round(4*sx));
+   return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#d6a64a" fill-opacity=".20" stroke="#b17b20" stroke-width="'+sw+'"/><text x="'+cx+'" y="'+(cy+Math.round(8*sy))+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.round(20*sx)+'" font-weight="700" fill="#8a4e00">'+n+'</text>';
+  }).join('');
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+mm.width+'" height="'+mm.height+'">'+marks+
+   '<rect x="'+Math.round(55*sx)+'" y="'+Math.round(1300*sy)+'" width="'+Math.round(914*sx)+'" height="'+Math.round(76*sy)+'" rx="'+Math.round(12*sx)+'" fill="#102b4e" fill-opacity=".96"/>'+
+   '<text x="'+Math.round(512*sx)+'" y="'+Math.round(1348*sy)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.round(22*sx)+'" font-weight="700" fill="#ffffff">'+p.label+'</text></svg>';
+  const out='hm-angle-actuator-part-'+i+'-official-drawing.png';
+  await sharp(manualPage).composite([{input:Buffer.from(svg)}]).png().toFile(path.join(ASSETS,out));
+  const item=cat.items[i];
   item[2]=out;
-  item[3]=disclosures[i]+' تصویر درج‌شده نقشه فنی رسمی سازنده با محل قطعه مشخص‌شده است و عکس مستقل قطعه محسوب نمی‌شود.';
-  item[4]='Official Bürkert Type 2000 sectional drawing with the relevant callout highlighted. This is a technical drawing, not a standalone product photograph.';
-  item[8]='نقشه فنی رسمی Bürkert Type 2000؛ محل قطعه با نشان مشخص شده است (تصویر فنی، نه عکس مستقل محصول).';
+  item[3]=p.fa+' تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.';
+  item[4]='Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.';
+  item[8]='نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول).';
  }
  await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
- console.log('Created 13 individually highlighted official Type 2000 technical-drawing images for the internal angle-valve and actuator parts.');
+ console.log('Created 13 separately labelled images from the official Bürkert Type 2000 service-manual exploded drawings.');
 }
 async function main(){
  await loadEmbeddedPersianFont();
