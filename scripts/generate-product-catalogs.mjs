@@ -143,7 +143,7 @@ async function normalizeAngleActuatorAssets(){
   await fs.writeFile(full,await sharp(bytes).png().toBuffer());
  }
  // Official Bürkert service manual: exploded Type 2000 actuator/valve drawings, page 8.
- const manualUrl='https://www.burkert.com/en/Media/plm/MAN/MA/ma2000-service-eu-ml.pdf';
+ const manualUrl='https://www.burkert.com/en/content/download/354737/file/MA2000-Service-EU-ML.pdf';
  const mr=await fetch(manualUrl,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
  if(!mr.ok)throw new Error('Could not download official Bürkert Type 2000 service manual: HTTP '+mr.status);
  const mb=Buffer.from(await mr.arrayBuffer());
