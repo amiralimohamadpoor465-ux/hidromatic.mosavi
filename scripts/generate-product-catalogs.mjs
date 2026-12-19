@@ -15,6 +15,16 @@ const OUT=path.join(PUBLIC,'catalogs','products');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=v=>String(v??'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,110)||'product';
 const arr=v=>Array.isArray(v)?v.filter(Boolean):[];
+let EMBEDDED_PERSIAN_FONT_CSS='';
+async function loadEmbeddedPersianFont(){
+ const regularCandidates=['/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf','/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf','/usr/share/fonts/opentype/noto/NotoNaskhArabic-Regular.ttf'];
+ const boldCandidates=['/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf','/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf','/usr/share/fonts/opentype/noto/NotoNaskhArabic-Bold.ttf'];
+ async function first(paths){for(const p of paths){try{return {path:p,bytes:await fs.readFile(p)}}catch{}}return null}
+ const regular=await first(regularCandidates);if(!regular)throw new Error('Persian Noto font file is missing; refusing to generate PDFs with fallback fonts.');
+ const bold=await first(boldCandidates);
+ EMBEDDED_PERSIAN_FONT_CSS='@font-face{font-family:"HM Noto";src:url(data:font/ttf;base64,'+regular.bytes.toString('base64')+') format("truetype");font-weight:400;font-style:normal}'+(bold?'@font-face{font-family:"HM Noto";src:url(data:font/ttf;base64,'+bold.bytes.toString('base64')+') format("truetype");font-weight:700;font-style:normal}':'');
+ console.log('Embedded Persian font: '+regular.path+(bold?' + '+bold.path:''));
+}
 const lines=v=>Array.isArray(v)?v:String(v??'').split(/[؛;\n]+/).map(x=>x.trim()).filter(Boolean);
 const extFrom=(type,url)=>({ 'image/png':'png','image/webp':'webp','image/gif':'gif','image/jpeg':'jpg' }[String(type||'').split(';')[0].toLowerCase()]||path.extname(new URL(url).pathname).slice(1).toLowerCase()||'jpg');
 async function localizeLegacyImages(){
@@ -70,13 +80,14 @@ function makeHtml(p){
  const enSpecs=lines(p.enS);
  const image=p.image?'<img class="product" src="'+p.image+'" alt="'+esc(title)+'">':'<div class="no-image">تصویر مستقلِ تأییدشده برای این قطعه در فایل‌های موجود ثبت نشده است.<br>برای جلوگیری از نمایش تصویر اشتباه، عکس جایگزین استفاده نشده است.</div>';
  const functions=listHtml(detail.fn),components=listHtml(detail.comp);
- const sources=arr(p.sources).filter(s=>s&&s.url).map(s=>'<li><a href="'+esc(s.url)+'">'+esc(s.label||'مرجع رسمی سازنده')+'</a></li>').join('');
+ const sources=arr(p.sources).filter(s=>s&&s.url).map(s=>'<li>'+esc(s.label||'مرجع رسمی سازنده')+'</li>').join('');
+ const imageCaption=p.imageCaption?'<div class="image-caption">'+esc(p.imageCaption)+'</div>':'';
  const sourceSection=sources?'<h2>مراجع رسمی سازنده و مستندات فنی</h2><ul class="sources">'+sources+'</ul>':'';
  const table=detail.tb?'<h2>جدول‌ها و داده‌های تکمیلی</h2><pre>'+esc(detail.tb)+'</pre>':'';
- return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>'+
- '@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;color:#172b46;font-size:11pt;line-height:1.85;margin:0}header{border-bottom:3px solid #b58a42;padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}header strong{font-size:20pt;color:#12345a}header span{font-size:10pt;color:#8b6b35}.tag{display:inline-block;background:#edf3f8;border-radius:20px;padding:2px 12px;color:#23496e;font-size:9pt}.product{display:block;width:100%;max-width:100%;height:auto;max-height:125mm;object-fit:contain;object-position:center;margin:12px auto 18px;page-break-inside:avoid}.no-image{border:1px dashed #9aaabd;border-radius:10px;padding:22px;text-align:center;color:#6c7b8d;background:#f7f9fb;margin:14px 0}h1{font-size:20pt;line-height:1.5;margin:8px 0;color:#102b4e}h2{font-size:13pt;color:#8b6b35;border-bottom:1px solid #e5eaf0;padding-bottom:4px;margin:15px 0 6px}p{margin:5px 0}ul{margin:4px 0;padding-right:22px}li{margin:2px 0}pre{white-space:pre-wrap;direction:rtl;font-family:inherit;background:#f5f7fa;border-radius:8px;padding:10px;font-size:9pt}.english{direction:ltr;text-align:left;color:#53657a;font-size:9pt;border-top:1px solid #e5eaf0;padding-top:8px;margin-top:12px}.specgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.spec{background:#f5f7fa;border-radius:7px;padding:5px 9px} .sources a{color:#245b8e;text-decoration:none;overflow-wrap:anywhere}.sources li{font-size:9pt;margin:3px 0}.hm-origin{margin-top:13px;padding:8px 10px;border:1px solid #e4eaf0;border-radius:7px;background:#f7f9fb;color:#65758a;font-size:8.5pt}footer{border-top:1px solid #dce3eb;margin-top:16px;padding-top:7px;display:flex;justify-content:space-between;font-size:9pt;color:#53657a}'+
+ return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>'+EMBEDDED_PERSIAN_FONT_CSS+
+ '@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:"HM Noto",sans-serif;color:#172b46;font-size:11pt;line-height:1.85;margin:0}header{border-bottom:3px solid #b58a42;padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}header strong{font-size:20pt;color:#12345a}header span{font-size:10pt;color:#8b6b35}.tag{display:inline-block;background:#edf3f8;border-radius:20px;padding:2px 12px;color:#23496e;font-size:9pt}.product{display:block;width:100%;max-width:100%;height:auto;max-height:125mm;object-fit:contain;object-position:center;margin:12px auto 18px;page-break-inside:avoid}.image-caption{text-align:center;color:#7b633b;font-size:9pt;font-weight:700;margin:-10px 0 14px}.no-image{border:1px dashed #9aaabd;border-radius:10px;padding:22px;text-align:center;color:#6c7b8d;background:#f7f9fb;margin:14px 0}h1{font-size:20pt;line-height:1.5;margin:8px 0;color:#102b4e}h2{font-size:13pt;color:#8b6b35;border-bottom:1px solid #e5eaf0;padding-bottom:4px;margin:15px 0 6px}p{margin:5px 0}ul{margin:4px 0;padding-right:22px}li{margin:2px 0}pre{white-space:pre-wrap;direction:rtl;font-family:inherit;background:#f5f7fa;border-radius:8px;padding:10px;font-size:9pt}.english{direction:ltr;text-align:left;color:#53657a;font-size:9pt;border-top:1px solid #e5eaf0;padding-top:8px;margin-top:12px}.specgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.spec{background:#f5f7fa;border-radius:7px;padding:5px 9px} .sources a{color:#245b8e;text-decoration:none;overflow-wrap:anywhere}.sources li{font-size:9pt;margin:3px 0}.hm-origin{margin-top:13px;padding:8px 10px;border:1px solid #e4eaf0;border-radius:7px;background:#f7f9fb;color:#65758a;font-size:8.5pt}footer{border-top:1px solid #dce3eb;margin-top:16px;padding-top:7px;display:flex;justify-content:space-between;font-size:9pt;color:#53657a}'+
  '</style></head><body><header><strong>HM | هیدروماتیک موسوی</strong><span>کاتالوگ اختصاصی محصول</span></header>'+
- '<span class="tag">'+esc(p.category||'تجهیزات صنعتی')+'</span><h1>'+esc(title)+'</h1><div class="english">'+esc(english)+'</div>'+image+
+ '<span class="tag">'+esc(p.category||'تجهیزات صنعتی')+'</span><h1>'+esc(title)+'</h1><div class="english">'+esc(english)+'</div>'+image+imageCaption+
  '<h2>معرفی محصول</h2>'+paragraph(desc)+
  (detail.fn?.length?'<h2>عملکرد و ویژگی‌ها</h2>'+functions:'')+
  (detail.comp?.length?'<h2>اجزا و قطعات</h2>'+components:'')+
@@ -124,33 +135,74 @@ async function normalizeAngleActuatorAssets(){
  const cat=cats.find(x=>x.id==='angle-actuators');
  if(!cat)throw new Error('angle-actuators category missing');
  await fs.mkdir(ASSETS,{recursive:true});
- // The six assembly/accessory images already referenced by the product records are
- // AVIF bytes stored with .png extensions. Re-encode them as real PNG files so
- // browsers and PDF viewers receive the format declared by the filename.
+ // Re-encode the six existing official manufacturer images as true PNG files.
  for(let i=0;i<Math.min(6,cat.items?.length||0);i++){
   const item=cat.items[i],ref=path.basename(String(item[2]||''));
-  if(!ref)continue;
-  const full=path.join(ASSETS,path.basename(ref));
-  const bytes=await fs.readFile(full);
-  const png=await sharp(bytes).png().toBuffer();
-  await fs.writeFile(full,png);
+  if(!ref)throw new Error('Missing official image for angle-actuator record '+i);
+  const full=path.join(ASSETS,ref),bytes=await fs.readFile(full);
+  await fs.writeFile(full,await sharp(bytes).png().toBuffer());
  }
- // The remaining records are individual internal components. Manufacturer
- // documents provide sectional/exploded drawings, not standalone product photos.
- // Never crop arbitrary coordinates and present them as genuine component photos.
- for(let i=6;i<(cat.items?.length||0);i++){
-  const item=cat.items[i];
-  item[2]='';
-  if(!String(item[3]||'').includes('عکس مستقل و قابل‌تأیید')){
-   item[3]='برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. تصویر ساختگی یا برش نامرتبط از نقشه مونتاژی نمایش داده نمی‌شود؛ تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.';
-   item[4]='No independently verified standalone manufacturer photograph is available for this component. No fabricated image or unrelated crop from an assembly drawing is shown; verify the part by article and serial number.';
-  }
+ // Use the manufacturer's own Type 2000 material-section drawing for the 13
+ // internal parts. Each card highlights its numbered callout and is explicitly
+ // labelled as a technical drawing, never as a standalone product photograph.
+ const url='https://www.burkert.com/en/Media/plm/DTS/DS/ds2000-standard-eu-en.pdf?id=DTS0000000000000001000444947ENY';
+ const response=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 HidromaticMosaviCatalogBuilder/1.0','accept':'application/pdf'},signal:AbortSignal.timeout(60000)});
+ if(!response.ok)throw new Error('Could not download official Bürkert Type 2000 datasheet: HTTP '+response.status);
+ const pdf=Buffer.from(await response.arrayBuffer());
+ if(pdf.length<50000||pdf.subarray(0,5).toString()!=='%PDF-')throw new Error('Official Bürkert Type 2000 datasheet is not a valid PDF');
+ const source='/tmp/hm-burkert-type-2000-official.pdf',prefix='/tmp/hm-burkert-type-2000-page';
+ await fs.writeFile(source,pdf);
+ execFileSync('pdftoppm',['-f','11','-l','11','-singlefile','-png','-r','160',source,prefix]);
+ const rendered=prefix+'.png',meta=await sharp(rendered).metadata();
+ if(!meta.width||!meta.height)throw new Error('Could not rasterize official Type 2000 material drawing');
+ const sx=meta.width/1024,sy=meta.height/1447;
+ const callouts={
+  6:{n:6,x:527,y:528,label:'SPRING'},
+  7:{n:10,x:505,y:669,label:'SPINDLE'},
+  8:{n:5,x:527,y:505,label:'PACKING GLAND'},
+  9:{n:4,x:572,y:412,label:'PISTON SEAL'},
+  10:{n:12,x:509,y:727,label:'SEAT SEAL'},
+  11:{n:1,x:535,y:226,label:'ACTUATOR COVER'},
+  12:{n:3,x:591,y:398,label:'ACTUATOR'},
+  13:{n:4,x:572,y:412,label:'PISTON ASSEMBLY'},
+  14:{n:7,x:534,y:563,label:'GUIDE TUBE'},
+  15:{n:8,x:522,y:602,label:'STEM WIPER'},
+  16:{n:11,x:526,y:714,label:'CONNECTING PIN'},
+  17:{n:13,x:585,y:761,label:'VALVE BODY'},
+  18:{n:14,x:478,y:724,label:'SWIVEL PLATE'}
+ };
+ const disclosures={
+  6:'فنر برگشت؛ شماره ۶ در نقشه مقطع رسمی Bürkert Type 2000.',
+  7:'اسپیندل؛ شماره ۱۰ در نقشه مقطع رسمی Bürkert Type 2000.',
+  8:'مجموعه پکینگ و آب‌بندی ساقه؛ محل مجموعه در مقطع رسمی مشخص شده است.',
+  9:'آب‌بند پیستون؛ شماره ۴ در نقشه مقطع رسمی Bürkert Type 2000.',
+  10:'آب‌بند نشیمن؛ شماره ۱۲ در نقشه مقطع رسمی Bürkert Type 2000.',
+  11:'درپوش بالایی اکچویتور؛ شماره ۱ در نقشه مقطع رسمی Bürkert Type 2000.',
+  12:'مجموعه بدنه محرک پنوماتیک؛ شماره ۳ در نقشه مقطع رسمی Bürkert Type 2000.',
+  13:'نمای مقطع مجموعه پیستون و آب‌بند آن؛ برای سفارش، شماره آرتیکل و سریال باید تطبیق داده شود.',
+  14:'لوله راهنمای مجموعه پکینگ؛ شماره ۷ در نقشه مقطع رسمی Bürkert Type 2000.',
+  15:'وایپر ساقه؛ شماره ۸ در نقشه مقطع رسمی Bürkert Type 2000.',
+  16:'پین اتصال؛ شماره ۱۱ در نقشه مقطع رسمی Bürkert Type 2000.',
+  17:'بدنه شیر؛ شماره ۱۳ در نقشه مقطع رسمی Bürkert Type 2000.',
+  18:'دیسک یا صفحه متحرک؛ شماره ۱۴ در نقشه مقطع رسمی Bürkert Type 2000.'
+ };
+ for(let i=6;i<Math.min(19,cat.items.length);i++){
+  const item=cat.items[i],part=callouts[i];
+  if(!part)throw new Error('No verified technical drawing callout mapping for angle-actuator item '+i);
+  const cx=Math.round(part.x*sx),cy=Math.round(part.y*sy),r=Math.round(25*sx),stroke=Math.max(5,Math.round(4*sx));
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+meta.width+'" height="'+meta.height+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#d6a64a" fill-opacity=".16" stroke="#b17b20" stroke-width="'+stroke+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(7,Math.round(5*sx))+'" fill="#b17b20"/><rect x="'+Math.round(80*sx)+'" y="'+Math.round(1280*sy)+'" width="'+Math.round(860*sx)+'" height="'+Math.round(70*sy)+'" rx="'+Math.round(12*sx)+'" fill="#102b4e" fill-opacity=".94"/><text x="'+Math.round(510*sx)+'" y="'+Math.round(1327*sy)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.round(24*sx)+'" font-weight="700" fill="#ffffff">OFFICIAL TYPE 2000 SECTION • CALLOUT '+part.n+'</text></svg>';
+  const out='hm-angle-actuator-part-'+i+'-technical.png';
+  await sharp(rendered).composite([{input:Buffer.from(svg)}]).png().toFile(path.join(ASSETS,out));
+  item[2]=out;
+  item[3]=disclosures[i]+' تصویر درج‌شده نقشه فنی رسمی سازنده با محل قطعه مشخص‌شده است و عکس مستقل قطعه محسوب نمی‌شود.';
+  item[4]='Official Bürkert Type 2000 sectional drawing with the relevant callout highlighted. This is a technical drawing, not a standalone product photograph.';
+  item[8]='نقشه فنی رسمی Bürkert Type 2000؛ محل قطعه با نشان مشخص شده است (تصویر فنی، نه عکس مستقل محصول).';
  }
  await fs.writeFile(file,JSON.stringify(cats,null,2)+'\n');
- console.log('Normalized six angle-valve/actuator assembly images to real PNG files; withheld unverified standalone component photos instead of using incorrect crops.');
- return cats;
+ console.log('Created 13 individually highlighted official Type 2000 technical-drawing images for the internal angle-valve and actuator parts.');
 }
 async function main(){
+ await loadEmbeddedPersianFont();
  await createLegacySpecificImages();
  await normalizeAngleActuatorAssets();
  const legacyCats=await localizeLegacyImages();
@@ -159,7 +211,7 @@ async function main(){
  for(const cat of legacyCats){
   for(let i=0;i<(cat.items||[]).length;i++){
    const it=cat.items[i],key=cat.id+'-'+i,detail=seed.det?.[it[1]]||{};
-   products.push({key,filename:slug(key),category:cat.fa||cat.id,fa:it[0],en:it[1],faD:it[3],enD:it[4],faS:it[5],enS:it[6],sources:arr(it[7]),detail,imageRef:it[2]});
+   products.push({key,filename:slug(key),category:cat.fa||cat.id,fa:it[0],en:it[1],faD:it[3],enD:it[4],faS:it[5],enS:it[6],sources:arr(it[7]),detail,imageRef:it[2],imageCaption:it[8]||''});
   }
  }
  for(const it of seed.ex||[]){
@@ -181,6 +233,8 @@ async function main(){
    p.image=await getImageData(p.imageRef);
    if(!p.image)withoutImage++;
    await page.setContent(makeHtml(p),{waitUntil:'load'});
+   const fontReady=await page.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('11pt "HM Noto"')});
+   if(!fontReady)throw new Error('Embedded Persian font did not load for '+p.key);
    await page.pdf({path:path.join(OUT,p.filename+'.pdf'),format:'A4',printBackground:true,preferCSSPageSize:true});
    count++;
    if(count%25===0)console.log('Generated '+count+'/'+products.length+' product catalogues.');
