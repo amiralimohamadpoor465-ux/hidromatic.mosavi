@@ -89,10 +89,14 @@ jobs:
           const allowedNoPhoto=index.products.filter(p=>/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key)&&!p.hasImage);
           const unexpectedNoPhoto=index.products.filter(p=>!p.hasImage&&!/^angle-actuators-(?:[6-9]|1[0-8])$/.test(p.key));
           if(unexpectedNoPhoto.length)throw new Error('A product PDF is missing its product image: '+unexpectedNoPhoto.map(p=>p.key).join(', '));
-          if(allowedNoPhoto.length!==13)throw new Error('Expected exactly 13 angle-actuator internal parts to be explicitly marked without an independently verified standalone photo; found '+allowedNoPhoto.length);
+          if(allowedNoPhoto.length!==0)throw new Error('All 13 angle-actuator internal parts must include their labelled official technical drawings; found '+allowedNoPhoto.length+' missing.');
           if(allImageHashes.size!==72)throw new Error('Expected 72 distinct legacy product images/schematics; found '+allImageHashes.size);
           if(hydraulicHashes.size!==162)throw new Error('Expected 162 distinct hydraulic product images; found '+hydraulicHashes.size);
-          console.log('Verified '+index.total+' local HM PDFs, 72 distinct legacy product images/schematics, 162 distinct hydraulic product images and 13 explicitly disclosed angle-actuator parts without standalone photos.');
+          const samplePdf=path.join('public',index.products[0].pdf.replace(/^\\//,''));
+          const fontReport=execFileSync('pdffonts',[samplePdf],{encoding:'utf8'});
+          if(!/NotoNaskhArabic|NotoSansArabic/i.test(fontReport))throw new Error('Persian Noto font is not embedded in generated PDF: '+samplePdf);
+          if(index.products.some(p=>!p.hasImage))throw new Error('Every product catalogue must include a verified photo or explicitly labelled official technical drawing.');
+          console.log('Verified '+index.total+' local HM PDFs, embedded Persian Noto font, 72 distinct legacy product images/diagrams and 162 distinct hydraulic product images.');
           NODE
       - name: Commit generated PDFs and localized product images
         run: |
