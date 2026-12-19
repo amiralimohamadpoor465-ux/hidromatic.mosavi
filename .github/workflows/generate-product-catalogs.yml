@@ -92,7 +92,7 @@ jobs:
           if(allowedNoPhoto.length!==0)throw new Error('All 13 angle-actuator internal parts must include their labelled official technical drawings; found '+allowedNoPhoto.length+' missing.');
           if(allImageHashes.size!==72)throw new Error('Expected 72 distinct legacy product images/schematics; found '+allImageHashes.size);
           if(hydraulicHashes.size!==162)throw new Error('Expected 162 distinct hydraulic product images; found '+hydraulicHashes.size);
-          const samplePdf=path.join('public',index.products[0].pdf.replace(/^\\//,''));
+          const samplePdf=path.join('public',(index.products[0].pdf.startsWith('/')?index.products[0].pdf.slice(1):index.products[0].pdf));
           const fontReport=execFileSync('pdffonts',[samplePdf],{encoding:'utf8'});
           if(!/NotoNaskhArabic|NotoSansArabic/i.test(fontReport))throw new Error('Persian Noto font is not embedded in generated PDF: '+samplePdf);
           if(index.products.some(p=>!p.hasImage))throw new Error('Every product catalogue must include a verified photo or explicitly labelled official technical drawing.');
