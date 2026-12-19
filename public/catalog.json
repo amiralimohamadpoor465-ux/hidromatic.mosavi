@@ -897,9 +897,9 @@
       [
         "فنر برگشت اکچویتور Type 2000",
         "Type 2000 Actuator Return Spring",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-6-official-drawing.png",
+        "فنرهای برگشت؛ شماره‌های ۲۸ و ۲۹ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "مرجع: Type 2000؛ جنس فنر طبق مستندات سازنده استنلس استیل 1.4310؛ مشخصات دقیق تابع سایز و عملکرد است.",
         "Reference: Type 2000; manufacturer documentation specifies stainless steel 1.4310; exact specification depends on size and function.",
         [
@@ -931,14 +931,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "ساقه / اسپیندل Type 2000",
         "Type 2000 Valve Spindle",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-7-official-drawing.png",
+        "اسپیندل؛ شماره ۲ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "طول و رزوه وابسته به سایز و نسخه شیر است.",
         "Length and thread depend on valve size and version.",
         [
@@ -966,14 +967,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "پکینگ ساقه و V-Seal",
         "Angle Valve Stem Packing / V-Seal",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-8-official-drawing.png",
+        "مجموعه پکینگ و V-Seal؛ اجزای مجموعه در نمای نزدیک رسمی مشخص شده‌اند. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "نوع و ابعاد پکینگ باید با سایز اکچویتور تطبیق داده شود.",
         "Match packing type and dimensions to actuator size.",
         [
@@ -1005,14 +1007,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "آب‌بند پیستون، اورینگ و وایپر اکچویتور Type 2000",
         "Type 2000 Actuator Piston Seal, O-rings & Wiper",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-9-official-drawing.png",
+        "مجموعه آب‌بندها و اورینگ‌های اکچویتور؛ شامل آب‌بند پیستون و اجزای آب‌بندی نشان‌داده‌شده در راهنمای سرویس. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "جنس آب‌بند طبق نسخه NBR/FKM و ابعاد طبق سایز اکچویتور است.",
         "Seal material may be NBR/FKM by configuration; dimensions depend on actuator size.",
         [
@@ -1044,14 +1047,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "سیت / آب‌بند نشیمن Type 2000",
         "Type 2000 Valve Seat Seal",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-10-official-drawing.png",
+        "آب‌بند گرافیتی مجموعه شیر؛ شماره ۵ در راهنمای سرویس رسمی. این قطعه با آب‌بند نشیمن PTFE/PEEK یکی نیست و پیش از سفارش باید با نسخه شیر تطبیق داده شود. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "انتخاب جنس بر اساس مدل شیر و سیال انجام شود.",
         "Select material according to valve model and process medium.",
         [
@@ -1083,14 +1087,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "درپوش اکچویتور Type 2000",
         "Type 2000 Actuator Cover",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-11-official-drawing.png",
+        "درپوش اکچویتور؛ شماره ۳۱ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۱ در نقشه مقطع: درپوش شفاف؛ نسخه و ابعاد با سایز اکچویتور تطبیق داده شود.",
         "Callout 1: transparent cover; verify version and dimensions against actuator size.",
         [
@@ -1122,14 +1127,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "بدنه اکچویتور Type 2000",
         "Type 2000 Actuator Housing",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-12-official-drawing.png",
+        "بدنه/پوسته اکچویتور؛ شماره ۱۲ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۳ در نقشه؛ جنس PA/PPS بسته به نسخه؛ انتخاب بر اساس سایز و شماره آرتیکل.",
         "Callout 3; PA/PPS depending on version; select by actuator size and article number.",
         [
@@ -1161,14 +1167,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "پیستون اکچویتور Type 2000",
         "Type 2000 Actuator Piston",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-13-official-drawing.png",
+        "پیستون اکچویتور؛ شماره ۲۲ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۲۲ در دستورالعمل سرویس؛ ابعاد و سازگاری وابسته به سایز اکچویتور.",
         "Part 22 in service instructions; dimensions and compatibility depend on actuator size.",
         [
@@ -1200,14 +1207,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "لوله راهنمای مجموعه پکینگ Type 2000",
         "Type 2000 Packing Guide Tube",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-14-official-drawing.png",
+        "لوله مجموعه پکینگ؛ شماره ۸ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۷ در نقشه مقطع؛ جنس و ابعاد طبق نسخه شیر.",
         "Callout 7; material and dimensions depend on valve version.",
         [
@@ -1239,14 +1247,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "وایپر ساقه Type 2000",
         "Type 2000 Stem Wiper",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-15-official-drawing.png",
+        "وایپر/اسکریپر؛ شماره ۷ در نمای نزدیک رسمی مجموعه پکینگ. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۸؛ جنس PTFE پرشده یا PEEK طبق نسخه و سایز محرک.",
         "Callout 8; filled PTFE or PEEK depending on version and actuator size.",
         [
@@ -1278,14 +1287,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "پین اتصال دیسک متحرک Type 2000",
         "Type 2000 Swivel Plate Pin",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-16-official-drawing.png",
+        "پین اتصال؛ شماره ۴ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۱۱؛ استنلس استیل 1.4401/1.4404 طبق جدول مواد؛ ابعاد وابسته به مدل.",
         "Callout 11; stainless steel 1.4401/1.4404 per material table; dimensions are model-specific.",
         [
@@ -1317,14 +1327,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "بدنه شیر انگل ولو Type 2000",
         "Type 2000 Angle Seat Valve Body",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-17-official-drawing.png",
+        "بدنه شیر؛ شماره ۱ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۱۳؛ جنس‌های مستندشده شامل Gunmetal و استنلس استیل CF8/CF3M؛ انتخاب بر اساس مدل.",
         "Callout 13; documented materials include gunmetal and stainless steel CF8/CF3M; select by model.",
         [
@@ -1356,14 +1367,15 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ],
       [
         "دیسک یا صفحه متحرک Type 2000",
         "Type 2000 Swivel Plate",
-        "",
-        "برای این قطعه، عکس مستقل و قابل‌تأیید از سازنده در دسترس نیست. به‌منظور جلوگیری از نمایش عکس اشتباه یا برش نقشه انفجاری به‌عنوان عکس محصول، تصویر درج نشده است. نقشه فنی و تطبیق قطعه باید بر اساس شماره آرتیکل و سریال دستگاه انجام شود.",
-        "No independently verified standalone manufacturer photograph is available for this component. To avoid a misleading substitute or an exploded-drawing crop presented as a product photo, no image is shown. Verify the part against the valve article and serial number.",
+        "hm-angle-actuator-part-18-official-drawing.png",
+        "صفحه متحرک؛ شماره ۳ در نقشه انفجاری رسمی. تصویر این محصول از نقشه انفجاری/نمای نزدیک راهنمای سرویس رسمی Bürkert Type 2000 استخراج و شماره قطعه روی آن مشخص شده است؛ تصویر فنی است و عکس مستقل قطعه نیست.",
+        "Official Bürkert Type 2000 service-manual exploded drawing with the relevant part number highlighted. This is a technical illustration, not a standalone product photograph.",
         "قطعه شماره ۱۴؛ جنس طبق نسخه شیر؛ شماره سفارش تابع DN و جنس بدنه.",
         "Callout 14; material depends on valve version; order number depends on DN and body material.",
         [
@@ -1395,7 +1407,8 @@
             "label": "راهنمای تعویض قطعات و نقشه انفجاری Type 2100 (PDF)",
             "url": "https://www.burkert.com/en/Media/plm/MAN/MA/ma2100-replacement-eu-ml.pdf"
           }
-        ]
+        ],
+        "نقشه فنی رسمی Bürkert Type 2000؛ شماره قطعه مشخص شده است (تصویر فنی، نه عکس مستقل محصول)."
       ]
     ]
   }
